@@ -1,0 +1,314 @@
+{
+  "organisation": "Example Co",
+  "release": {
+    "name": "example-co/handbook",
+    "version": "1.0.0"
+  },
+  "standard": {
+    "name": "openconventions/handbook-base",
+    "version": "0.1.0"
+  },
+  "language": "en",
+  "packs": [
+    "core",
+    "software"
+  ],
+  "rules": [
+    {
+      "id": "PRE-1",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "agents",
+      "level": "MUST",
+      "revision": 1,
+      "status": "active",
+      "core": true,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "The more specific source wins",
+      "short": "Operator first, then the repository's AGENTS.md, then the handbook, then the catalogue.",
+      "language": "en",
+      "params": {},
+      "amendments": [],
+      "deviations": []
+    },
+    {
+      "id": "AGT-3",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "agents",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "Repositories follow a pinned handbook release",
+      "short": "A repository pins a handbook release in `external/handbook/` and lists its deviations in AGENTS.md.",
+      "language": "en",
+      "params": {
+        "handbook_dir": "external/handbook/"
+      },
+      "amendments": [],
+      "deviations": []
+    },
+    {
+      "id": "AGT-4",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "agents",
+      "level": "MUST",
+      "revision": 1,
+      "status": "active",
+      "core": true,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "What agents may do",
+      "short": "Git autonomy `branch`; deploying, production and publishing only on the operator's explicit order.",
+      "language": "en",
+      "params": {
+        "git_autonomy": "branch"
+      },
+      "amendments": [],
+      "deviations": [
+        {
+          "type": "exception",
+          "rule": "AGT-4",
+          "revision": 1,
+          "scope": [
+            "website"
+          ],
+          "reason": "Agents merge text-only pull requests of the website once the preview check is green, although each merge publishes the page at once; waiting for a deploy order held up small copy fixes for days.",
+          "risk": "An agent publishes a wrong or unreviewed text on the live product page without a person deciding it.",
+          "mitigation": "Only pull requests that change nothing but the texts of index.html qualify; the preview check must be green, a person reviews every published change within a day, and a rollback is one revert.",
+          "target": "2027-06-30",
+          "approver": "Head of Product",
+          "granted": "2026-12-15",
+          "expires": "2027-12-15",
+          "for_current_revision": true
+        }
+      ]
+    },
+    {
+      "id": "SEC-2",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "security",
+      "level": "MUST",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "No secrets or real personal data in repositories",
+      "short": "Secrets and real personal data never enter a repository, its history or its build outputs.",
+      "language": "en",
+      "params": {},
+      "amendments": [],
+      "deviations": []
+    },
+    {
+      "id": "SEC-4",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "security",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "Material from live systems",
+      "short": "Material from live systems or customers lives outside the repository in `../_private/<repo>/`.",
+      "language": "en",
+      "params": {
+        "private_dir": "../_private/<repo>/"
+      },
+      "amendments": [],
+      "deviations": []
+    },
+    {
+      "id": "DOC-5",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "documentation",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "One authoritative place per statement",
+      "short": "Every statement has one authoritative place; other places link to it instead of repeating it.",
+      "language": "en",
+      "params": {},
+      "amendments": [],
+      "deviations": []
+    },
+    {
+      "id": "DOC-7",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "core",
+      "area": "documentation",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "Decisions are recorded",
+      "short": "Decisions that are costly to reverse are recorded, one file each, in `docs/decisions/`.",
+      "language": "en",
+      "params": {
+        "decisions_dir": "docs/decisions/"
+      },
+      "amendments": [],
+      "deviations": [
+        {
+          "type": "explanation",
+          "rule": "DOC-7",
+          "scope": [
+            "brand*"
+          ],
+          "reason": "Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git."
+        }
+      ]
+    },
+    {
+      "id": "GIT-1",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "software",
+      "area": "git",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "Commit messages follow Conventional Commits",
+      "short": "Commit messages follow Conventional Commits 1.0.0.",
+      "language": "en",
+      "params": {},
+      "amendments": [],
+      "deviations": []
+    },
+    {
+      "id": "DEP-1",
+      "origin": "catalogue",
+      "catalogue_version": "0.1.0",
+      "pack": "software",
+      "area": "dependencies",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": true,
+      "applies_to": {
+        "kind": [
+          "code"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "Automated dependency updates",
+      "short": "Dependencies are pinned and kept current by an automated update service.",
+      "language": "en",
+      "params": {},
+      "amendments": [
+        "Vendored releases count as dependencies: every repository pins them in vendir.yml and vendir.lock.yml and updates them like any other dependency."
+      ],
+      "deviations": []
+    },
+    {
+      "id": "X-HW-1",
+      "origin": "own",
+      "catalogue_version": null,
+      "pack": "core",
+      "area": "hardware",
+      "level": "SHOULD",
+      "revision": 1,
+      "status": "active",
+      "core": false,
+      "extensible": false,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "title": "Demo devices are reset after every event",
+      "short": "Devices lent for demonstrations and trade fairs are reset to factory settings when they come back.",
+      "language": "en",
+      "params": {},
+      "amendments": [],
+      "deviations": []
+    }
+  ]
+}

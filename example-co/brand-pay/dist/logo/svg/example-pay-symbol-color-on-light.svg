@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="64" role="img" viewBox="0 0 64 64" width="64">
+  <title>Example Pay</title>
+  <rect fill="#14795a" height="64" rx="16" width="64"/>
+  <path d="M46 32H18M46 32A14 14 0 1 0 42.7 41" fill="none" stroke="#f7f6f2" stroke-linecap="round" stroke-width="7"/>
+</svg>

@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""The integration test of the bases, run by scripts/check: read-only and offline.
+
+1. Every vendored release verifies against its manifest and equals the dist/ it comes from.
+2. Each tool's check passes, and every dist/ is up to date (build --check).
+3. The audit of Example Co passes with exactly the expected explanation and exception, on a
+   fixed date; a separate warning tells when an exception really expires soon.
+4. The pages use only files their releases list, each repository links the handbook and says to
+   read it, carries its own licences, and the handbook's VERSION matches its profile.
+5. Nothing is written: neither in examples/ nor in the bases' dist/; temporary files stay in a
+   folder inside examples/ that is removed afterwards.
+
+Needs the dev shell and, for the design systems, the Terrazzo installations in .ds-tools/
+(`scripts/build` installs them once, the only step that needs network).
+"""
+
+import datetime
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ORG = ROOT / "example-co"
+BASES = [ROOT.parent / name / "dist" for name in ("handbook-base", "brand-base", "design-system-base")]
+FOLDERS = ["handbook", "brand", "brand-pay", "design-system", "app", "website"]
+AUDITED = FOLDERS  # the handbook repository included
+PAGES = ["website/index.html", "app/index.html"]
+AUDIT_DATE = "2026-12-19"  # the audit of the test runs on a fixed date, so it is deterministic
+EXPIRY_WARNING_DAYS = 60
+SKIP = {".git", ".ds-tools", ".direnv", ".tmp"}
+VENDIR_ENTRY = re.compile(r"- path: (\S+)\n\s+directory:\n\s+path: (\S+)")
+
+sys.dont_write_bytecode = True  # importing from a vendored release must not add __pycache__ to it
+failures = []
+
+
+def load_oc_release():
+    """The release library of the vendored handbook-base, or None if it is missing."""
+    path = ORG / "handbook" / "external" / "handbook-base" / "tools" / "oc_release.py"
+    if not path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location("oc_release", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def fail(message):
+    failures.append(message)
+    print(f"FAIL: {message}")
+
+
+def ok(message):
+    print(f"ok: {message}")
+
+
+def files(root):
+    """Every file below root, relative, without the folders in SKIP."""
+    found = {}
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP]
+        for name in filenames:
+            path = Path(dirpath) / name
+            found[path.relative_to(root).as_posix()] = path
+    return found
+
+
+def snapshot():
+    """Content hashes of examples/ and of the bases' dist/, to prove the test writes nothing."""
+    state = {}
+    for root in [ROOT, *BASES]:
+        for rel, path in files(root).items():
+            data = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+            state[f"{root}/{rel}"] = hashlib.sha256(data).hexdigest()
+    return state
+
+
+def run(label, command, cwd):
+    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+    if result.returncode:
+        fail(f"{label} (exit {result.returncode})\n{(result.stdout + result.stderr).strip()}")
+    else:
+        ok(label)
+    return result
+
+
+def check_vendored(oc_release):
+    for folder in FOLDERS:
+        config_file, lock = ORG / folder / "vendir.yml", ORG / folder / "vendir.lock.yml"
+        if not config_file.is_file():
+            fail(f"{folder}: vendir.yml is missing")
+            continue
+        entries = VENDIR_ENTRY.findall(config_file.read_text(encoding="utf-8"))
+        if not lock.is_file():
+            fail(f"{folder}: vendir.lock.yml is missing; run scripts/sync")
+        external = ORG / folder / "external"
+        if not external.is_dir():
+            fail(f"{folder}/external is missing; run scripts/sync")
+            continue
+        vendored = {p.name for p in external.iterdir()}
+        if vendored != {name for name, _ in entries}:
+            fail(f"{folder}/external holds {sorted(vendored)}, vendir.yml pins "
+                 f"{sorted(name for name, _ in entries)}; run scripts/sync")
+        for name, source in entries:
+            copy, origin = ORG / folder / "external" / name, (ORG / folder / source).resolve()
+            label = f"{folder}/external/{name}"
+            if not copy.is_dir():
+                continue  # reported above
+            problems = oc_release.verify(copy)
+            if problems:
+                fail(f"{label} does not verify against its manifest: {'; '.join(problems)}")
+                continue
+            want, have = files(origin), files(copy)
+            stale = sorted(set(want) ^ set(have)) + sorted(
+                rel for rel in set(want) & set(have) if want[rel].read_bytes() != have[rel].read_bytes()
+            )
+            if stale:
+                fail(f"{label} differs from {source} ({', '.join(stale[:5])}); run scripts/sync")
+            else:
+                ok(f"{label} verifies and equals {source}")
+    copies = sorted(ORG.glob("*/external/*-base/tools/oc_release.py"))
+    contents = {path.read_bytes() for path in copies}
+    if len(contents) != 1:
+        fail("the vendored copies of oc_release.py differ: " + ", ".join(str(p.relative_to(ORG)) for p in copies))
+    else:
+        ok(f"the {len(copies)} vendored copies of oc_release.py are identical")
+
+
+def check_tools():
+    py = [sys.executable, "-B"]
+    handbook = [*py, "external/handbook-base/tools/handbook.py"]
+    brand = [*py, "external/brand-base/tools/brand.py"]
+    ds = [*py, "external/design-system-base/tools/ds.py"]
+    steps = [
+        ("handbook", "check", [*handbook, "check", "."]),
+        ("handbook", "build --check", [*handbook, "build", ".", "--out", "dist", "--check"]),
+        ("brand", "check", [*brand, "check", "."]),
+        ("brand", "build --check", [*brand, "build", ".", "--out", "dist", "--check"]),
+        ("brand-pay", "check", [*brand, "check", "."]),
+        ("brand-pay", "build --check", [*brand, "build", ".", "--out", "dist", "--check"]),
+        ("design-system", "check", [*ds, "check", "."]),
+        ("design-system", "build --check", [*ds, "build", ".", "--out", "dist", "--check"]),
+        ("website", "brand check", [*brand, "check", "."]),
+        ("website", "brand build --check", [*brand, "build", ".", "--out", "dist/brand", "--check"]),
+        ("website", "design-system check", [*ds, "check", "design"]),
+        ("website", "design-system build --check",
+         [*ds, "build", "design", "--out", "dist/design-system", "--check"]),
+    ]
+    for folder, label, command in steps:
+        run(f"{folder}: {label}", command, ORG / folder)
+
+
+def check_audit(tmp):
+    before = len(failures)
+    report_file = tmp / "audit.json"
+    command = [sys.executable, "-B", "external/handbook-base/tools/handbook.py", "audit", ".",
+               *(f"../{name}" for name in AUDITED), "--json", str(report_file), "--today", AUDIT_DATE]
+    run(f"handbook: audit of {', '.join(AUDITED)} on {AUDIT_DATE}", command, ORG / "handbook")
+    if not report_file.is_file():
+        return
+    report = json.loads(report_file.read_text(encoding="utf-8"))
+    repos = {repo["name"]: repo for repo in report["repositories"]}
+    none = {name: [] for name in AUDITED}
+    expected = {
+        "summary": {"errors": 0, "warnings": 0},
+        "exceptions": [("AGT-4", "valid")],
+        "explanations": ["DOC-7"],
+        "deviations": {**none,
+                       "handbook": [("AGT-3", "explained"), ("DOC-7", "explained")],
+                       "app": [("DOC-7", "explained")],
+                       "website": [("AGT-4", "exception until 2027-12-15"), ("GIT-1", "explained")]},
+        "organisation explanations": {**none, "brand": ["DOC-7"], "brand-pay": ["DOC-7"]},
+        "organisation exceptions": {**none, "website": ["AGT-4"]},
+    }
+    found = {
+        "summary": report["summary"],
+        "exceptions": [(e["rule"], e["status"]) for e in report["exceptions"]],
+        "explanations": [e["rule"] for e in report["explanations"]],
+        "deviations": {n: [(d["rule"], d["status"]) for d in r["deviations"]] for n, r in repos.items()},
+        "organisation explanations": {n: r["explanations"] for n, r in repos.items()},
+        "organisation exceptions": {n: r["exceptions"] for n, r in repos.items()},
+    }
+    for key, want in expected.items():
+        if found[key] != want:
+            fail(f"audit: {key} is {found[key]}, expected {want}")
+    for name, repo in repos.items():
+        pinned = repo["handbook"] or {}
+        if name == "handbook":
+            continue  # it builds the release and explains AGT-3
+        if not pinned.get("verified") or pinned.get("name") != "example-co/handbook":
+            fail(f"audit: {name} pins no verified example-co/handbook release: {pinned}")
+    if len(failures) == before:
+        ok("audit: one explanation (DOC-7), one valid exception (AGT-4), every pin verified")
+
+
+def warn_expiry():
+    """Not part of the deterministic result: tells when an exception expires for real."""
+    deviations = tomllib.loads((ORG / "handbook" / "exceptions.toml").read_text(encoding="utf-8"))
+    today = datetime.date.today()
+    for entry in deviations.get("exception", []):
+        left = (entry["expires"] - today).days
+        if left < 0:
+            print(f"WARNING: the exception for {entry['rule']} expired on {entry['expires']}; "
+                  "renew or remove it, the real audit fails")
+        elif left <= EXPIRY_WARNING_DAYS:
+            print(f"WARNING: the exception for {entry['rule']} expires in {left} days ({entry['expires']})")
+
+
+class References(HTMLParser):
+    """Every URL a page loads or links: href, src, srcset, url() in CSS, and data-usage keys."""
+
+    def __init__(self):
+        super().__init__()
+        self.urls, self.usage, self.css = [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if value is None:
+                continue
+            if name in ("href", "src"):
+                self.urls.append(value)
+            elif name == "srcset":
+                self.urls += [part.split()[0] for part in value.split(",") if part.strip()]
+            elif name == "style":
+                self.css.append(value)
+            elif name == "data-usage":
+                self.usage.append(value)
+
+    def handle_data(self, data):
+        if self.lasttag == "style":
+            self.css.append(data)
+
+
+def release_of(path, page_dir):
+    """The release folder (with manifest.json) that holds path, below the page's folder."""
+    for folder in path.parents:
+        if folder == page_dir or not folder.is_relative_to(page_dir):
+            return None
+        if (folder / "manifest.json").is_file():
+            return folder
+    return None
+
+
+def check_pages():
+    for page in PAGES:
+        page_file = ORG / page
+        page_dir = page_file.parent
+        text = page_file.read_text(encoding="utf-8")
+        parser = References()
+        parser.feed(text)
+        urls = parser.urls + [u.strip("'\"") for css in parser.css for u in re.findall(r"url\(([^)]*)\)", css)]
+        problems = []
+        for url in urls:
+            if re.match(r"^([a-z][a-z0-9+.-]*:|#|\./?$)", url):
+                continue  # another site, a fragment or the page itself
+            path = (page_dir / url.split("#")[0].split("?")[0]).resolve()
+            release = release_of(path, page_dir)
+            if release is None:
+                problems.append(f"{url} is in no release")
+            elif path.relative_to(release).as_posix() not in json.loads(
+                    (release / "manifest.json").read_text(encoding="utf-8"))["files"]:
+                problems.append(f"{url} is not listed in {release.relative_to(page_dir)}/manifest.json")
+        if parser.usage:
+            brand = re.search(r'const brand = "([^"]+)"', text)
+            manifest_file = page_dir / brand[1] / "manifest.json" if brand else None
+            if manifest_file is None or not manifest_file.is_file():
+                problems.append("data-usage without a brand release to read (const brand = \"…\")")
+            else:
+                manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+                for key in parser.usage:
+                    if manifest.get("usage", {}).get(key) not in manifest["files"]:
+                        problems.append(f"usage.{key} names no file of {brand[1]}")
+        if problems:
+            fail(f"{page}: " + "; ".join(problems))
+        else:
+            ok(f"{page}: every file it uses is listed in its release manifest"
+               + (f", usage {', '.join(parser.usage)} included" if parser.usage else ""))
+
+
+def check_repositories():
+    licences = {p.name: p.read_bytes() for p in (ROOT / "LICENSES").iterdir()}
+    for folder in FOLDERS:
+        repo = ORG / folder
+        target = "../dist/agents/handbook.md" if folder == "handbook" else "../external/handbook/agents/handbook.md"
+        link = repo / ".agents" / "handbook.md"
+        agents = (repo / "AGENTS.md").read_text(encoding="utf-8") if (repo / "AGENTS.md").is_file() else ""
+        problems = []
+        if not link.is_symlink() or os.readlink(link) != target or not link.is_file():
+            problems.append(f".agents/handbook.md does not link to {target}")
+        intro = agents.split("\n## ")[0]
+        if "Read `.agents/handbook.md` first" not in intro:
+            problems.append("AGENTS.md does not start by telling to read .agents/handbook.md")
+        if not (repo / "README.md").is_file():
+            problems.append("README.md is missing")
+        own = {p.name: p.read_bytes() for p in (repo / "LICENSES").iterdir()} if (repo / "LICENSES").is_dir() else {}
+        if own != licences:
+            problems.append("LICENSES/ differs from the licence texts of examples/")
+        lint = subprocess.run(["reuse", "--root", str(repo), "lint", "--quiet"], capture_output=True, text=True)
+        if lint.returncode:
+            problems.append("REUSE lint of the folder on its own fails: " + (lint.stdout + lint.stderr).strip())
+        if problems:
+            fail(f"{folder}: " + "; ".join(problems))
+        else:
+            ok(f"{folder}: links and reads the handbook, carries its licences, REUSE-compliant on its own")
+
+
+def check_consistency():
+    profile = tomllib.loads((ORG / "handbook" / "handbook.toml").read_text(encoding="utf-8"))
+    version = (ORG / "handbook" / "VERSION").read_text(encoding="utf-8").strip()
+    if profile["release"]["version"] != version:
+        fail(f"handbook: VERSION {version} differs from [release].version {profile['release']['version']}")
+    else:
+        ok("handbook: VERSION equals [release].version")
+    check_pages()
+    check_repositories()
+
+
+def main():
+    before = snapshot()
+    (ROOT / ".tmp").mkdir(exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(dir=ROOT / ".tmp"))
+    # The tools' temporary folders and any cache stay inside examples/.
+    os.environ.update(TMPDIR=str(tmp), HOME=str(tmp), XDG_CACHE_HOME=str(tmp / "cache"),
+                      PYTHONDONTWRITEBYTECODE="1")
+    tempfile.tempdir = None
+    try:
+        oc_release = load_oc_release()
+        if oc_release is None:
+            fail("handbook/external/handbook-base/tools/oc_release.py is missing; run scripts/sync")
+        else:
+            check_vendored(oc_release)
+        check_tools()
+        check_audit(tmp)
+        check_consistency()
+        warn_expiry()
+    finally:
+        shutil.rmtree(ROOT / ".tmp", ignore_errors=True)
+    after = snapshot()
+    changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    if changed:
+        fail(f"the test changed files: {', '.join(changed[:10])}")
+    else:
+        ok("nothing written in examples/ or in the bases' dist/")
+    print(f"\ncheck-local: {'all green' if not failures else f'{len(failures)} failure(s)'}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

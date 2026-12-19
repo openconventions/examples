@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Pay: payments</title>
+  <meta name="description" content="The payments overview of Example Pay, a fictional sub-brand of Example Co.">
+  <!-- The separate design system of Example Co, vendored in external/design-system/. It follows
+       the system setting for light, dark and high contrast. -->
+  <link rel="stylesheet" href="external/design-system/css/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ds-surface-canvas);
+      color: var(--ds-content-default);
+      font: var(--ds-text-body);
+    }
+    :focus-visible {
+      outline: var(--ds-focus-width) solid var(--ds-border-focus);
+      outline-offset: var(--ds-focus-offset);
+    }
+    .wrap {
+      max-inline-size: 48rem;
+      margin-inline: auto;
+      padding: var(--ds-space-6);
+    }
+    header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); }
+    .logo img { display: block; block-size: 36px; inline-size: auto; }
+    .logo .on-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .logo .on-light { display: none; }
+      .logo .on-dark { display: block; }
+    }
+    h1 { margin: var(--ds-space-8) 0 var(--ds-space-1); font: var(--ds-text-title-1); }
+    .meta { margin: 0 0 var(--ds-space-6); color: var(--ds-content-muted); }
+    .card {
+      background: var(--ds-surface-raised);
+      border: var(--ds-border-width) solid var(--ds-border-default);
+      border-radius: var(--ds-radius-panel);
+      box-shadow: var(--ds-shadow-raised);
+    }
+    .payments { list-style: none; margin: 0; padding: 0 var(--ds-space-6); }
+    .payments li {
+      display: flex; justify-content: space-between; gap: var(--ds-space-4);
+      padding-block: var(--ds-space-4);
+      border-block-start: var(--ds-border-width) solid var(--ds-border-default);
+    }
+    .payments li:first-child { border-block-start: 0; }
+    .payments div span { display: block; font: var(--ds-text-body-small); color: var(--ds-content-muted); }
+    .amount { font: var(--ds-text-label); white-space: nowrap; }
+    .amount.refund { color: var(--ds-danger-text); }
+    .feature {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3);
+      margin-block-start: var(--ds-space-6); padding: var(--ds-space-4) var(--ds-space-6);
+    }
+    .feature p { margin: 0; flex: 1 1 16rem; }
+    /* The own role x-beta of the design system: a word on the fill, never colour alone */
+    .beta {
+      padding: var(--ds-space-1) var(--ds-space-3); border-radius: var(--ds-radius-full);
+      background: var(--ds-x-beta-default); color: var(--ds-content-on-x-beta);
+      font: var(--ds-text-label);
+    }
+    .button {
+      display: inline-flex; align-items: center; min-block-size: var(--ds-size-control-medium);
+      padding-inline: var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control);
+      background: var(--ds-action-default); color: var(--ds-content-on-action);
+      font: var(--ds-text-label); text-decoration: none;
+    }
+    .button:hover { background: var(--ds-action-hover); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <!-- Logos are picked through `usage` of the brand release's manifest (see the script), so a
+           renamed file never breaks the page. -->
+      <a class="logo" href="./">
+        <img class="on-light" data-usage="onLight" alt="Example Pay" width="144" height="36">
+        <img class="on-dark" data-usage="onDark" alt="Example Pay" width="144" height="36">
+      </a>
+      <a class="button" href="https://example.com/pay/new">New payment link</a>
+    </header>
+
+    <main>
+      <h1>Payments</h1>
+      <p class="meta">Today · 4 payments</p>
+      <section class="card" aria-label="Payments today">
+        <ul class="payments">
+          <li><div>Order 1042<span>Card · 09:12</span></div><span class="amount">€ 48.00</span></li>
+          <li><div>Order 1043<span>Bank transfer · 10:40</span></div><span class="amount">€ 120.50</span></li>
+          <li><div>Refund for order 1031<span>Card · 13:05</span></div><span class="amount refund">− € 19.90</span></li>
+          <li><div>Order 1044<span>Card · 15:27</span></div><span class="amount">€ 7.20</span></li>
+        </ul>
+      </section>
+      <section class="card feature" aria-label="New feature">
+        <span class="beta">Beta</span>
+        <p>Instalments: let customers pay larger orders in three parts.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // The brand release names its recommended files per purpose in manifest.json under `usage`.
+    const brand = "external/brand-pay/";
+    fetch(brand + "manifest.json")
+      .then((response) => response.json())
+      .then((manifest) => {
+        for (const img of document.querySelectorAll("img[data-usage]")) {
+          img.src = brand + manifest.usage[img.dataset.usage];
+        }
+      });
+  </script>
+</body>
+</html>

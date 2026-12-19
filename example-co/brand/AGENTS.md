@@ -1,0 +1,16 @@
+# AGENTS.md – brand
+
+Read `.agents/handbook.md` first: it is the handbook of Example Co.
+
+The brand of Example Co: SVG sources and tokens in `src/`, built with brand-base into `dist/`.
+
+## Commands
+
+- `vendir sync` – vendors brand-base and the handbook into `external/` as `vendir.yml` pins them.
+- `python3 external/brand-base/tools/brand.py check .` – checks sources, tokens and contrast.
+- `python3 external/brand-base/tools/brand.py build . --out dist` – builds the release.
+
+## Hard rules
+
+- `dist/` and `external/` are generated; change `src/`, `VERSION` or `RIGHTS.md` and build again.
+- Artwork has no `<text>` elements; letters are paths.

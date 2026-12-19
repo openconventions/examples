@@ -1,0 +1,38 @@
+/* Brand colours of Example Field, built from tokens.json. Do not edit. */
+
+:root {
+  --exf-palette-apricot: #f2a07d;
+  --exf-palette-clay: #b84e2a;
+  --exf-palette-sand: #fbf8f3;
+  --exf-palette-soil: #1b1a17;
+}
+
+:root,
+[data-theme="light"] {
+  --exf-background: #fbf8f3;
+  --exf-text: #1b1a17;
+  --exf-brand: #b84e2a;
+  --exf-on-brand: #fbf8f3;
+  --exf-brand-text: #b84e2a;
+  --exf-focus: #1b1a17;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --exf-background: #1b1a17;
+    --exf-text: #fbf8f3;
+    --exf-brand: #b84e2a;
+    --exf-on-brand: #fbf8f3;
+    --exf-brand-text: #f2a07d;
+    --exf-focus: #fbf8f3;
+  }
+}
+
+[data-theme="dark"] {
+  --exf-background: #1b1a17;
+  --exf-text: #fbf8f3;
+  --exf-brand: #b84e2a;
+  --exf-on-brand: #fbf8f3;
+  --exf-brand-text: #f2a07d;
+  --exf-focus: #fbf8f3;
+}

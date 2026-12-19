@@ -1,0 +1,41 @@
+/* Brand colours of Example Pay, built from tokens.json. Do not edit. */
+
+:root {
+  --exp-palette-indigo: #5459d9;
+  --exp-palette-ink: #16181d;
+  --exp-palette-jade: #14795a;
+  --exp-palette-jade-light: #7fd8b4;
+  --exp-palette-paper: #f7f6f2;
+  --exp-palette-periwinkle: #a9b0f5;
+  --exp-palette-sun: #f2b43c;
+}
+
+:root,
+[data-theme="light"] {
+  --exp-background: #f7f6f2;
+  --exp-text: #16181d;
+  --exp-brand: #14795a;
+  --exp-on-brand: #f7f6f2;
+  --exp-brand-text: #14795a;
+  --exp-focus: #16181d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --exp-background: #16181d;
+    --exp-text: #f7f6f2;
+    --exp-brand: #14795a;
+    --exp-on-brand: #f7f6f2;
+    --exp-brand-text: #7fd8b4;
+    --exp-focus: #f7f6f2;
+  }
+}
+
+[data-theme="dark"] {
+  --exp-background: #16181d;
+  --exp-text: #f7f6f2;
+  --exp-brand: #14795a;
+  --exp-on-brand: #f7f6f2;
+  --exp-brand-text: #7fd8b4;
+  --exp-focus: #f7f6f2;
+}

@@ -1,0 +1,167 @@
+{
+  "name": "example-co/brand-pay",
+  "version": "1.0.0",
+  "standard": {
+    "name": "openconventions/brand-base",
+    "version": "0.1.0"
+  },
+  "executable": [],
+  "files": {
+    "RIGHTS.md": {
+      "sha256": "f5a5aae415c955e83f28dbc1ed0270cf538e05e7be442b934f0611132c69e13b",
+      "bytes": 312
+    },
+    "logo/pdf/example-pay-logo-horizontal-black-on-light.pdf": {
+      "sha256": "c976cd936d59112672b0b9ea77b40c2c4ba294f10b78fbfdfffa7523dd26052c",
+      "bytes": 1441
+    },
+    "logo/pdf/example-pay-logo-horizontal-color-on-light.pdf": {
+      "sha256": "93be87c13a284469e5f1c7bc34be1f9f788f0690309292ba15fc0ac094d692dd",
+      "bytes": 1463
+    },
+    "logo/pdf/example-pay-logo-horizontal-white-on-dark.pdf": {
+      "sha256": "16491c58365ce54b0abd728c6e7e84f755747b98240978be80bc3ae83b733ffd",
+      "bytes": 1442
+    },
+    "logo/pdf/example-pay-symbol-color-on-light.pdf": {
+      "sha256": "32616f0b7f5eb54d0ce5e34678ecc1611eefeab7d276e7e79b3c0e8fc9421353",
+      "bytes": 1248
+    },
+    "logo/png/example-pay-logo-horizontal-black-on-light-1280.png": {
+      "sha256": "5f785ab7b69eb4ed1a4b59115ae78560b7ed78b3135007699e674ddf77e6ab4b",
+      "bytes": 13137,
+      "width": 1280,
+      "height": 320
+    },
+    "logo/png/example-pay-logo-horizontal-black-on-light-640.png": {
+      "sha256": "0f8455827f106eba8a6c9bd965b58af713d6389ec6a8105a5998c681b2acc20e",
+      "bytes": 5709,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-pay-logo-horizontal-color-on-light-1280.png": {
+      "sha256": "df72a4c3428ae4eb9793bf3c20f8367f72a128577e92b569782abf3bb1dc1f87",
+      "bytes": 16843,
+      "width": 1280,
+      "height": 320
+    },
+    "logo/png/example-pay-logo-horizontal-color-on-light-640.png": {
+      "sha256": "66884400ef845ddabb7ba05ab6aa777dd38e80cc0630fbb50e2c086c7efe1ea3",
+      "bytes": 7840,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-pay-logo-horizontal-white-on-dark-1280.png": {
+      "sha256": "0ffa0fc0175df5fd0a71023d643ea77b9ff15e30a1e59b6a7b26d96cd1f90d49",
+      "bytes": 14793,
+      "width": 1280,
+      "height": 320
+    },
+    "logo/png/example-pay-logo-horizontal-white-on-dark-640.png": {
+      "sha256": "ecb2af1f6154dd4a542f1f33a005bd8926752caaebdf53f3783da1bac6d643a7",
+      "bytes": 6551,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-pay-symbol-color-on-light-256.png": {
+      "sha256": "f4dbeac1542a46ca2d8c964eb1ee6ac6b5ba5d91b33dcaafe68027140b0ee8d4",
+      "bytes": 8578,
+      "width": 256,
+      "height": 256
+    },
+    "logo/svg/example-pay-logo-horizontal-black-on-light.svg": {
+      "sha256": "75ee0e3de4cc50800c379becf1525cb9ad7a81dbfb18776cf0b73f5337d84bdc",
+      "bytes": 564
+    },
+    "logo/svg/example-pay-logo-horizontal-color-on-light.svg": {
+      "sha256": "4b93f589ec11f4ddd03da788289824bfbbad6ba26cedd75aa0f32b5de28d19a4",
+      "bytes": 517
+    },
+    "logo/svg/example-pay-logo-horizontal-white-on-dark.svg": {
+      "sha256": "13bf7dc25f3df7cb6de8c4ea4cc3f643ecc4ad59919bf1eca8bb81cb0186bbd0",
+      "bytes": 564
+    },
+    "logo/svg/example-pay-symbol-color-on-light.svg": {
+      "sha256": "b9cb08259a4a13fddb7d34c62180cb1e69080c33dcfb126fb3b00af811fe92df",
+      "bytes": 306
+    },
+    "tokens/brand.css": {
+      "sha256": "01467a1624194e9a0ef2afaf48fdbd976d4251033b28df72807e0feb257e255a",
+      "bytes": 933
+    },
+    "tokens/contrast.json": {
+      "sha256": "437323bc93d260b424e7287ac529053ca4238595cb7b410a7a5196f4511bd731",
+      "bytes": 1414
+    },
+    "tokens/tokens.json": {
+      "sha256": "d25d61e5195898d1f0c69801727395b6be52ca94118aaa84f80f44503f796ba7",
+      "bytes": 3397
+    }
+  },
+  "brand": {
+    "slug": "example-pay",
+    "name": "Example Pay",
+    "cssPrefix": "exp"
+  },
+  "usage": {
+    "onLight": "logo/svg/example-pay-logo-horizontal-color-on-light.svg",
+    "onDark": "logo/svg/example-pay-logo-horizontal-white-on-dark.svg",
+    "print": "logo/pdf/example-pay-logo-horizontal-color-on-light.pdf"
+  },
+  "assets": {
+    "logo-horizontal-color-on-light": {
+      "svg": "logo/svg/example-pay-logo-horizontal-color-on-light.svg",
+      "png": {
+        "640": "logo/png/example-pay-logo-horizontal-color-on-light-640.png",
+        "1280": "logo/png/example-pay-logo-horizontal-color-on-light-1280.png"
+      },
+      "pdf": "logo/pdf/example-pay-logo-horizontal-color-on-light.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "light"
+    },
+    "logo-horizontal-white-on-dark": {
+      "svg": "logo/svg/example-pay-logo-horizontal-white-on-dark.svg",
+      "png": {
+        "640": "logo/png/example-pay-logo-horizontal-white-on-dark-640.png",
+        "1280": "logo/png/example-pay-logo-horizontal-white-on-dark-1280.png"
+      },
+      "pdf": "logo/pdf/example-pay-logo-horizontal-white-on-dark.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "dark"
+    },
+    "logo-horizontal-black-on-light": {
+      "svg": "logo/svg/example-pay-logo-horizontal-black-on-light.svg",
+      "png": {
+        "640": "logo/png/example-pay-logo-horizontal-black-on-light-640.png",
+        "1280": "logo/png/example-pay-logo-horizontal-black-on-light-1280.png"
+      },
+      "pdf": "logo/pdf/example-pay-logo-horizontal-black-on-light.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "light"
+    },
+    "symbol-color-on-light": {
+      "svg": "logo/svg/example-pay-symbol-color-on-light.svg",
+      "png": {
+        "256": "logo/png/example-pay-symbol-color-on-light-256.png"
+      },
+      "pdf": "logo/pdf/example-pay-symbol-color-on-light.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "light"
+    }
+  },
+  "fonts": [
+    {
+      "family": "Example Grotesk",
+      "style": "normal",
+      "weight": "300 800",
+      "source": "https://example.com/fonts/example-grotesk",
+      "licence": "LicenseRef-Example-Grotesk",
+      "fallback": "system-ui, sans-serif",
+      "redistribute": false
+    }
+  ]
+}

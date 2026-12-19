@@ -1,0 +1,39 @@
+/* Brand colours of Example Co, built from tokens.json. Do not edit. */
+
+:root {
+  --ex-palette-indigo: #5459d9;
+  --ex-palette-ink: #16181d;
+  --ex-palette-paper: #f7f6f2;
+  --ex-palette-periwinkle: #a9b0f5;
+  --ex-palette-sun: #f2b43c;
+}
+
+:root,
+[data-theme="light"] {
+  --ex-background: #f7f6f2;
+  --ex-text: #16181d;
+  --ex-brand: #5459d9;
+  --ex-on-brand: #f7f6f2;
+  --ex-brand-text: #5459d9;
+  --ex-focus: #16181d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ex-background: #16181d;
+    --ex-text: #f7f6f2;
+    --ex-brand: #5459d9;
+    --ex-on-brand: #f7f6f2;
+    --ex-brand-text: #a9b0f5;
+    --ex-focus: #f7f6f2;
+  }
+}
+
+[data-theme="dark"] {
+  --ex-background: #16181d;
+  --ex-text: #f7f6f2;
+  --ex-brand: #5459d9;
+  --ex-on-brand: #f7f6f2;
+  --ex-brand-text: #a9b0f5;
+  --ex-focus: #f7f6f2;
+}

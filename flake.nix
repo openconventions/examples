@@ -19,7 +19,13 @@
           packages = [
             pkgs.git
             pkgs.gh
-            pkgs.python3
+            # The pipelines of the bases: handbook.py, brand.py and ds.py need jsonschema,
+            # brand.py renders PNG and PDF with rsvg-convert, ds.py runs Terrazzo on Node.js
+            (pkgs.python3.withPackages (ps: [ ps.jsonschema ]))
+            pkgs.librsvg
+            pkgs.nodejs
+            # Vendoring the releases (scripts/sync)
+            pkgs.vendir
             # The check gate (scripts/check)
             pkgs.reuse
             pkgs.editorconfig-checker

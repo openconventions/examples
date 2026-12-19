@@ -1,0 +1,98 @@
+{
+  "$schema": "https://openconventions.github.io/brand-base/schemas/v1/identity.schema.json",
+  "slug": "example",
+  "name": "Example Co",
+  "cssPrefix": "ex",
+  "release": "example-co/brand",
+  "assets": [
+    {
+      "source": "src/logo/horizontal.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 120, "mm": 30 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "src/logo/horizontal-white.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "white",
+      "surface": "dark",
+      "minWidth": { "px": 120, "mm": 30 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "src/logo/horizontal-black.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "black",
+      "surface": "light",
+      "minWidth": { "px": 120, "mm": 30 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "src/logo/symbol.svg",
+      "kind": "symbol",
+      "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 16, "mm": 5 },
+      "clearSpace": 0.25
+    },
+    {
+      "source": "src/logo/symbol-white.svg",
+      "kind": "symbol",
+      "treatment": "white",
+      "surface": "brand-indigo",
+      "minWidth": { "px": 16, "mm": 5 },
+      "clearSpace": 0.25
+    },
+    {
+      "source": "src/logo/symbol-black.svg",
+      "kind": "symbol",
+      "treatment": "black",
+      "surface": "light",
+      "minWidth": { "px": 16, "mm": 5 },
+      "clearSpace": 0.25
+    },
+    {
+      "source": "src/logo/pattern.svg",
+      "kind": "x-pattern",
+      "treatment": "color",
+      "surface": "any",
+      "minWidth": { "px": 48 },
+      "clearSpace": 0.1
+    }
+  ],
+  "shapes": {
+    "wide": [640, 1280],
+    "square": [256, 512]
+  },
+  "vocabulary": {
+    "kind": ["x-pattern"]
+  },
+  "fonts": [
+    {
+      "family": "Example Grotesk",
+      "style": "normal",
+      "weight": "300 800",
+      "source": "https://example.com/fonts/example-grotesk",
+      "licence": "LicenseRef-Example-Grotesk",
+      "fallback": "system-ui, sans-serif",
+      "redistribute": false
+    }
+  ],
+  "web": {
+    "profile": "web-2026",
+    "favicon": "src/web/favicon.svg",
+    "appIcon": "src/logo/symbol.svg",
+    "maskable": "src/web/maskable.svg",
+    "monochrome": "src/web/monochrome.svg",
+    "linkPreview": {
+      "source": "src/social/og.svg",
+      "alt": "The Example Co logo: an indigo square with a white e, next to the name"
+    },
+    "shortName": "Example"
+  }
+}

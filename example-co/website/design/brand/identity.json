@@ -1,0 +1,52 @@
+{
+  "$schema": "https://openconventions.github.io/brand-base/schemas/v1/identity.schema.json",
+  "slug": "example-field",
+  "name": "Example Field",
+  "cssPrefix": "exf",
+  "release": "example-co/website/brand",
+  "assets": [
+    {
+      "source": "design/brand/logo/horizontal.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 120 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "design/brand/logo/horizontal-white.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "white",
+      "surface": "dark",
+      "minWidth": { "px": 120 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "design/brand/logo/horizontal-black.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "black",
+      "surface": "light",
+      "minWidth": { "px": 120 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "design/brand/logo/symbol.svg",
+      "kind": "symbol",
+      "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 16 },
+      "clearSpace": 0.25
+    }
+  ],
+  "shapes": {
+    "wide": [640],
+    "square": [256]
+  },
+  "web": {
+    "profile": "web-2026",
+    "favicon": "design/brand/web/favicon.svg"
+  }
+}

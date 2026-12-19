@@ -1,0 +1,18 @@
+# Deviations of Example Co: one explanation for a SHOULD rule, one exception for a MUST rule.
+
+[[explanation]]
+rule = "DOC-7"
+scope = ["brand*"]
+reason = "Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git."
+
+[[exception]]
+rule = "AGT-4"
+revision = 1
+scope = ["website"]
+reason = "Agents merge text-only pull requests of the website once the preview check is green, although each merge publishes the page at once; waiting for a deploy order held up small copy fixes for days."
+risk = "An agent publishes a wrong or unreviewed text on the live product page without a person deciding it."
+mitigation = "Only pull requests that change nothing but the texts of index.html qualify; the preview check must be green, a person reviews every published change within a day, and a rollback is one revert."
+target = 2027-06-30
+approver = "Head of Product"
+granted = 2026-12-15
+expires = 2027-12-15

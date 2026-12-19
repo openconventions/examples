@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="64" role="img" viewBox="0 0 256 64" width="256">
+  <title>Example Co</title>
+  <rect fill="none" height="59" rx="14" stroke="#ffffff" stroke-width="5" width="59" x="2.5" y="2.5"/>
+  <path d="M46 32H18M46 32A14 14 0 1 0 42.7 41" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="7"/>
+  <rect fill="#ffffff" height="14" rx="7" width="160" x="84" y="14"/>
+  <rect fill="#ffffff" height="12" rx="6" width="104" x="84" y="38"/>
+  <circle cx="202" cy="44" fill="#ffffff" r="6"/>
+</svg>

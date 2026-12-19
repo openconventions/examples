@@ -1,0 +1,65 @@
+{
+  "name": "Example Field design system",
+  "version": "2025.10",
+  "description": "Modes of the design system embedded in the Example Field website: colour scheme and contrast.",
+  "sets": {
+    "brand": {
+      "sources": [
+        {
+          "$ref": "../dist/brand/tokens/tokens.json"
+        }
+      ]
+    },
+    "semantic": {
+      "sources": [
+        {
+          "$ref": "tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "colorScheme": {
+      "description": "Colour scheme",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "modes/light.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "modes/dark.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "contrast": {
+      "description": "Contrast",
+      "contexts": {
+        "standard": [],
+        "high": [
+          {
+            "$ref": "modes/high.json"
+          }
+        ]
+      },
+      "default": "standard"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/brand"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/modifiers/colorScheme"
+    },
+    {
+      "$ref": "#/modifiers/contrast"
+    }
+  ]
+}

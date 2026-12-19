@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img">
+  <title>Example Co</title>
+  <rect width="1200" height="630" fill="#f7f6f2"/>
+  <g transform="translate(152 203) scale(3.5)">
+    <rect width="64" height="64" rx="16" fill="#5459d9"/>
+    <path d="M46 32H18M46 32A14 14 0 1 0 42.7 41" fill="none" stroke="#f7f6f2" stroke-width="7" stroke-linecap="round"/>
+    <rect x="84" y="14" width="160" height="14" rx="7" fill="#16181d"/>
+    <rect x="84" y="38" width="104" height="12" rx="6" fill="#5459d9"/>
+    <circle cx="202" cy="44" r="6" fill="#16181d"/>
+  </g>
+</svg>

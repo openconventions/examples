@@ -1,0 +1,21 @@
+# AGENTS.md – app
+
+Read `.agents/handbook.md` first: it is the handbook of Example Co.
+
+The web app of Example Pay. It builds nothing itself: it vendors the releases of the Example Pay
+brand, the Example Co design system and the handbook into `external/` and uses them as they are.
+
+## Commands
+
+- `vendir sync` – vendors the releases into `external/` as `vendir.yml` pins them.
+- `python3 -m http.server` – serves the app on <http://localhost:8000/>.
+
+## Hard rules
+
+- Colours, spaces and type come from `--ds-*` variables of `external/design-system/css/tokens.css`.
+- Brand files are picked through `usage` in `external/brand-pay/manifest.json`, never by file name.
+
+## Deviations from the handbook
+
+- DOC-7: The app takes no decisions of its own; they are recorded in the design system and in the
+  brand guidelines it uses.

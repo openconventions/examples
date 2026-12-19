@@ -13,10 +13,13 @@ step "editorconfig"
 editorconfig-checker
 
 step "markdown"
-markdownlint-cli2 "**/*.md" "#node_modules" "#dist" "#CLAUDE.md"
+# Releases in dist/ and external/ are generated and checked where they are built.
+markdownlint-cli2 "**/*.md" "#node_modules" "#dist" "#CLAUDE.md" \
+  "#**/dist" "#**/external" "#**/.ds-tools" "#**/.agents"
 
 step "links and anchors"
-lychee --offline --include-fragments --no-progress "**/*.md"
+lychee --offline --include-fragments --no-progress \
+  --exclude-path "(^|/)(dist|external|\.ds-tools|\.agents)/" "**/*.md"
 
 step "typos"
 typos

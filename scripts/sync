@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Vendors the releases each folder of Example Co pins in its vendir.yml into its external/.
+# Usage: scripts/sync [folder ...]; without folders, every folder in dependency order.
+# Run inside the dev shell (direnv or `nix develop`).
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+folders=("$@")
+if ((${#folders[@]} == 0)); then
+  folders=(handbook brand brand-pay design-system app website)
+fi
+for folder in "${folders[@]}"; do
+  printf '== sync %s\n' "$folder"
+  (cd "example-co/$folder" && vendir sync >/dev/null)
+done

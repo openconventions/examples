@@ -1,0 +1,168 @@
+{
+  "name": "example-co/website/brand",
+  "version": "1.0.0",
+  "standard": {
+    "name": "openconventions/brand-base",
+    "version": "0.1.0"
+  },
+  "executable": [],
+  "files": {
+    "RIGHTS.md": {
+      "sha256": "bacc278ecc24ab61b49479e3e1fc1d84cfb533fc9970ecc807d14c2efefe17dd",
+      "bytes": 389
+    },
+    "app/web/apple-touch-icon.png": {
+      "sha256": "3f7c4e4322d7b7b6132f74f3be5a08ed7c28066db9b622673aabddd8216cf84a",
+      "bytes": 5803,
+      "width": 180,
+      "height": 180
+    },
+    "favicon/favicon-16.png": {
+      "sha256": "9adb8ffb68d29445b6fd718ae7d4512d6446b9744728703a8734568e0925568d",
+      "bytes": 464,
+      "width": 16,
+      "height": 16
+    },
+    "favicon/favicon-32.png": {
+      "sha256": "1df7e6be26d086853132a5a686a7e15decb11b2b59a859ec18d9ff3d5ada0971",
+      "bytes": 947,
+      "width": 32,
+      "height": 32
+    },
+    "favicon/favicon-48.png": {
+      "sha256": "6f6f9eaa3d2ad20e6e01a222a9dc4a718d6669661cec0a4754a86c7e24d7706b",
+      "bytes": 1408,
+      "width": 48,
+      "height": 48
+    },
+    "favicon/favicon.ico": {
+      "sha256": "61bb3265451c76b2d88c66490b2f8a7ae2503299c265b3c4658b49c3499c09db",
+      "bytes": 2873
+    },
+    "favicon/favicon.svg": {
+      "sha256": "4e5ab2c704a5115d736852e5ae2d6e7e88ffc56b93acfac913480f9e01a4c4eb",
+      "bytes": 338
+    },
+    "logo/pdf/example-field-logo-horizontal-black-on-light.pdf": {
+      "sha256": "4514b56ed85dda09abfa32408d5cde525104cb9ba8bb142bf8cab2dbf95b6895",
+      "bytes": 1345
+    },
+    "logo/pdf/example-field-logo-horizontal-color-on-light.pdf": {
+      "sha256": "a27ca6e036c5e726ddc79053323882944051bbb4bf71acc68ee1acfef020e7ec",
+      "bytes": 1375
+    },
+    "logo/pdf/example-field-logo-horizontal-white-on-dark.pdf": {
+      "sha256": "6193de3708c5877ac507719042f184bfe55a1889433cc4f8d59ca0b6a9740fa9",
+      "bytes": 1346
+    },
+    "logo/pdf/example-field-symbol-color-on-light.pdf": {
+      "sha256": "f96ccf0ef1f3d40d87fdc56695bcd2781eaf750ed02434f8f00773813a73621c",
+      "bytes": 1230
+    },
+    "logo/png/example-field-logo-horizontal-black-on-light-640.png": {
+      "sha256": "55def2e0c01ec9fa65c77d56beadb725126090386503c0923f790321104cf3e0",
+      "bytes": 6475,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-field-logo-horizontal-color-on-light-640.png": {
+      "sha256": "e521ead2c3845cddd38bb2daa4826672296a3b64a7f3b7a745c442bb123a711a",
+      "bytes": 7527,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-field-logo-horizontal-white-on-dark-640.png": {
+      "sha256": "f3c52932422a952cff4570fe85fc77f2d246a58cb50d62d8c9e228ccb9bf1bcc",
+      "bytes": 7487,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-field-symbol-color-on-light-256.png": {
+      "sha256": "422524f3989f71ca872995edbf44bc3ae1c171e4557dbed29b54193a394001db",
+      "bytes": 8428,
+      "width": 256,
+      "height": 256
+    },
+    "logo/svg/example-field-logo-horizontal-black-on-light.svg": {
+      "sha256": "043baabbb318ddaf9de435ecfd1a9cfceb1e6ed36312699fbea4af5843d85743",
+      "bytes": 518
+    },
+    "logo/svg/example-field-logo-horizontal-color-on-light.svg": {
+      "sha256": "1ece91a28507a643bab7bbfa5a4e6072dcaa690ba14bbb15fd82ee5edf51624b",
+      "bytes": 491
+    },
+    "logo/svg/example-field-logo-horizontal-white-on-dark.svg": {
+      "sha256": "aac8a8b119524d64888b50857e356f71bf23c19ffa8a7ff47c3b35d88aebe4f9",
+      "bytes": 518
+    },
+    "logo/svg/example-field-symbol-color-on-light.svg": {
+      "sha256": "60a5936b383c564de487a035cabb76808d72d924d3dea2073121c574dbcc0d14",
+      "bytes": 349
+    },
+    "tokens/brand.css": {
+      "sha256": "00353b591b3f86ad9bad3591d2a19ead8a1583b01eea9f7b7289271f68025127",
+      "bytes": 832
+    },
+    "tokens/contrast.json": {
+      "sha256": "e62c28942a3fcef9d706c24608c52f93253af718edbbefe50a1b90c58b75e062",
+      "bytes": 1414
+    },
+    "tokens/tokens.json": {
+      "sha256": "78a87c0a2ccb88a855bc7cc4d8c52b978db9caac9e4a4df09116eb1c7032a05a",
+      "bytes": 1627
+    }
+  },
+  "brand": {
+    "slug": "example-field",
+    "name": "Example Field",
+    "cssPrefix": "exf"
+  },
+  "usage": {
+    "favicon": "favicon/favicon.svg",
+    "onLight": "logo/svg/example-field-logo-horizontal-color-on-light.svg",
+    "onDark": "logo/svg/example-field-logo-horizontal-white-on-dark.svg",
+    "print": "logo/pdf/example-field-logo-horizontal-color-on-light.pdf"
+  },
+  "assets": {
+    "logo-horizontal-color-on-light": {
+      "svg": "logo/svg/example-field-logo-horizontal-color-on-light.svg",
+      "png": {
+        "640": "logo/png/example-field-logo-horizontal-color-on-light-640.png"
+      },
+      "pdf": "logo/pdf/example-field-logo-horizontal-color-on-light.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "light"
+    },
+    "logo-horizontal-white-on-dark": {
+      "svg": "logo/svg/example-field-logo-horizontal-white-on-dark.svg",
+      "png": {
+        "640": "logo/png/example-field-logo-horizontal-white-on-dark-640.png"
+      },
+      "pdf": "logo/pdf/example-field-logo-horizontal-white-on-dark.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "dark"
+    },
+    "logo-horizontal-black-on-light": {
+      "svg": "logo/svg/example-field-logo-horizontal-black-on-light.svg",
+      "png": {
+        "640": "logo/png/example-field-logo-horizontal-black-on-light-640.png"
+      },
+      "pdf": "logo/pdf/example-field-logo-horizontal-black-on-light.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "light"
+    },
+    "symbol-color-on-light": {
+      "svg": "logo/svg/example-field-symbol-color-on-light.svg",
+      "png": {
+        "256": "logo/png/example-field-symbol-color-on-light-256.png"
+      },
+      "pdf": "logo/pdf/example-field-symbol-color-on-light.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "light"
+    }
+  }
+}

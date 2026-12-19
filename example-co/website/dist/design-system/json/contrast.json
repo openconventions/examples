@@ -1,0 +1,765 @@
+{
+  "level": "AA",
+  "pairs": [
+    {
+      "foreground": "content.default",
+      "background": "surface.default",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 15.17,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 15.17,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.default",
+      "background": "surface.canvas",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.default",
+      "background": "surface.raised",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 12.79,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 12.79,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.muted",
+      "background": "surface.default",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 6.89,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 9.41,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 15.17,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.muted",
+      "background": "surface.canvas",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 6.5,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 10.18,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.subtle",
+      "background": "surface.default",
+      "kind": "large-text",
+      "minimum": 3.0,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 4.73,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 5.5,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 15.17,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.inverse",
+      "background": "surface.inverse",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.on-action",
+      "background": "action.default",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 4.76,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 4.76,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 4.76,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 4.76,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.on-action",
+      "background": "action.hover",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 6.81,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 6.81,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 6.81,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 6.81,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "action.text",
+      "background": "surface.default",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 5.04,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 5.04,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 7.73,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 7.73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "action.text",
+      "background": "surface.canvas",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 4.76,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 4.76,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 8.36,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 8.36,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "info.text",
+      "background": "info.subtle",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 5.37,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 5.37,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 8.22,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 8.22,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "success.text",
+      "background": "success.subtle",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 5.58,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 5.58,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 8.5,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 8.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "warning.text",
+      "background": "warning.subtle",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 5.55,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 5.55,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 9.37,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 9.37,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "danger.text",
+      "background": "danger.subtle",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 5.34,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 5.34,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 8.0,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 8.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "content.on-danger",
+      "background": "danger.default",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 6.53,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 6.53,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 8.63,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 8.63,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "border.input",
+      "background": "surface.default",
+      "kind": "non-text",
+      "minimum": 3.0,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 4.73,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 17.4,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 5.5,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 15.17,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "border.focus",
+      "background": "surface.canvas",
+      "kind": "non-text",
+      "minimum": 3.0,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 16.42,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 16.42,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "border.focus",
+      "background": "action.default",
+      "kind": "non-text",
+      "minimum": 3.0,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 3.44,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 3.44,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 4.76,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 4.76,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

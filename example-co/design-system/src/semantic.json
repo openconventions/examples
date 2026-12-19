@@ -1,0 +1,403 @@
+{
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Space step 0"
+    },
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Space step 1"
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Space step 2"
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Space step 3"
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Space step 4"
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Space step 6"
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Space step 8"
+    },
+    "section": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Space between page sections"
+    },
+    "gutter": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Space between grid columns"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Radius of controls"
+    },
+    "panel": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Radius of panels and cards"
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Fully rounded, for pills"
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Default border width"
+    },
+    "width-strong": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Strong borders and dividers"
+    }
+  },
+  "font": {
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{typeface.sans}",
+      "$description": "Body text"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "{typeface.mono}",
+      "$description": "Code"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400,
+        "$description": "Regular weight"
+      },
+      "bold": {
+        "$value": 700,
+        "$description": "Bold weight"
+      }
+    }
+  },
+  "text": {
+    "display": {
+      "$type": "typography",
+      "$description": "Display text",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 44,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.15,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "title-1": {
+      "$type": "typography",
+      "$description": "First-level title",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "title-2": {
+      "$type": "typography",
+      "$description": "Second-level title",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 22,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.3,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$description": "Body text",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": 1.55,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "body-small": {
+      "$type": "typography",
+      "$description": "Small body text",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 15,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$description": "Labels of controls",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 15,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.4,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$description": "No transition"
+    },
+    "fast": {
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "Small changes such as hover"
+    },
+    "base": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Default transitions"
+    },
+    "slow": {
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$description": "Panels that enter the screen"
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Default easing"
+    },
+    "out": {
+      "$value": [
+        0,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Elements that enter"
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Width of the focus ring"
+    },
+    "offset": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Offset of the focus ring"
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "target-min": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Minimum target size (WCAG 2.2, 2.5.8)"
+    },
+    "control-small": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Height of small controls"
+    },
+    "control-medium": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Height of medium controls"
+    },
+    "control-large": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Height of large controls"
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "content-max": {
+      "$value": {
+        "value": 72,
+        "unit": "rem"
+      },
+      "$description": "Maximum content width"
+    },
+    "measure": {
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      },
+      "$description": "Maximum width of running text"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "medium": {
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      },
+      "$description": "From tablets upwards"
+    },
+    "expanded": {
+      "$value": {
+        "value": 64,
+        "unit": "rem"
+      },
+      "$description": "From laptops upwards"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.45,
+      "$description": "Disabled controls"
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$description": "Raised surfaces such as cards",
+      "$value": {
+        "color": "{shadow.color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 8,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

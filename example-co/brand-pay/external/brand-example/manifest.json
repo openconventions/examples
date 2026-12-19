@@ -1,0 +1,350 @@
+{
+  "name": "example-co/brand",
+  "version": "1.0.0",
+  "standard": {
+    "name": "openconventions/brand-base",
+    "version": "0.1.0"
+  },
+  "executable": [],
+  "files": {
+    "RIGHTS.md": {
+      "sha256": "edf695e9cec0d9a8da80d836ab5c288d8b599e3d9f69f0edcd4a71810ba81cfa",
+      "bytes": 396
+    },
+    "app/web/apple-touch-icon.png": {
+      "sha256": "f9a9e3ae1761e27a23728df3388ea6d15079e24e049772cb1cd5fbefb29baddb",
+      "bytes": 3305,
+      "width": 180,
+      "height": 180
+    },
+    "app/web/icon-192.png": {
+      "sha256": "9944cb702c105b516f696fcd8299e4720d97ae0beaf60f9c000079496b935e87",
+      "bytes": 6100,
+      "width": 192,
+      "height": 192
+    },
+    "app/web/icon-512.png": {
+      "sha256": "fa97cf24400e414b9dc2fa60e2824fd25d206f1cc0bc0e803b437ae3a2e704ca",
+      "bytes": 17552,
+      "width": 512,
+      "height": 512
+    },
+    "app/web/icon-maskable-192.png": {
+      "sha256": "2800198e226d9aa7081ca40c62d32019a58ae44dfff1bde977f8ee91ab5b9040",
+      "bytes": 3505,
+      "width": 192,
+      "height": 192
+    },
+    "app/web/icon-maskable-512.png": {
+      "sha256": "370a191aa602917473d96299d01545e0f903ab916e1e07895a61bfb792b0546a",
+      "bytes": 9840,
+      "width": 512,
+      "height": 512
+    },
+    "app/web/icon-monochrome-512.png": {
+      "sha256": "fcc4b1accc5f0ee0b311231d357a07953d39f80550cc96209d09430c63bb483e",
+      "bytes": 9273,
+      "width": 512,
+      "height": 512
+    },
+    "app/web/icon.svg": {
+      "sha256": "a017b32d856794193455e36f3745cc4de132b40b718423e65c31f3f6aa799bd2",
+      "bytes": 305
+    },
+    "app/web/site.webmanifest": {
+      "sha256": "c1bb7bd2a78a723b074ca5148db4c9f8c1c9595367389de8e30c3a3b4747bded",
+      "bytes": 768
+    },
+    "favicon/favicon-16.png": {
+      "sha256": "5fbf301b43561c5dd29457707cb6306741954deb07fe4e43d977288fd8569614",
+      "bytes": 507,
+      "width": 16,
+      "height": 16
+    },
+    "favicon/favicon-32.png": {
+      "sha256": "c8cf21f7bac97ad9f3426740c14f8b2ee89e17d33125b4ef8676f6a08152777b",
+      "bytes": 1028,
+      "width": 32,
+      "height": 32
+    },
+    "favicon/favicon-48.png": {
+      "sha256": "87f126330ca6db0a8e6d05107da0c9aa6b1838b95f880b7a022490ee69d20fa9",
+      "bytes": 1541,
+      "width": 48,
+      "height": 48
+    },
+    "favicon/favicon.ico": {
+      "sha256": "a5af13074799e89c34fd34ec3f2192a04d25e7777fd15464fd8c264a15dd3055",
+      "bytes": 3130
+    },
+    "favicon/favicon.svg": {
+      "sha256": "fd9bdc1d67311eca335c8d3a76bfe5f8bdb22ef77ac2ae8ab6553806d674026a",
+      "bytes": 303
+    },
+    "logo/pdf/example-logo-horizontal-black-on-light.pdf": {
+      "sha256": "8a0739231091aeff85d0a090c1ecef77d3d024d33ef2a7f5440cc2c1e2a08b8b",
+      "bytes": 1438
+    },
+    "logo/pdf/example-logo-horizontal-color-on-light.pdf": {
+      "sha256": "77e840cbe38371f2fb8e90cd9a2f9e590474296d8316aa2f2f6e128983454583",
+      "bytes": 1457
+    },
+    "logo/pdf/example-logo-horizontal-white-on-dark.pdf": {
+      "sha256": "39adba325cec6cf23c7338937ff73aa227f602c089ea98e37f8aaf3bd09e2217",
+      "bytes": 1438
+    },
+    "logo/pdf/example-symbol-black-on-light.pdf": {
+      "sha256": "0a49b43a9257e3f58963e8ba111d7652856ca637647a3820d8047e7104911677",
+      "bytes": 1250
+    },
+    "logo/pdf/example-symbol-color-on-light.pdf": {
+      "sha256": "1dad6526f3e56abe5b9bd0a23ae9cdde9f2d3208195b53f503e0003b99527b22",
+      "bytes": 1246
+    },
+    "logo/pdf/example-symbol-white-on-brand-indigo.pdf": {
+      "sha256": "dcae82446af0e45c9060be715883b305b1d7cf6a4620c40e94568056a4598661",
+      "bytes": 1250
+    },
+    "logo/pdf/example-x-pattern-color-on-any.pdf": {
+      "sha256": "4a3d3a4064cd44cfa4acb196a52224cc0b6ab9b49fcf704f90601385425da7d6",
+      "bytes": 1269
+    },
+    "logo/png/example-logo-horizontal-black-on-light-1280.png": {
+      "sha256": "69c25de4f060cfa69a1edf91fd4f2f4640bb850044d09da906dbbd442b4d006a",
+      "bytes": 13195,
+      "width": 1280,
+      "height": 320
+    },
+    "logo/png/example-logo-horizontal-black-on-light-640.png": {
+      "sha256": "84996f282aeeac82f115257aead3ab53f21cb7605c713371a01a45caaee12458",
+      "bytes": 5758,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-logo-horizontal-color-on-light-1280.png": {
+      "sha256": "4b95a989423950dc5f8f5cc880eb2b97fca7be8709faed1432b16f1e5c27381e",
+      "bytes": 17060,
+      "width": 1280,
+      "height": 320
+    },
+    "logo/png/example-logo-horizontal-color-on-light-640.png": {
+      "sha256": "c58ab7e9964b111fbf879c0cceff4b84fd67f400531c098fcb18dffe563a7f95",
+      "bytes": 7850,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-logo-horizontal-white-on-dark-1280.png": {
+      "sha256": "e1bbf20bc4212f1bc750ec8f133990dcc38acb36a62ac029e83a65bc239ee271",
+      "bytes": 14847,
+      "width": 1280,
+      "height": 320
+    },
+    "logo/png/example-logo-horizontal-white-on-dark-640.png": {
+      "sha256": "8ac5374cfefbe85b211e455ea28974ddbdf08bb1ce33ee107c9758d1a794372d",
+      "bytes": 6564,
+      "width": 640,
+      "height": 160
+    },
+    "logo/png/example-symbol-black-on-light-256.png": {
+      "sha256": "ee933a504bd5d875a9716963a3d884d17b0f46db550eb161cb6991e22e0068aa",
+      "bytes": 6344,
+      "width": 256,
+      "height": 256
+    },
+    "logo/png/example-symbol-black-on-light-512.png": {
+      "sha256": "ac126b21b57006563d0dadd94336d681c126a0b489bc1620748630b07a6ce1bb",
+      "bytes": 14997,
+      "width": 512,
+      "height": 512
+    },
+    "logo/png/example-symbol-color-on-light-256.png": {
+      "sha256": "94f58ca0e2f1d365507734ca95ccebf69cf2cb33f02d183c894aecc06da66ba9",
+      "bytes": 8211,
+      "width": 256,
+      "height": 256
+    },
+    "logo/png/example-symbol-color-on-light-512.png": {
+      "sha256": "fa97cf24400e414b9dc2fa60e2824fd25d206f1cc0bc0e803b437ae3a2e704ca",
+      "bytes": 17552,
+      "width": 512,
+      "height": 512
+    },
+    "logo/png/example-symbol-white-on-brand-indigo-256.png": {
+      "sha256": "9b68a75ddd32599b5ae4fc4d310c3b0ef92468f33d30085f4fca9698f39e0349",
+      "bytes": 7338,
+      "width": 256,
+      "height": 256
+    },
+    "logo/png/example-symbol-white-on-brand-indigo-512.png": {
+      "sha256": "a73e677e3f508a2fdcf42a8ea2777cb88f8d76ab554369c9c7813c7e281d9dc0",
+      "bytes": 17011,
+      "width": 512,
+      "height": 512
+    },
+    "logo/png/example-x-pattern-color-on-any-256.png": {
+      "sha256": "fb4810d2f86aa361efa282f14e5330ff83488b38cc9196bbe8c72dfa85e3cefd",
+      "bytes": 4284,
+      "width": 256,
+      "height": 256
+    },
+    "logo/png/example-x-pattern-color-on-any-512.png": {
+      "sha256": "186080d5179cb92a1f4b710f0adfc4f08f1e1cdeddd4e2f1d3ee4bad9317c571",
+      "bytes": 9146,
+      "width": 512,
+      "height": 512
+    },
+    "logo/svg/example-logo-horizontal-black-on-light.svg": {
+      "sha256": "44d401cc2c03e6eb2c02c77ae53fdcfb075cc2b182dbe504d6c629583417a7ad",
+      "bytes": 544
+    },
+    "logo/svg/example-logo-horizontal-color-on-light.svg": {
+      "sha256": "b546aada3e2fc282e1ee337b310e5b98bd5bca99212805736a503142be3e8cc6",
+      "bytes": 497
+    },
+    "logo/svg/example-logo-horizontal-white-on-dark.svg": {
+      "sha256": "29c9f92bb5e9f279d87006865e0f62d775cab4d8939163fbeed0ca0330d6788e",
+      "bytes": 544
+    },
+    "logo/svg/example-symbol-black-on-light.svg": {
+      "sha256": "e78f812a815180a5b72af499a0e39c9faeb9168b913636c743b7989732304176",
+      "bytes": 352
+    },
+    "logo/svg/example-symbol-color-on-light.svg": {
+      "sha256": "a017b32d856794193455e36f3745cc4de132b40b718423e65c31f3f6aa799bd2",
+      "bytes": 305
+    },
+    "logo/svg/example-symbol-white-on-brand-indigo.svg": {
+      "sha256": "965e9a91c2b1f65e6c16bccdac1948b40e19acf19102011568e764a4f2b63877",
+      "bytes": 352
+    },
+    "logo/svg/example-x-pattern-color-on-any.svg": {
+      "sha256": "ca4edf9d41de7980ae985e5a05bc6ad96247003b2650e052f6da9366d6d5a347",
+      "bytes": 384
+    },
+    "social/example-og-1200.png": {
+      "sha256": "84edcab11db2eaeed461f23201ce8edabd1b50fe4cd28f036fcc85a8a702d84a",
+      "bytes": 13727,
+      "width": 1200,
+      "height": 630
+    },
+    "tokens/brand.css": {
+      "sha256": "eab60901f59a7ecb66b54bd34ca9c5d58f826c158e7a360d0bac9139b22b9e38",
+      "bytes": 841
+    },
+    "tokens/contrast.json": {
+      "sha256": "1adf214e9b1a1876442cc05b89ca3290add3c30026e675c9acd7107b534d777a",
+      "bytes": 1414
+    },
+    "tokens/tokens.json": {
+      "sha256": "cff5f304dfcce4e784266b49666ed104f419f759e684e55c5928334d15032621",
+      "bytes": 2081
+    }
+  },
+  "brand": {
+    "slug": "example",
+    "name": "Example Co",
+    "cssPrefix": "ex"
+  },
+  "usage": {
+    "favicon": "favicon/favicon.svg",
+    "appIcon": "app/web/icon-512.png",
+    "maskable": "app/web/icon-maskable-512.png",
+    "onLight": "logo/svg/example-logo-horizontal-color-on-light.svg",
+    "onDark": "logo/svg/example-logo-horizontal-white-on-dark.svg",
+    "openGraph": "social/example-og-1200.png",
+    "print": "logo/pdf/example-logo-horizontal-color-on-light.pdf"
+  },
+  "assets": {
+    "logo-horizontal-color-on-light": {
+      "svg": "logo/svg/example-logo-horizontal-color-on-light.svg",
+      "png": {
+        "640": "logo/png/example-logo-horizontal-color-on-light-640.png",
+        "1280": "logo/png/example-logo-horizontal-color-on-light-1280.png"
+      },
+      "pdf": "logo/pdf/example-logo-horizontal-color-on-light.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "light"
+    },
+    "logo-horizontal-white-on-dark": {
+      "svg": "logo/svg/example-logo-horizontal-white-on-dark.svg",
+      "png": {
+        "640": "logo/png/example-logo-horizontal-white-on-dark-640.png",
+        "1280": "logo/png/example-logo-horizontal-white-on-dark-1280.png"
+      },
+      "pdf": "logo/pdf/example-logo-horizontal-white-on-dark.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "dark"
+    },
+    "logo-horizontal-black-on-light": {
+      "svg": "logo/svg/example-logo-horizontal-black-on-light.svg",
+      "png": {
+        "640": "logo/png/example-logo-horizontal-black-on-light-640.png",
+        "1280": "logo/png/example-logo-horizontal-black-on-light-1280.png"
+      },
+      "pdf": "logo/pdf/example-logo-horizontal-black-on-light.pdf",
+      "aspect": 4.0,
+      "minWidth": 120,
+      "surface": "light"
+    },
+    "symbol-color-on-light": {
+      "svg": "logo/svg/example-symbol-color-on-light.svg",
+      "png": {
+        "256": "logo/png/example-symbol-color-on-light-256.png",
+        "512": "logo/png/example-symbol-color-on-light-512.png"
+      },
+      "pdf": "logo/pdf/example-symbol-color-on-light.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "light"
+    },
+    "symbol-white-on-brand-indigo": {
+      "svg": "logo/svg/example-symbol-white-on-brand-indigo.svg",
+      "png": {
+        "256": "logo/png/example-symbol-white-on-brand-indigo-256.png",
+        "512": "logo/png/example-symbol-white-on-brand-indigo-512.png"
+      },
+      "pdf": "logo/pdf/example-symbol-white-on-brand-indigo.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "brand-indigo"
+    },
+    "symbol-black-on-light": {
+      "svg": "logo/svg/example-symbol-black-on-light.svg",
+      "png": {
+        "256": "logo/png/example-symbol-black-on-light-256.png",
+        "512": "logo/png/example-symbol-black-on-light-512.png"
+      },
+      "pdf": "logo/pdf/example-symbol-black-on-light.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "light"
+    },
+    "x-pattern-color-on-any": {
+      "svg": "logo/svg/example-x-pattern-color-on-any.svg",
+      "png": {
+        "256": "logo/png/example-x-pattern-color-on-any-256.png",
+        "512": "logo/png/example-x-pattern-color-on-any-512.png"
+      },
+      "pdf": "logo/pdf/example-x-pattern-color-on-any.pdf",
+      "aspect": 1.0,
+      "minWidth": 48,
+      "surface": "any"
+    }
+  },
+  "fonts": [
+    {
+      "family": "Example Grotesk",
+      "style": "normal",
+      "weight": "300 800",
+      "source": "https://example.com/fonts/example-grotesk",
+      "licence": "LicenseRef-Example-Grotesk",
+      "fallback": "system-ui, sans-serif",
+      "redistribute": false
+    }
+  ],
+  "alt": {
+    "social/example-og-1200.png": "The Example Co logo: an indigo square with a white e, next to the name"
+  }
+}

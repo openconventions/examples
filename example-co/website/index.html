@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Field: field visits that plan themselves</title>
+  <meta name="description" content="Example Field plans the visits of service teams and works without a connection. A fictional product of Example Co.">
+  <!-- Files of the embedded brand release, as its manifest lists them under usage. -->
+  <link rel="icon" href="dist/brand/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="dist/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="dist/brand/app/web/apple-touch-icon.png">
+  <!-- The tokens of the embedded design system: light, dark and high contrast. -->
+  <link rel="stylesheet" href="dist/design-system/css/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ds-surface-canvas);
+      color: var(--ds-content-default);
+      font: var(--ds-text-body);
+    }
+    a { color: var(--ds-action-text); text-underline-offset: 0.2em; }
+    :focus-visible {
+      outline: var(--ds-focus-width) solid var(--ds-border-focus);
+      outline-offset: var(--ds-focus-offset);
+    }
+    .visually-hidden {
+      position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+    .skip-link { position: absolute; inset-inline-start: var(--ds-space-4); inset-block-start: -10rem; }
+    .skip-link:focus { inset-block-start: var(--ds-space-4); }
+    .wrap {
+      max-inline-size: var(--ds-layout-content-max);
+      margin-inline: auto;
+      padding-inline: var(--ds-space-6);
+    }
+
+    /* Header with the logo for the current colour scheme and the mode switcher */
+    header .wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--ds-space-4); padding-block: var(--ds-space-6);
+    }
+    .logo img { display: block; block-size: 40px; inline-size: auto; }
+    .logo .on-dark { display: none; }
+    [data-theme="dark"] .logo .on-light { display: none; }
+    [data-theme="dark"] .logo .on-dark { display: block; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .logo .on-light { display: none; }
+      :root:not([data-theme="light"]) .logo .on-dark { display: block; }
+    }
+    .modes { display: flex; flex-wrap: wrap; gap: var(--ds-space-4); }
+    .modes fieldset {
+      display: flex; align-items: center; gap: var(--ds-space-1);
+      margin: 0; padding: var(--ds-space-1);
+      border: var(--ds-border-width) solid var(--ds-border-input);
+      border-radius: var(--ds-radius-full);
+    }
+    .modes legend { float: inline-start; padding-inline: var(--ds-space-2); font: var(--ds-text-body-small); color: var(--ds-content-muted); }
+    .modes label {
+      display: inline-flex; align-items: center; min-block-size: var(--ds-size-control-small);
+      padding-inline: var(--ds-space-3); border-radius: var(--ds-radius-full);
+      font: var(--ds-text-label); cursor: pointer;
+    }
+    .modes input { position: absolute; opacity: 0; }
+    .modes input:checked + label { background: var(--ds-action-default); color: var(--ds-content-on-action); }
+    .modes input:focus-visible + label {
+      outline: var(--ds-focus-width) solid var(--ds-border-focus);
+      outline-offset: var(--ds-focus-offset);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid; gap: var(--ds-space-8); align-items: center;
+      padding-block: var(--ds-space-8) var(--ds-space-section);
+    }
+    @media (min-width: 64rem) { .hero { grid-template-columns: 1.1fr 1fr; } }
+    h1 { margin: 0 0 var(--ds-space-4); font: var(--ds-text-display); max-inline-size: 14ch; }
+    .lead { margin: 0 0 var(--ds-space-8); max-inline-size: var(--ds-layout-measure); color: var(--ds-content-muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-block-size: var(--ds-size-control-large); padding-inline: var(--ds-space-6);
+      border: var(--ds-border-width-strong) solid transparent; border-radius: var(--ds-radius-control);
+      font: var(--ds-text-label); text-decoration: none;
+      transition: background-color var(--ds-duration-fast) var(--ds-easing-standard);
+    }
+    .button.primary { background: var(--ds-action-default); color: var(--ds-content-on-action); }
+    .button.primary:hover { background: var(--ds-action-hover); }
+    .button.secondary { border-color: var(--ds-border-input); color: var(--ds-content-default); }
+    .button.secondary:hover { background: var(--ds-surface-raised); }
+
+    /* The product shown as a card: today's visits with their status */
+    .card {
+      background: var(--ds-surface-raised);
+      border: var(--ds-border-width) solid var(--ds-border-default);
+      border-radius: var(--ds-radius-panel);
+      box-shadow: var(--ds-shadow-raised);
+      padding: var(--ds-space-6);
+    }
+    .card h2 { margin: 0 0 var(--ds-space-1); font: var(--ds-text-title-2); }
+    .card .meta { margin: 0 0 var(--ds-space-4); font: var(--ds-text-body-small); color: var(--ds-content-muted); }
+    .visits { list-style: none; margin: 0; padding: 0; }
+    .visits li {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--ds-space-2); padding-block: var(--ds-space-3);
+      border-block-start: var(--ds-border-width) solid var(--ds-border-default);
+    }
+    .visits strong { display: block; }
+    .visits span { font: var(--ds-text-body-small); color: var(--ds-content-muted); }
+    /* Status always has a word and a symbol, never colour alone */
+    .status {
+      display: inline-flex; align-items: center; gap: var(--ds-space-1);
+      padding: var(--ds-space-1) var(--ds-space-3); border-radius: var(--ds-radius-full);
+      font: var(--ds-text-label);
+    }
+    .status::before { content: ""; inline-size: 0.6em; block-size: 0.6em; background: currentColor; }
+    .status.done { background: var(--ds-success-subtle); color: var(--ds-success-text); }
+    .status.done::before { border-radius: var(--ds-radius-full); }
+    .status.next { background: var(--ds-info-subtle); color: var(--ds-info-text); }
+    .status.next::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    .status.waiting { background: var(--ds-warning-subtle); color: var(--ds-warning-text); }
+    .status.waiting::before { transform: rotate(45deg); }
+
+    /* Features */
+    .features { padding-block: var(--ds-space-section); border-block-start: var(--ds-border-width) solid var(--ds-border-default); }
+    .features h2 { margin: 0 0 var(--ds-space-8); font: var(--ds-text-title-1); }
+    .grid { display: grid; gap: var(--ds-space-6); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .grid h3 { margin: 0 0 var(--ds-space-2); font: var(--ds-text-title-2); }
+    .grid p { margin: 0; color: var(--ds-content-muted); }
+    .grid .number { display: block; margin-block-end: var(--ds-space-3); font: var(--ds-text-label); color: var(--ds-action-text); }
+
+    footer { padding-block: var(--ds-space-8); background: var(--ds-surface-inverse); color: var(--ds-content-inverse); font: var(--ds-text-body-small); }
+    footer p { margin: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: var(--ds-duration-instant) !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link button primary" href="#main">Skip to the content</a>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="./">
+        <img class="on-light" src="dist/brand/logo/svg/example-field-logo-horizontal-color-on-light.svg" alt="Example Field" width="160" height="40">
+        <img class="on-dark" src="dist/brand/logo/svg/example-field-logo-horizontal-white-on-dark.svg" alt="Example Field" width="160" height="40">
+      </a>
+      <form class="modes" aria-label="Display">
+        <fieldset>
+          <legend>Colours</legend>
+          <input type="radio" name="theme" id="theme-system" value="" checked><label for="theme-system">System</label>
+          <input type="radio" name="theme" id="theme-light" value="light"><label for="theme-light">Light</label>
+          <input type="radio" name="theme" id="theme-dark" value="dark"><label for="theme-dark">Dark</label>
+        </fieldset>
+        <fieldset>
+          <legend>Contrast</legend>
+          <input type="radio" name="contrast" id="contrast-system" value="" checked><label for="contrast-system">System</label>
+          <input type="radio" name="contrast" id="contrast-standard" value="standard"><label for="contrast-standard">Standard</label>
+          <input type="radio" name="contrast" id="contrast-high" value="high"><label for="contrast-high">High</label>
+        </fieldset>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <h1>Field visits that plan themselves</h1>
+        <p class="lead">Example Field puts the day of every service team in order, keeps working without
+          a connection and tells customers when to expect the visit.</p>
+        <p class="actions">
+          <a class="button primary" href="https://example.com/field/trial">Start a free trial</a>
+          <a class="button secondary" href="https://example.com/field/tour">Take the tour</a>
+        </p>
+      </div>
+      <section class="card" aria-labelledby="today">
+        <h2 id="today">Today, team north</h2>
+        <p class="meta">Three visits · 46 km</p>
+        <ul class="visits">
+          <li><div><strong>Boiler service</strong><span>08:30 · Mill Lane 4</span></div><span class="status done">Done</span></li>
+          <li><div><strong>Heat pump check</strong><span>11:00 · Harbour Road 17</span></div><span class="status next">Next</span></li>
+          <li><div><strong>Valve replacement</strong><span>14:30 · Orchard Close 2</span></div><span class="status waiting">Waiting for parts</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="features" aria-labelledby="why">
+      <div class="wrap">
+        <h2 id="why">Made for days on the road</h2>
+        <div class="grid">
+          <div><span class="number">01</span><h3>Works offline</h3><p>Visits, notes and photos sync once the van is back in range.</p></div>
+          <div><span class="number">02</span><h3>Routes that add up</h3><p>The day is ordered by distance, opening hours and the parts on board.</p></div>
+          <div><span class="number">03</span><h3>Customers in the loop</h3><p>A message with the time window goes out before the team arrives.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Example Field is a fictional product of Example Co, made for the Open Conventions examples.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sets data-theme and data-contrast on the root; "System" removes the attribute, so the
+    // design system follows prefers-color-scheme and prefers-contrast again.
+    for (const input of document.querySelectorAll(".modes input")) {
+      input.addEventListener("change", () => {
+        const attribute = input.name === "theme" ? "data-theme" : "data-contrast";
+        if (input.value) document.documentElement.setAttribute(attribute, input.value);
+        else document.documentElement.removeAttribute(attribute);
+      });
+    }
+  </script>
+</body>
+</html>

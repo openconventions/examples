@@ -21,3 +21,6 @@ node_modules/
 
 # Worktrees of agents
 .claude/worktrees/
+
+# Temporary files of scripts/check-local
+.tmp/

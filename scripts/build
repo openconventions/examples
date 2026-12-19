@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Builds every release of Example Co in dependency order. Each folder first vendors what it pins
+# (scripts/sync), so it builds on the releases built just before it.
+# Run inside the dev shell (direnv or `nix develop`). The first build of a design system installs
+# the pinned Terrazzo into its .ds-tools/, the only step that needs network.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export PYTHONDONTWRITEBYTECODE=1
+
+handbook() { python3 external/handbook-base/tools/handbook.py "$@"; }
+brand() { python3 external/brand-base/tools/brand.py "$@"; }
+ds() {
+  local dir=$1
+  shift
+  if [ ! -d "$dir/.ds-tools/node_modules" ]; then
+    python3 external/design-system-base/tools/ds.py install "$dir"
+  fi
+  python3 external/design-system-base/tools/ds.py "$@"
+}
+prepare() { printf '\n== build %s\n' "$1" && scripts/sync "$1"; }
+
+prepare handbook
+(cd example-co/handbook && handbook build . --out dist)
+
+prepare brand
+(cd example-co/brand && brand build . --out dist)
+
+prepare brand-pay
+(cd example-co/brand-pay && brand build . --out dist)
+
+prepare design-system
+(cd example-co/design-system && ds . build . --out dist)
+
+prepare app # builds nothing: it only vendors the releases above
+
+prepare website
+(cd example-co/website && brand build . --out dist/brand && ds design build design --out dist/design-system)

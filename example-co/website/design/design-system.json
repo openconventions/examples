@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openconventions.github.io/design-system-base/schemas/v1/config.schema.json",
+  "name": "example-co/website/design-system",
+  "title": "Example Field design system",
+  "profile": "embedded",
+  "brand": "../dist/brand/",
+  "resolver": "field.resolver.json",
+  "contrast": {
+    "level": "AA",
+    "pairs": [
+      { "foreground": "content.default", "background": "surface.default" },
+      { "foreground": "content.default", "background": "surface.canvas" },
+      { "foreground": "content.default", "background": "surface.raised" },
+      { "foreground": "content.muted", "background": "surface.default" },
+      { "foreground": "content.muted", "background": "surface.canvas" },
+      { "foreground": "content.subtle", "background": "surface.default", "kind": "large-text" },
+      { "foreground": "content.inverse", "background": "surface.inverse" },
+      { "foreground": "content.on-action", "background": "action.default" },
+      { "foreground": "content.on-action", "background": "action.hover" },
+      { "foreground": "action.text", "background": "surface.default" },
+      { "foreground": "action.text", "background": "surface.canvas" },
+      { "foreground": "info.text", "background": "info.subtle" },
+      { "foreground": "success.text", "background": "success.subtle" },
+      { "foreground": "warning.text", "background": "warning.subtle" },
+      { "foreground": "danger.text", "background": "danger.subtle" },
+      { "foreground": "content.on-danger", "background": "danger.default" },
+      { "foreground": "border.input", "background": "surface.default", "kind": "non-text" },
+      { "foreground": "border.focus", "background": "surface.canvas", "kind": "non-text" },
+      { "foreground": "border.focus", "background": "action.default", "kind": "non-text" }
+    ]
+  },
+  "outputs": ["json", "contrast", "css"]
+}

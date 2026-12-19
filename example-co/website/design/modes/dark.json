@@ -1,0 +1,144 @@
+{
+  "surface": {
+    "$type": "color",
+    "canvas": {
+      "$value": "{color.palette.soil}",
+      "$description": "Page background"
+    },
+    "default": {
+      "$value": "{color.gray.900}",
+      "$description": "Default surface"
+    },
+    "raised": {
+      "$value": "{color.gray.800}",
+      "$description": "Cards and raised surfaces"
+    },
+    "sunken": {
+      "$value": "{color.palette.soil}",
+      "$description": "Wells and code blocks"
+    },
+    "inverse": {
+      "$value": "{color.palette.sand}",
+      "$description": "Inverse surface"
+    }
+  },
+  "content": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.role.dark.text}",
+      "$description": "Default text"
+    },
+    "muted": {
+      "$value": "{color.gray.300}",
+      "$description": "Secondary text"
+    },
+    "subtle": {
+      "$value": "{color.gray.400}",
+      "$description": "Tertiary text and placeholders"
+    },
+    "inverse": {
+      "$value": "{color.palette.soil}",
+      "$description": "Text on the inverse surface"
+    },
+    "on-action": {
+      "$value": "{color.role.dark.on-brand}",
+      "$description": "Text on action"
+    },
+    "on-danger": {
+      "$value": "{color.palette.soil}",
+      "$description": "Text on danger"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.gray.600}",
+      "$description": "Dividers"
+    },
+    "input": {
+      "$value": "{color.gray.400}",
+      "$description": "Borders of inputs"
+    },
+    "focus": {
+      "$value": "{color.role.dark.focus}",
+      "$description": "Focus ring"
+    }
+  },
+  "action": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.role.dark.brand}",
+      "$description": "Fill of primary controls"
+    },
+    "hover": {
+      "$value": "{color.clay.700}",
+      "$description": "Hovered primary controls"
+    },
+    "text": {
+      "$value": "{color.role.dark.brand-text}",
+      "$description": "Links and text buttons"
+    }
+  },
+  "brand": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.role.dark.brand}",
+      "$description": "Identity colour"
+    }
+  },
+  "info": {
+    "$type": "color",
+    "subtle": {
+      "$value": "{color.blue.950}",
+      "$description": "Background of info notices"
+    },
+    "text": {
+      "$value": "{color.blue.300}",
+      "$description": "Text and icons of info notices"
+    }
+  },
+  "success": {
+    "$type": "color",
+    "subtle": {
+      "$value": "{color.green.950}",
+      "$description": "Background of success notices"
+    },
+    "text": {
+      "$value": "{color.green.300}",
+      "$description": "Text and icons of success notices"
+    }
+  },
+  "warning": {
+    "$type": "color",
+    "subtle": {
+      "$value": "{color.amber.950}",
+      "$description": "Background of warning notices"
+    },
+    "text": {
+      "$value": "{color.amber.300}",
+      "$description": "Text and icons of warning notices"
+    }
+  },
+  "danger": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.red.300}",
+      "$description": "Destructive fill"
+    },
+    "subtle": {
+      "$value": "{color.red.950}",
+      "$description": "Background of error notices"
+    },
+    "text": {
+      "$value": "{color.red.300}",
+      "$description": "Error text"
+    }
+  },
+  "shadow": {
+    "color": {
+      "$type": "color",
+      "$value": "{color.black.a50}",
+      "$description": "Shadow colour"
+    }
+  }
+}

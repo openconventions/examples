@@ -1,0 +1,54 @@
+{
+  "$schema": "https://openconventions.github.io/brand-base/schemas/v1/identity.schema.json",
+  "slug": "example-pay",
+  "name": "Example Pay",
+  "cssPrefix": "exp",
+  "release": "example-co/brand-pay",
+  "assets": [
+    {
+      "source": "src/logo/horizontal.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 120 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "src/logo/horizontal-white.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "white",
+      "surface": "dark",
+      "minWidth": { "px": 120 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "src/logo/horizontal-black.svg",
+      "kind": "logo",
+      "layout": "horizontal",
+      "treatment": "black",
+      "surface": "light",
+      "minWidth": { "px": 120 },
+      "clearSpace": 0.5
+    },
+    {
+      "source": "src/logo/symbol.svg",
+      "kind": "symbol",
+      "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 16 },
+      "clearSpace": 0.25
+    }
+  ],
+  "shapes": {
+    "wide": [640, 1280],
+    "square": [256]
+  },
+  "parent": {
+    "brand": "example",
+    "source": "external/brand-example",
+    "version": "1.0.0",
+    "relation": "sub"
+  }
+}

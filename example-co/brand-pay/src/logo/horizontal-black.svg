@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 64" width="256" height="64" role="img">
+  <title>Example Pay</title>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#000000" stroke-width="5"/>
+  <path d="M46 32H18M46 32A14 14 0 1 0 42.7 41" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+  <rect x="84" y="14" width="160" height="14" rx="7" fill="#000000"/>
+  <rect x="84" y="38" width="64" height="12" rx="6" fill="#000000"/>
+  <rect x="156" y="38" width="40" height="12" rx="6" fill="#000000"/>
+</svg>

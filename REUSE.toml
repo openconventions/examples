@@ -22,9 +22,11 @@ path = [
   ".envrc",
   ".markdownlint-cli2.yaml",
   ".editorconfig-checker.json",
+  ".typos.toml",
   ".claude/**",
   "REUSE.toml",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Open Conventions contributors"
 SPDX-License-Identifier = "Apache-2.0"
+

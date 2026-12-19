@@ -1,0 +1,9 @@
+apiVersion: vendir.k14s.io/v1alpha1
+directories:
+- contents:
+  - directory: {}
+    path: brand-base
+  - directory: {}
+    path: handbook
+  path: external
+kind: LockConfig

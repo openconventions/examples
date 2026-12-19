@@ -1,0 +1,1 @@
+../dist/agents/handbook.md
