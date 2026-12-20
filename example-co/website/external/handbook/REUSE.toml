@@ -9,19 +9,14 @@ SPDX-FileCopyrightText = ["Open Conventions contributors: catalogue openconventi
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = ["tools/**", "schemas/**", "kit/agents-entry/**", "kit/editorconfig/**", "kit/no-secret-files/**"]
+path = ["tools/**", "schemas/**"]
 SPDX-FileCopyrightText = ["Open Conventions contributors: catalogue openconventions/handbook-base 0.1.0, https://github.com/openconventions/handbook-base"]
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["kit/decision-record/**"]
+path = ["kit/agents-entry/**", "kit/decision-record/**", "kit/editorconfig/**", "kit/no-secret-files/**", "kit/review-deviations/**"]
 SPDX-FileCopyrightText = ["Open Conventions contributors: catalogue openconventions/handbook-base 0.1.0, https://github.com/openconventions/handbook-base"]
 SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = ["kit/review-deviations/**"]
-SPDX-FileCopyrightText = ["Open Conventions contributors: catalogue openconventions/handbook-base 0.1.0, https://github.com/openconventions/handbook-base"]
-SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
 path = ["kit/x-pr-checklist/**"]

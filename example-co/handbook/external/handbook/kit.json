@@ -15,7 +15,7 @@
       "kind": "check",
       "pack": "core",
       "description": "Checks that AGENTS.md tells agents to read .agents/handbook.md and that this file resolves.",
-      "licence": "Apache-2.0",
+      "licence": "CC0-1.0",
       "applies_to": {
         "kind": [
           "all"
@@ -65,7 +65,7 @@
       "kind": "config",
       "pack": "software",
       "description": "A base EditorConfig: UTF-8, LF line endings, a final newline and space indentation.",
-      "licence": "Apache-2.0",
+      "licence": "CC0-1.0",
       "applies_to": {
         "kind": [
           "code"
@@ -117,7 +117,7 @@
       "kind": "check",
       "pack": "core",
       "description": "Checks that no file that usually holds a secret (.env except .env.example, private keys, key stores) is tracked or waiting to be committed; .pem and .key files count only when they hold a private key.",
-      "licence": "Apache-2.0",
+      "licence": "CC0-1.0",
       "applies_to": {
         "kind": [
           "all"
@@ -140,7 +140,7 @@
       "kind": "skill",
       "pack": "core",
       "description": "An agent skill that checks the rules and deviations a change touches before it is made.",
-      "licence": "CC-BY-4.0",
+      "licence": "CC0-1.0",
       "applies_to": {
         "kind": [
           "all"

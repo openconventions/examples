@@ -22,8 +22,8 @@
       "bytes": 7048
     },
     "REUSE.toml": {
-      "sha256": "cadf90d12090c4bb4dedc4030a92ab2c453ab9a0553c829f76c8505b3c7998df",
-      "bytes": 1726
+      "sha256": "b162e6849353486645b4a66004587a4b6bb077dbf5d745eeef3a5300f71f07f7",
+      "bytes": 1507
     },
     "agents/agents.md": {
       "sha256": "b3782235f8427b5a368e06e3a887c7749ae1425e998d671aa74e374d9798bc7e",
@@ -138,8 +138,8 @@
       "bytes": 2566
     },
     "kit.json": {
-      "sha256": "f373fa1cafa18ea8eae3faf3e1f783ad3835605e5cc63444d0861d776ce5f689",
-      "bytes": 5190
+      "sha256": "47ca490b24e1785e62c44fb10226e8a61c6a7ae3239dc7fbc64ca28ee039dff0",
+      "bytes": 5179
     },
     "locales/en.toml": {
       "sha256": "1f95f39cf46e4d9b8f7744b1995400798c35c79fa32ba995059f989a83d76c54",
