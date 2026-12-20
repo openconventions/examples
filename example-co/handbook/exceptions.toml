@@ -1,9 +1,4 @@
-# Deviations of Example Co: one explanation for a SHOULD rule, one exception for a MUST rule.
-
-[[explanation]]
-rule = "DOC-7"
-scope = ["brand*"]
-reason = "Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git."
+# Deviations of Example Co: one exception for a MUST rule.
 
 [[exception]]
 rule = "AGT-4"

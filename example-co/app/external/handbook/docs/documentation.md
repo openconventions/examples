@@ -221,8 +221,6 @@ table starts with "I want to add an event".
 
 **Short:** Decisions that are costly to reverse have one authoritative record, by default one file each in `docs/decisions/`.
 
-*Explained for `brand*`: Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git.*
-
 ### Rule
 
 Record decisions that are costly to reverse or that others will ask about, such as structure,
@@ -299,8 +297,8 @@ that repository, not by rewriting it in the one that refers to it.
 ### Why
 
 When a file moves, a reference silently leads nowhere, and an agent then works without the source
-it should rely on. Because all repositories sit side by side, the same path works for everyone,
-and a fixed base makes references checkable.
+it should rely on. Because the clones share one layout (REPO-1), the same path works for
+everyone, and a fixed base makes references checkable.
 
 ### Example
 

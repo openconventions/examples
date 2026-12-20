@@ -2,7 +2,7 @@
 
 # Handbook of Example Co
 
-The core of the handbook for agents: one line for every rule. Before working in an area, read its file; paths are relative to the repository root. The deviations of the organisation are listed in `external/handbook/docs/deviations.md`.
+The core of the handbook for agents: one line for every rule. Before working in an area, read its file; paths are relative to the repository root. The deviations of the organisation are listed in `external/handbook/docs/deviations.md`, those of a repository as `[[explanation]]` in its `repository.toml`.
 
 ## Rules
 
@@ -11,7 +11,7 @@ The core of the handbook for agents: one line for every rule. Before working in 
 - **PRE-1** (SHOULD): Operator first, then the repository's AGENTS.md, then the handbook, then the catalogue.
 - **AGT-1** (SHOULD): Every repository has an AGENTS.md; files that one tool reads only import it and add that tool's notes.
 - **AGT-2** (SHOULD): AGENTS.md holds what is specific to the repository, in about 80 lines at most.
-- **AGT-3** (SHOULD): A repository pins a handbook release in `external/handbook/` and lists its deviations in AGENTS.md.
+- **AGT-3** (SHOULD): A repository pins a handbook release in `external/handbook/` and records its deviations in `repository.toml`.
 - **AGT-4** (MUST): Git autonomy `branch`; deploying, live systems and publishing only on the operator's explicit instruction.
 - **AGT-5** (SHOULD): The core is `.agents/handbook.md`, context for agents lives in `.agents/`, skills in `.agents/skills/`.
 - **AGT-6** (SHOULD): A hand-over names the changes, the checks with their results, what was not checked, risks and open questions.
@@ -41,13 +41,13 @@ The core of the handbook for agents: one line for every rule. Before working in 
 - **DOC-4** (SHOULD): Agent files are short and factual, without emphasis; what must always hold is enforced by a technical block.
 - **DOC-5** (SHOULD): Every statement has one authoritative place that describes the current state; other places link to it.
 - **DOC-6** (SHOULD): The README says what the repository is and why, shows how to get started and links the documentation.
-- **DOC-7** (SHOULD, explained for `brand*`): Decisions that are costly to reverse have one authoritative record, by default one file each in `docs/decisions/`.
+- **DOC-7** (SHOULD): Decisions that are costly to reverse have one authoritative record, by default one file each in `docs/decisions/`.
 - **DOC-8** (SHOULD): New files and folders are named in kebab-case ASCII; entry files, code and third-party files keep their conventions.
 - **DOC-9** (SHOULD): References to neighbouring repositories use paths from the repository root that exist; neighbours are only read.
 
 ### Repositories (Full text: `external/handbook/agents/repositories.md`)
 
-- **REPO-1** (SHOULD): Repositories have short kebab-case names without the organisation's name and sit side by side in one workspace.
+- **REPO-1** (SHOULD): Repositories have short kebab-case names without the organisation's name; their clones share one layout.
 - **REPO-2** (SHOULD): A repository's description says in at most 60 characters what it holds, without a full stop or the organisation's name.
 - **REPO-3** (SHOULD): A repository becomes public only through a deliberate decision; without one, a new repository starts private.
 - **REPO-4** (SHOULD): Every repository has a README, AGENTS.md, its rights, an ignore file, its declaration and the pinned handbook release.
@@ -75,7 +75,7 @@ The core of the handbook for agents: one line for every rule. Before working in 
 
 ### Dependencies (Full text: `external/handbook/agents/dependencies.md`)
 
-- **DEP-1** (SHOULD): An automated service proposes updates for everything that is pinned; the security alerts of the platform stay on.
+- **DEP-1** (SHOULD): An automated service proposes updates for everything that is pinned; the security alerts of the platform stay on. *(Addition by Example Co: see `external/handbook/agents/dependencies.md`)*
 - **DEP-2** (SHOULD): Routine updates come `weekly` and merge themselves when green; majors and own releases are merged by hand.
 - **DEP-3** (SHOULD): The update service acts as the organisation's own identity, with narrow rights and tokens that expire soon.
 - **DEP-4** (SHOULD): A new dependency comes with its purpose, why nothing existing does, its maintenance and a fitting licence.

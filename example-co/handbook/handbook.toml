@@ -3,7 +3,6 @@ packs = ["core", "software"]
 
 [standard]
 source = "external/handbook-base"   # the catalogue release, vendored by vendir
-version = "0.1.0"
 language = "en"
 
 [organisation]
@@ -15,16 +14,9 @@ copyright = "2026 Open Conventions contributors"
 [release]
 name = "example-co/handbook"         # the version is in VERSION
 
-[settings]
-exception_max_months = 12
-
 [params]
 git_autonomy = "branch"
 private_dir = "../_private/<repo>/"
 
 [areas]
 X-HW = { key = "hardware", title = { en = "Demo devices", de = "Vorführgeräte" } }
-
-[[amend]]
-rule = "DEP-1"
-text = "Vendored releases count as dependencies: every repository pins them in vendir.yml and vendir.lock.yml and updates them like any other dependency."

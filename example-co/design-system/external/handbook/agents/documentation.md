@@ -173,8 +173,6 @@ table starts with "I want to add an event".
 
 **Short:** Decisions that are costly to reverse have one authoritative record, by default one file each in `docs/decisions/`.
 
-*Explained for `brand*`: Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git.*
-
 ### Rule
 
 Record decisions that are costly to reverse or that others will ask about, such as structure,

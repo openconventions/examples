@@ -17,5 +17,5 @@ brand, the Example Co design system and the handbook into `external/` and uses t
 
 ## Deviations from the handbook
 
-- DOC-7: The app takes no decisions of its own; they are recorded in the design system and in the
-  brand guidelines it uses.
+The deviations of this repository from the handbook are recorded as `[[explanation]]` in
+`repository.toml`; it has none of its own.

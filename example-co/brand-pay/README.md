@@ -11,3 +11,6 @@ symbols are named under `deviations`, because Example Pay uses those of Example 
 
 The [guidelines of Example Co](https://git.example.com/example-co/brand#guidelines) apply, with
 `jade` in place of `indigo` and "Example Pay" as alternative text.
+
+Decisions: the brand decisions of Example Pay are recorded in the brand guidelines of Example Co,
+which the design team keeps outside Git.

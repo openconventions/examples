@@ -2,3 +2,7 @@
 name = "website"
 kind = ["code", "docs"]
 visibility = "public"
+
+[[explanation]]
+rule = "GIT-1"
+reason = "Content edits come from the editor of the hosting, which writes its own commit messages."

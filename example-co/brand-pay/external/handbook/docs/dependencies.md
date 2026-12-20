@@ -17,7 +17,8 @@ dependencies switched on as well.
 
 Updates pass the same checks as any other change; DEP-2 says which of them merge by themselves.
 
-**Addition by Example Co:** Vendored releases count as dependencies: every repository pins them in vendir.yml and vendir.lock.yml and updates them like any other dependency.
+**Addition by Example Co:** Vendored releases count as dependencies: every repository pins them in `vendir.yml` and
+`vendir.lock.yml` and updates them like any other dependency.
 
 ### Why
 

@@ -18,3 +18,8 @@ The design system of Example Co on its brand release: tokens in `src/`, configur
 - Products read only semantic tokens; brand colours enter through `{color.role.*}` and
   `{color.palette.*}` of the vendored brand.
 - An own role starts with `x-` and is listed in `extensions.md`.
+
+## Deviations from the handbook
+
+The deviations of this repository from the handbook are recorded as `[[explanation]]` in
+`repository.toml`; it has none of its own.

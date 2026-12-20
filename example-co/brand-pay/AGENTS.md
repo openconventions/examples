@@ -15,3 +15,8 @@ Example Pay, a sub-brand of Example Co: it pins the Example Co brand release in
 
 - `parent.version` in `src/identity.json` equals the version of `external/brand-example/`.
 - `dist/` and `external/` are generated; change `src/` and build again.
+
+## Deviations from the handbook
+
+The deviations of this repository from the handbook are recorded as `[[explanation]]` in
+`repository.toml`; it has none of its own.

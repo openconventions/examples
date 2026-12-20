@@ -13,3 +13,6 @@ building its own.
 Example Pay shares the look of Example Co, so the app uses the Example Co design system; the jade
 of the sub-brand appears in its logo only. Serve this folder (`python3 -m http.server`) and open
 `index.html`.
+
+Decisions: the app takes none of its own; they are recorded in the design system and in the
+brand guidelines it uses.

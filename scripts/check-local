@@ -180,7 +180,8 @@ def check_audit(tmp):
     before = len(failures)
     report_file = tmp / "audit.json"
     command = [sys.executable, "-B", "external/handbook-base/tools/handbook.py", "audit", ".",
-               *(f"../{name}" for name in AUDITED), "--report", str(report_file), "--today", AUDIT_DATE]
+               *(f"../{name}" for name in AUDITED), "--report", str(report_file), "--today", AUDIT_DATE,
+               "--all", "--strict"]  # every repository of Example Co, held to the hard gate
     run(f"handbook: audit of {', '.join(AUDITED)} on {AUDIT_DATE}", command, ORG / "handbook")
     if not report_file.is_file():
         return
@@ -190,12 +191,10 @@ def check_audit(tmp):
     expected = {
         "summary": {"errors": 0, "warnings": 0},
         "exceptions": [("AGT-4", "valid")],
-        "explanations": ["DOC-7"],
+        "explanations": [],
         "deviations": {**none,
-                       "handbook": [("DOC-7", "explained")],
-                       "app": [("DOC-7", "explained")],
-                       "website": [("AGT-4", "exception until 2027-12-15"), ("GIT-1", "explained")]},
-        "organisation explanations": {**none, "brand": ["DOC-7"], "brand-pay": ["DOC-7"]},
+                       "website": [("GIT-1", "explained")]},
+        "organisation explanations": {**none},
         "organisation exceptions": {**none, "website": ["AGT-4"]},
         # The core checks of handbook-base run everywhere, the own check x-pr-template where there is
         # code; elsewhere the report lists it as skipped.
@@ -219,7 +218,8 @@ def check_audit(tmp):
         if not pinned.get("verified") or pinned.get("name") != "example-co/handbook":
             fail(f"audit: {name} pins no verified example-co/handbook release: {pinned}")
     if len(failures) == before:
-        ok("audit: one explanation (DOC-7), one valid exception (AGT-4), every pin verified, every check passed")
+        ok("audit: one explanation (GIT-1 of website), one valid exception (AGT-4), every pin verified, every "
+           "check passed")
 
 
 def check_own_check():
@@ -249,6 +249,8 @@ def warn_expiry():
     deviations = tomllib.loads((ORG / "handbook" / "exceptions.toml").read_text(encoding="utf-8"))
     today = datetime.date.today()
     for entry in deviations.get("exception", []):
+        if "expires" not in entry:  # an exception may run without an end
+            continue
         left = (entry["expires"] - today).days
         if left < 0:
             print(f"WARNING: the exception for {entry['rule']} expired on {entry['expires']}; "

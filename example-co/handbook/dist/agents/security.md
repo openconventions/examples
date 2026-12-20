@@ -86,13 +86,12 @@ lasts one hour and covers only the organisation's repositories.
 ### Rule
 
 Keep exports, dumps, logs, screenshots and documents from live systems or about real people,
-such as customers or members, in `../_private/<repo>/`, relative to the repository; `<repo>` stands
-for its name. Read them only when the task needs it, and never copy them, or names and figures
-from them, into the repository, not even altered.
+such as customers or members, in `../_private/<repo>/`, relative to the repository; a `<repo>` in it
+stands for the repository's name. Read them only when the task needs it, and never copy them, or
+names and figures from them, into the repository, not even altered.
 
-The default, `../_private/<repo>/`, lies outside the repository. If `../_private/<repo>/` points to a
-folder inside it, such as `.project-sources/`, ignore that folder in Git and keep it out of
-builds, archives and build stores.
+A folder outside the repository is the safer place. If `../_private/<repo>/` lies inside the
+repository, ignore that folder in Git and keep it out of builds, archives and build stores.
 
 ### Example
 

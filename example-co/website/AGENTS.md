@@ -22,7 +22,6 @@ The product page of Example Field, with its brand and design system embedded in 
 
 ## Deviations from the handbook
 
-- AGT-4: Agents may merge a pull request that changes only the texts of `index.html` once the
-  preview check is green, without a separate deploy order, although the hosting publishes every
-  merge at once; the exception of the handbook covers this until 2027-12-15.
-- GIT-1: Content edits come from the editor of the hosting, which writes its own commit messages.
+The deviations of this repository from the handbook are recorded as `[[explanation]]` in
+`repository.toml`; an exception of the organisation covers its deviation from the `MUST` rule
+AGT-4 (`external/handbook/docs/deviations.md`).

@@ -60,12 +60,12 @@ repository and do not repeat the handbook; put procedures and rare details into 
 | Sources of truth | what lives where, and what wins on conflict |
 | Commands | the check gate and what is needed every day |
 | Hard rules | what must never happen in this repository |
-| Deviations from the handbook | one item per rule, as AGT-3 describes |
+| Deviations | one line that says where they are recorded, as AGT-3 describes |
 | Further reading | links into `docs/` and `.agents/` |
 
 ## AGT-3 (SHOULD): Repositories follow a pinned handbook release
 
-**Short:** A repository pins a handbook release in `external/handbook/` and lists its deviations in AGENTS.md.
+**Short:** A repository pins a handbook release in `external/handbook/` and records its deviations in `repository.toml`.
 
 ### Rule
 
@@ -73,17 +73,19 @@ Vendor a release of the organisation's handbook into `external/handbook/`: a com
 against its manifest and updated on purpose, as CODE-8 describes for shared parts. Link or copy its
 agents' core to `.agents/handbook.md`, and start `AGENTS.md` with an instruction to read it.
 
-List the repository's deviations in `AGENTS.md` under the heading "Deviations from the handbook",
-or that heading in the handbook's language, one item per rule: `- ID: reason`, with a reason of
-at least one full sentence.
+Record the repository's deviations from `SHOULD` rules in its declaration `repository.toml`
+(REPO-4), one `[[explanation]]` per rule with its ID in `rule` and a `reason`, and say in
+`AGENTS.md` that they are there. A deviation from a `MUST` rule needs an exception in the
+organisation's `exceptions.toml` whose scope covers the repository; `repository.toml` does not
+repeat it.
 
 ### Example
 
-```markdown
-## Deviations from the handbook
-
-- DOC-8: The scanned minutes keep the file names the archive's scanner gives them, because the
-  archive index refers to them.
+```toml
+[[explanation]]
+rule = "DOC-8"
+reason = """The scanned minutes keep the file names the archive's scanner gives them, \
+because the archive index refers to them."""
 ```
 
 ## AGT-4 (MUST): What agents may do
@@ -193,10 +195,11 @@ summarises the mail as asked, marks nothing and tells the operator about the lin
 
 When several agents or people work in one repository at the same time, give every task its own
 working copy on its own branch, and its own ports, databases and containers. Keep these copies in
-the places the repository names: those an agent creates in an ignored folder that its tool cleans
-up, those made by hand beside the repository, one folder per branch; never in a freely named
-folder. Never stop, reset or overwrite services, branches or changes of others. Run heavy commands
-under the locks or limits the repository documents for them.
+fixed places: those an agent creates in an ignored folder that its tool manages and cleans up,
+those made by hand in `../<repo>.worktrees/`, relative to the repository, one folder per branch; a
+`<repo>` in it stands for the repository's name. Never put a copy in a freely named folder. Never
+stop, reset or overwrite services, branches or changes of others. Run heavy commands under the
+locks or limits the repository documents for them.
 
 ### Example
 

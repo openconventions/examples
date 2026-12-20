@@ -36,3 +36,6 @@ The brand of the fictional Example Co, built with [brand-base](https://github.co
   logo on photos or on `indigo`.
 - **Alternative text:** "Example Co" for the logo and the symbol.
 - **Contact:** <brand@example.com>
+
+Decisions: brand decisions are recorded in the brand guidelines, which the design team keeps
+outside Git.

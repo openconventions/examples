@@ -8,6 +8,6 @@
 
 ## Handbook
 
-- [ ] The rules this change touches are followed, or the deviation is listed under
-      "Deviations from the handbook" in `AGENTS.md`.
+- [ ] The rules this change touches are followed, or the deviation is recorded as an
+      `[[explanation]]` in `repository.toml`.
 - [ ] The checks of `AGENTS.md` ran and are green.

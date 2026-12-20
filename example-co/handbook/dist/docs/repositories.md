@@ -6,7 +6,7 @@
 
 ## REPO-1 (SHOULD): Repository names and the workspace
 
-**Short:** Repositories have short kebab-case names without the organisation's name and sit side by side in one workspace.
+**Short:** Repositories have short kebab-case names without the organisation's name; their clones share one layout.
 
 ### Rule
 
@@ -14,18 +14,24 @@ Name a repository in kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`) with a short noun a
 organisation's name as a prefix. Names that a platform prescribes, such as `.github`, are the only
 exception.
 
-The local folder has the repository's name, and all repositories of the organisation sit side by
-side in one workspace folder, which is not a repository itself. Besides the clones, the workspace
-holds only the folder for private material (see SEC-4) and the folders of parallel work (see
-AGT-8): no clones of third-party projects, no exports and no copies of other projects.
+The local folder has the repository's name, and the clones of the organisation follow one layout
+that everyone who works on them shares, so that a neighbouring repository lies at the same relative
+path for every person and tool (see DOC-9). Besides the clones, keep in the workspace, the place
+that holds them, only what SEC-4 and AGT-8 place there: no clones of third-party projects, no
+exports or copies of other projects.
 
 ### Why
 
-Kebab-case is common and works in every URL, and the organisation already is the namespace.
-Folders side by side make references such as `../website/docs/` work for everyone (DOC-9), and
-tools find every repository.
+Kebab-case is common and works in every URL, and the organisation already is the namespace. A
+shared layout makes references such as `../website/docs/` work for everyone (DOC-9), and tools
+find every repository. A folder among the clones that is not one of them is easily taken for one,
+by people and by tools.
 
 ### Example
+
+In the reference setup, all repositories of the organisation sit side by side in one workspace
+folder that is not a repository itself; besides the clones, it holds only the folder for private
+material and the folders of worktrees made by hand:
 
 ```text
 example-co/          workspace, not a repository
@@ -111,10 +117,10 @@ places:
 | Base file | What it does |
 | --- | --- |
 | README | Says what the repository is, why, and how to start (DOC-6) |
-| `AGENTS.md` | The entry for agents, with the repository's deviations (AGT-1, AGT-3) |
+| `AGENTS.md` | The entry for agents, which says where the repository's deviations are (AGT-1, AGT-3) |
 | A licence or rights notice | Says under which terms the content may be used, or that it may not |
 | An ignore file | Keeps build output, local data and environment files out of version control |
-| `repository.toml` | Declares the repository's name, kinds and visibility for the handbook's tools |
+| `repository.toml` | Declares the repository's name, kinds, visibility and deviations for the handbook's tools |
 | The pinned handbook release | The rules the repository follows, with its core for agents (AGT-3) |
 
 The organisation's handbook may add files that every repository needs, such as the settings that
@@ -151,8 +157,8 @@ same round as the transfer itself:
 - The update service of the new organisation gets access to the repository, and the old one loses
   it. Settings of the platform, such as the transfer or an app's access, are changed by the
   operator or on the operator's instruction.
-- The local clone and its folder of private material move to the new organisation's workspace
-  (REPO-1, SEC-4).
+- The local clone and its private material move to the places that the new organisation's
+  handbook names for them (REPO-1, SEC-4).
 - Lists, examples and references in both handbooks and in the neighbouring repositories name the
   repository under its new organisation or not at all; what the other organisation's handbook
   says is changed in that repository (DOC-9).

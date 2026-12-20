@@ -2,7 +2,7 @@
 
 # Deviations of Example Co from the catalogue
 
-Setting a parameter or adding text to an extensible rule is not a deviation and is not listed here.
+Setting a parameter or amending a rule is not a deviation and is not listed here.
 
 ## Exceptions
 
@@ -20,7 +20,4 @@ Setting a parameter or adding text to an extensible rule is not a deviation and 
 
 ## Explanations
 
-### DOC-7: Decisions are recorded
-
-- Scope: `brand*`
-- Reason: Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git.
+None.

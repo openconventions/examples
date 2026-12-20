@@ -18,3 +18,8 @@ The brand of Example Co: SVG sources and tokens in `src/`, built with brand-base
 - Git autonomy in this repository is `edit` (`repository.toml`), stricter than the handbook's
   `branch`: change files in the working tree and commit nothing; the design team reviews the
   changes and takes them over.
+
+## Deviations from the handbook
+
+The deviations of this repository from the handbook are recorded as `[[explanation]]` in
+`repository.toml`; it has none of its own.

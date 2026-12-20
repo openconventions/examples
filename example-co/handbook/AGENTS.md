@@ -20,12 +20,12 @@ Example Co vendors the release in `dist/` and follows it.
 
 ## Hard rules
 
-- `dist/` and `external/` are generated; change `handbook.toml`, `exceptions.toml` or `rules/`
-  and build again.
+- `dist/` and `external/` are generated; change `handbook.toml`, `exceptions.toml`, `rules/` or
+  `amend/` and build again.
 - `VERSION` is the only place of the release version.
 - A new exception names an approver role and expires at most twelve months after it is granted.
 
 ## Deviations from the handbook
 
-- DOC-7: The decisions of this repository are the profile and the deviations themselves, recorded
-  in `handbook.toml`, `exceptions.toml` and their history.
+The deviations of this repository from the handbook are recorded as `[[explanation]]` in
+`repository.toml`; it has none of its own.
