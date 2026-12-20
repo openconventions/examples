@@ -54,9 +54,10 @@ the platform's security alerts stay on next to it.
 
 ### Example
 
-In the reference setup, the Renovate preset of the handbook sets
-`"schedule": ["before 6am on monday"]` and `"minimumReleaseAge": "3 days"`, groups minor and
-patch updates, and automerges them. `infra` switches automerge off for everything:
+In the reference setup, the Renovate preset of the handbook release extends
+`schedule:weekly` (weekly: Monday before 4 am in the preset's time zone) and sets
+`"minimumReleaseAge": "3 days"`, groups minor and patch updates, and automerges
+them. `infra` switches automerge off for everything:
 
 ```json
 { "packageRules": [{ "matchPackageNames": ["*"], "automerge": false }] }

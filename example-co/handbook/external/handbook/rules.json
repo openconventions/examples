@@ -147,7 +147,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -173,7 +173,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -201,7 +201,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -274,7 +274,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -302,7 +302,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -328,7 +328,7 @@
       "revision": 1,
       "status": "active",
       "core": true,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -354,7 +354,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -380,7 +380,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -406,7 +406,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -432,7 +432,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -458,7 +458,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -536,7 +536,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -562,7 +562,7 @@
       "revision": 2,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -590,7 +590,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -616,7 +616,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -644,7 +644,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -698,7 +698,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -724,7 +724,7 @@
       "revision": 2,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -750,7 +750,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -776,7 +776,7 @@
       "revision": 2,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -813,7 +813,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -839,7 +839,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -865,7 +865,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -891,7 +891,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -919,7 +919,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -945,7 +945,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -971,7 +971,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -997,7 +997,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1025,7 +1025,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1051,7 +1051,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1077,7 +1077,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "code"
@@ -1103,7 +1103,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "code"
@@ -1129,7 +1129,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1155,7 +1155,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "code"
@@ -1181,7 +1181,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1207,7 +1207,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1233,7 +1233,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "code"
@@ -1259,7 +1259,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "code"
@@ -1313,7 +1313,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1339,7 +1339,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1393,7 +1393,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1422,7 +1422,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
@@ -1448,7 +1448,7 @@
       "revision": 1,
       "status": "active",
       "core": false,
-      "extensible": false,
+      "extensible": true,
       "applies_to": {
         "kind": [
           "all"
