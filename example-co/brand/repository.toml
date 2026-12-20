@@ -2,3 +2,6 @@
 name = "brand"
 kind = ["assets"]
 visibility = "private"
+
+[params]
+git_autonomy = "edit"   # stricter than the handbook's "branch": the design team takes changes over

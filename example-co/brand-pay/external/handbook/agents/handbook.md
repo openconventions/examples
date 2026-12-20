@@ -38,8 +38,11 @@ say so, ask, and offer invented sample data or the way through an exception.
 
 In Git, an agent works at the level `branch` without asking:
 
-- `propose`: it suggests changes; the operator applies them.
-- `local`: it changes files and commits locally; pushing needs an instruction.
+- `propose`: it changes no files; it suggests changes, such as a diff, and the operator
+  applies them.
+- `edit`: it changes files in the working tree but commits nothing; the operator reviews the
+  changes and takes them over.
+- `local`: it also commits locally; pushing needs an instruction.
 - `branch`: it also pushes its own branches and opens pull or merge requests.
 - `merge`: it also merges once the required checks are green.
 
@@ -62,40 +65,28 @@ recipients, and the operator sends it or tells it to.
 
 ## Further rules
 
-### Agents and permissions
-
-Full text: `external/handbook/agents/agents.md`
+### Agents and permissions (Full text: `external/handbook/agents/agents.md`)
 
 - **AGT-3** (SHOULD): A repository pins a handbook release in `external/handbook/` and lists its deviations in AGENTS.md.
 
-### Security and data
-
-Full text: `external/handbook/agents/security.md`
+### Security and data (Full text: `external/handbook/agents/security.md`)
 
 - **SEC-2** (MUST): Secrets and real personal data never enter a repository, its history or its build outputs.
 - **SEC-4** (SHOULD): Material from live systems, customers or members lives outside the repository in `../_private/<repo>/`.
 
-### Documentation
-
-Full text: `external/handbook/agents/documentation.md`
+### Documentation (Full text: `external/handbook/agents/documentation.md`)
 
 - **DOC-5** (SHOULD): Every statement has one authoritative place; other places link to it instead of repeating it.
 - **DOC-7** (SHOULD, explained for `brand*`): Decisions that are costly to reverse are recorded, one file each, in `docs/decisions/`.
 
-### Git
-
-Full text: `external/handbook/agents/git.md`
+### Git (Full text: `external/handbook/agents/git.md`)
 
 - **GIT-1** (SHOULD): Commit messages follow Conventional Commits 1.0.0.
 
-### Dependencies
-
-Full text: `external/handbook/agents/dependencies.md`
+### Dependencies (Full text: `external/handbook/agents/dependencies.md`)
 
 - **DEP-1** (SHOULD): Dependencies are pinned and kept current by an automated update service.
 
-### Demo devices
-
-Full text: `external/handbook/agents/hardware.md`
+### Demo devices (Full text: `external/handbook/agents/hardware.md`)
 
 - **X-HW-1** (SHOULD): Devices lent for demonstrations and trade fairs are reset to factory settings when they come back.

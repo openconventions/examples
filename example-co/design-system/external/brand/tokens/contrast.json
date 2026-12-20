@@ -29,10 +29,17 @@
       "pass": true
     },
     {
-      "foreground": "focus",
+      "foreground": "focus-on-brand",
       "background": "brand",
       "ratio": 3.22,
       "minimum": 3.0,
+      "pass": true
+    },
+    {
+      "foreground": "x-highlight",
+      "background": "text",
+      "ratio": 9.61,
+      "minimum": 4.5,
       "pass": true
     }
   ],
@@ -66,10 +73,17 @@
       "pass": true
     },
     {
-      "foreground": "focus",
+      "foreground": "focus-on-brand",
       "background": "brand",
       "ratio": 5.09,
       "minimum": 3.0,
+      "pass": true
+    },
+    {
+      "foreground": "x-highlight",
+      "background": "text",
+      "ratio": 5.09,
+      "minimum": 4.5,
       "pass": true
     }
   ]

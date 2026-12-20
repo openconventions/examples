@@ -16,6 +16,8 @@
   --ex-on-brand: #f7f6f2;
   --ex-brand-text: #5459d9;
   --ex-focus: #16181d;
+  --ex-focus-on-brand: #16181d;
+  --ex-x-highlight: #f2b43c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,6 +28,8 @@
     --ex-on-brand: #f7f6f2;
     --ex-brand-text: #a9b0f5;
     --ex-focus: #f7f6f2;
+    --ex-focus-on-brand: #f7f6f2;
+    --ex-x-highlight: #5459d9;
   }
 }
 
@@ -36,4 +40,6 @@
   --ex-on-brand: #f7f6f2;
   --ex-brand-text: #a9b0f5;
   --ex-focus: #f7f6f2;
+  --ex-focus-on-brand: #f7f6f2;
+  --ex-x-highlight: #5459d9;
 }

@@ -15,3 +15,6 @@ The brand of Example Co: SVG sources and tokens in `src/`, built with brand-base
 - `dist/` and `external/` are generated; change `src/`, `profiles/`, `VERSION`, `RIGHTS.md` or
   `LICENSES/` and build again.
 - Artwork has no `<text>` elements; letters are paths.
+- Git autonomy in this repository is `edit` (`repository.toml`), stricter than the handbook's
+  `branch`: change files in the working tree and commit nothing; the design team reviews the
+  changes and takes them over.

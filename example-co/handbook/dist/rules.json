@@ -13,6 +13,46 @@
     "core",
     "software"
   ],
+  "parameters": {
+    "handbook_dir": {
+      "value": "external/handbook/",
+      "rules": [
+        "AGT-3"
+      ]
+    },
+    "git_autonomy": {
+      "value": "branch",
+      "enum": [
+        "propose",
+        "edit",
+        "local",
+        "branch",
+        "merge"
+      ],
+      "order": [
+        "merge",
+        "branch",
+        "local",
+        "edit",
+        "propose"
+      ],
+      "rules": [
+        "AGT-4"
+      ]
+    },
+    "private_dir": {
+      "value": "../_private/<repo>/",
+      "rules": [
+        "SEC-4"
+      ]
+    },
+    "decisions_dir": {
+      "value": "docs/decisions/",
+      "rules": [
+        "DOC-7"
+      ]
+    }
+  },
   "rules": [
     {
       "id": "PRE-1",

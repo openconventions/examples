@@ -18,6 +18,8 @@
   --exp-on-brand: #f7f6f2;
   --exp-brand-text: #14795a;
   --exp-focus: #16181d;
+  --exp-focus-on-brand: #16181d;
+  --exp-x-highlight: #f2b43c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +30,8 @@
     --exp-on-brand: #f7f6f2;
     --exp-brand-text: #7fd8b4;
     --exp-focus: #f7f6f2;
+    --exp-focus-on-brand: #f7f6f2;
+    --exp-x-highlight: #14795a;
   }
 }
 
@@ -38,4 +42,6 @@
   --exp-on-brand: #f7f6f2;
   --exp-brand-text: #7fd8b4;
   --exp-focus: #f7f6f2;
+  --exp-focus-on-brand: #f7f6f2;
+  --exp-x-highlight: #14795a;
 }

@@ -245,6 +245,10 @@
       "sha256": "ca4edf9d41de7980ae985e5a05bc6ad96247003b2650e052f6da9366d6d5a347",
       "bytes": 384
     },
+    "preview/index.html": {
+      "sha256": "71a5adecef28d86c41cc5e5871ce96b6845ff8fa2374775c5eec3a13bf24f431",
+      "bytes": 12865
+    },
     "social/example-avatar-400.png": {
       "sha256": "b4cafe795a0ab75c88a0eadffa3361c30af05a4478a4687a6aae15d23f54a789",
       "bytes": 13369,
@@ -258,16 +262,16 @@
       "height": 630
     },
     "tokens/brand.css": {
-      "sha256": "eab60901f59a7ecb66b54bd34ca9c5d58f826c158e7a360d0bac9139b22b9e38",
-      "bytes": 841
+      "sha256": "cdb39a3e62b68cf1318933bb3fdd0fd8e3e9c579bc470559463f894d5bc6ff06",
+      "bytes": 1028
     },
     "tokens/contrast.json": {
-      "sha256": "1adf214e9b1a1876442cc05b89ca3290add3c30026e675c9acd7107b534d777a",
-      "bytes": 1414
+      "sha256": "efae109d7f2d50e2456c2dc9a44c7904d7785c2f1c51ee263fcc15cf4fbfc71a",
+      "bytes": 1708
     },
     "tokens/tokens.json": {
-      "sha256": "cff5f304dfcce4e784266b49666ed104f419f759e684e55c5928334d15032621",
-      "bytes": 2081
+      "sha256": "1576fa8bd53565474b2dd557164273a19a63ec7eb538b10e0779196ebafd22b5",
+      "bytes": 2674
     }
   },
   "brand": {
@@ -394,5 +398,25 @@
   "renderer": {
     "rsvg-convert": "2.63.4",
     "cairo": "1.18.6"
+  },
+  "roles": {
+    "light": [
+      "text",
+      "brand",
+      "on-brand",
+      "brand-text",
+      "focus",
+      "focus-on-brand",
+      "x-highlight"
+    ],
+    "dark": [
+      "text",
+      "brand",
+      "on-brand",
+      "brand-text",
+      "focus",
+      "focus-on-brand",
+      "x-highlight"
+    ]
   }
 }

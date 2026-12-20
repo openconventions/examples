@@ -93,17 +93,21 @@
       "sha256": "b9cb08259a4a13fddb7d34c62180cb1e69080c33dcfb126fb3b00af811fe92df",
       "bytes": 306
     },
+    "preview/index.html": {
+      "sha256": "53c697ddd8ca2f7c14818d1e9fc7938336f6d31058907927c50cb8a30dc95279",
+      "bytes": 10919
+    },
     "tokens/brand.css": {
-      "sha256": "01467a1624194e9a0ef2afaf48fdbd976d4251033b28df72807e0feb257e255a",
-      "bytes": 933
+      "sha256": "230269b20fe8472f14470e3e83dea7bd8b5ce153720c6e7540f672a157105e7c",
+      "bytes": 1126
     },
     "tokens/contrast.json": {
-      "sha256": "437323bc93d260b424e7287ac529053ca4238595cb7b410a7a5196f4511bd731",
-      "bytes": 1414
+      "sha256": "9bc0a9f75654724252c87a19d0825df54d708e938896756763bb913fb634ae2a",
+      "bytes": 1708
     },
     "tokens/tokens.json": {
-      "sha256": "d25d61e5195898d1f0c69801727395b6be52ca94118aaa84f80f44503f796ba7",
-      "bytes": 3397
+      "sha256": "2f6363c7c81d41f82f8b4cd63cbaf82abc7c059c5419f113bee4a4faf5be5724",
+      "bytes": 4104
     }
   },
   "brand": {
@@ -177,5 +181,25 @@
   "renderer": {
     "rsvg-convert": "2.63.4",
     "cairo": "1.18.6"
+  },
+  "roles": {
+    "light": [
+      "text",
+      "brand",
+      "on-brand",
+      "brand-text",
+      "focus",
+      "focus-on-brand",
+      "x-highlight"
+    ],
+    "dark": [
+      "text",
+      "brand",
+      "on-brand",
+      "brand-text",
+      "focus",
+      "focus-on-brand",
+      "x-highlight"
+    ]
   }
 }

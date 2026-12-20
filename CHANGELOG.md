@@ -45,3 +45,11 @@ All notable changes to this repository are documented here. The format follows
   vendored copy of `oc_release.py` equals the one of common. Every releasing folder has a
   `CHANGELOG.md` with its section `## [1.0.0]`, and the design systems name their `placement`
   instead of the old field `profile`, as the current bases require.
+- Re-synced to the bases after their second pilot (decisions 0027 and 0028 of the project
+  handbook): every brand has `focus-on-brand`, the same colour as its `focus`, which reaches
+  3 : 1 against its brand fill, so `check` no longer warns; the Example Co brand has the own role
+  `x-highlight` (`sun` behind highlighted words on light surfaces, `indigo` on dark ones, 4.5 : 1
+  against `text`), which Example Pay sets to `jade` on dark surfaces; the brand repository sets
+  the Git autonomy `edit` in `repository.toml`, stricter than the handbook's `branch` and so
+  without a deviation; the releases carry the new overview page `docs/handbook.md` of the handbook
+  and the preview page `preview/index.html` of each brand.

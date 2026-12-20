@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Pay 1.0.0</title>
+<style>
+body{margin:0;padding:24px;font:15px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}h3{font-size:15px;margin:0 0 8px}
+section{border:1px solid #8884;border-radius:8px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+figure{margin:0}figcaption{font-size:13px;margin-top:6px}
+.surface{display:flex;align-items:center;justify-content:center;height:120px;border-radius:6px;
+box-shadow:inset 0 0 0 1px #8888;padding:12px}
+.surface img{max-width:100%;max-height:100%}
+.any,.photo{background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/16px 16px}
+.swatch{display:flex;gap:8px;align-items:center;font-size:13px}
+.chip{flex:none;width:40px;height:40px;border-radius:6px;box-shadow:inset 0 0 0 1px #8888}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;text-align:left;
+border-bottom:1px solid #ddd;vertical-align:middle}
+.sample{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600}
+.fail{color:#b00020;font-weight:700}code{font-size:12px}
+.thumb{max-width:96px;max-height:48px;background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/8px 8px}
+</style>
+</head>
+<body>
+<h1>Example Pay</h1>
+<p>Release <code>example-co/brand-pay</code> 1.0.0, built with brand-base 0.1.0. Licence <code>CC-BY-4.0</code>; rights held by 2026 Open Conventions contributors, see <a href="../RIGHTS.md">RIGHTS.md</a>. Written by brand.py; files are found through <a href="../manifest.json">manifest.json</a>.</p>
+<h2>Logos</h2>
+<div class="grid">
+<figure><div class="surface" style="background:#f7f6f2"><img src="../logo/svg/example-pay-logo-horizontal-color-on-light.svg" alt="Example Pay: logo-horizontal-color-on-light"></div><figcaption><code>logo-horizontal-color-on-light</code><br>minimum width 120 px · PNG 640, 1280 · <a href="../logo/pdf/example-pay-logo-horizontal-color-on-light.pdf">PDF</a></figcaption></figure>
+<figure><div class="surface" style="background:#16181d"><img src="../logo/svg/example-pay-logo-horizontal-white-on-dark.svg" alt="Example Pay: logo-horizontal-white-on-dark"></div><figcaption><code>logo-horizontal-white-on-dark</code><br>minimum width 120 px · PNG 640, 1280 · <a href="../logo/pdf/example-pay-logo-horizontal-white-on-dark.pdf">PDF</a></figcaption></figure>
+<figure><div class="surface" style="background:#f7f6f2"><img src="../logo/svg/example-pay-logo-horizontal-black-on-light.svg" alt="Example Pay: logo-horizontal-black-on-light"></div><figcaption><code>logo-horizontal-black-on-light</code><br>minimum width 120 px · PNG 640, 1280 · <a href="../logo/pdf/example-pay-logo-horizontal-black-on-light.pdf">PDF</a></figcaption></figure>
+<figure><div class="surface" style="background:#f7f6f2"><img src="../logo/svg/example-pay-symbol-color-on-light.svg" alt="Example Pay: symbol-color-on-light"></div><figcaption><code>symbol-color-on-light</code><br>minimum width 16 px · PNG 256 · <a href="../logo/pdf/example-pay-symbol-color-on-light.pdf">PDF</a></figcaption></figure>
+</div>
+<h2>Palette</h2>
+<div class="grid">
+<div class="swatch"><span class="chip" style="background:#5459d9"></span><span><code>color.palette.indigo</code><br>#5459d9 · <code>--exp-palette-indigo</code></span></div>
+<div class="swatch"><span class="chip" style="background:#16181d"></span><span><code>color.palette.ink</code><br>#16181d · <code>--exp-palette-ink</code></span></div>
+<div class="swatch"><span class="chip" style="background:#14795a"></span><span><code>color.palette.jade</code><br>#14795a · <code>--exp-palette-jade</code></span></div>
+<div class="swatch"><span class="chip" style="background:#7fd8b4"></span><span><code>color.palette.jade-light</code><br>#7fd8b4 · <code>--exp-palette-jade-light</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>color.palette.paper</code><br>#f7f6f2 · <code>--exp-palette-paper</code></span></div>
+<div class="swatch"><span class="chip" style="background:#a9b0f5"></span><span><code>color.palette.periwinkle</code><br>#a9b0f5 · <code>--exp-palette-periwinkle</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f2b43c"></span><span><code>color.palette.sun</code><br>#f2b43c · <code>--exp-palette-sun</code></span></div>
+</div>
+<h2>Roles</h2>
+<section style="background:#f7f6f2;color:#16181d">
+<h3>light</h3>
+<div class="grid">
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>background</code><br>#f7f6f2 · <code>--exp-background</code></span></div>
+<div class="swatch"><span class="chip" style="background:#16181d"></span><span><code>text</code><br>#16181d · <code>--exp-text</code></span></div>
+<div class="swatch"><span class="chip" style="background:#14795a"></span><span><code>brand</code><br>#14795a · <code>--exp-brand</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>on-brand</code><br>#f7f6f2 · <code>--exp-on-brand</code></span></div>
+<div class="swatch"><span class="chip" style="background:#14795a"></span><span><code>brand-text</code><br>#14795a · <code>--exp-brand-text</code></span></div>
+<div class="swatch"><span class="chip" style="background:#16181d"></span><span><code>focus</code><br>#16181d · <code>--exp-focus</code></span></div>
+<div class="swatch"><span class="chip" style="background:#16181d"></span><span><code>focus-on-brand</code><br>#16181d · <code>--exp-focus-on-brand</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f2b43c"></span><span><code>x-highlight</code><br>#f2b43c · <code>--exp-x-highlight</code></span></div>
+</div>
+</section>
+<section style="background:#16181d;color:#f7f6f2">
+<h3>dark</h3>
+<div class="grid">
+<div class="swatch"><span class="chip" style="background:#16181d"></span><span><code>background</code><br>#16181d · <code>--exp-background</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>text</code><br>#f7f6f2 · <code>--exp-text</code></span></div>
+<div class="swatch"><span class="chip" style="background:#14795a"></span><span><code>brand</code><br>#14795a · <code>--exp-brand</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>on-brand</code><br>#f7f6f2 · <code>--exp-on-brand</code></span></div>
+<div class="swatch"><span class="chip" style="background:#7fd8b4"></span><span><code>brand-text</code><br>#7fd8b4 · <code>--exp-brand-text</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>focus</code><br>#f7f6f2 · <code>--exp-focus</code></span></div>
+<div class="swatch"><span class="chip" style="background:#f7f6f2"></span><span><code>focus-on-brand</code><br>#f7f6f2 · <code>--exp-focus-on-brand</code></span></div>
+<div class="swatch"><span class="chip" style="background:#14795a"></span><span><code>x-highlight</code><br>#14795a · <code>--exp-x-highlight</code></span></div>
+</div>
+</section>
+<h2>Contrast</h2>
+<table>
+<tr><th>Context</th><th>Pair</th><th>Sample</th><th>Ratio</th><th>Minimum</th><th>Result</th></tr>
+<tr><td>light</td><td><code>text</code> on <code>background</code></td><td><span class="sample" style="color:#16181d;background:#f7f6f2">Aa</span></td><td>16.42:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>light</td><td><code>on-brand</code> on <code>brand</code></td><td><span class="sample" style="color:#f7f6f2;background:#14795a">Aa</span></td><td>4.96:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>light</td><td><code>brand-text</code> on <code>background</code></td><td><span class="sample" style="color:#14795a;background:#f7f6f2">Aa</span></td><td>4.96:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>light</td><td><code>focus</code> on <code>background</code></td><td><span class="sample" style="color:#16181d;background:#f7f6f2">Aa</span></td><td>16.42:1</td><td>3.0:1</td><td>pass</td></tr>
+<tr><td>light</td><td><code>focus-on-brand</code> on <code>brand</code></td><td><span class="sample" style="color:#16181d;background:#14795a">Aa</span></td><td>3.3:1</td><td>3.0:1</td><td>pass</td></tr>
+<tr><td>light</td><td><code>x-highlight</code> on <code>text</code></td><td><span class="sample" style="color:#f2b43c;background:#16181d">Aa</span></td><td>9.61:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>dark</td><td><code>text</code> on <code>background</code></td><td><span class="sample" style="color:#f7f6f2;background:#16181d">Aa</span></td><td>16.42:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>dark</td><td><code>on-brand</code> on <code>brand</code></td><td><span class="sample" style="color:#f7f6f2;background:#14795a">Aa</span></td><td>4.96:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>dark</td><td><code>brand-text</code> on <code>background</code></td><td><span class="sample" style="color:#7fd8b4;background:#16181d">Aa</span></td><td>10.47:1</td><td>4.5:1</td><td>pass</td></tr>
+<tr><td>dark</td><td><code>focus</code> on <code>background</code></td><td><span class="sample" style="color:#f7f6f2;background:#16181d">Aa</span></td><td>16.42:1</td><td>3.0:1</td><td>pass</td></tr>
+<tr><td>dark</td><td><code>focus-on-brand</code> on <code>brand</code></td><td><span class="sample" style="color:#f7f6f2;background:#14795a">Aa</span></td><td>4.96:1</td><td>3.0:1</td><td>pass</td></tr>
+<tr><td>dark</td><td><code>x-highlight</code> on <code>text</code></td><td><span class="sample" style="color:#14795a;background:#f7f6f2">Aa</span></td><td>4.96:1</td><td>4.5:1</td><td>pass</td></tr>
+</table>
+<h2>Files per purpose</h2>
+<table>
+<tr><td><code>onLight</code></td><td><img class="thumb" src="../logo/svg/example-pay-logo-horizontal-color-on-light.svg" alt=""></td><td><a href="../logo/svg/example-pay-logo-horizontal-color-on-light.svg">logo/svg/example-pay-logo-horizontal-color-on-light.svg</a></td></tr>
+<tr><td><code>onDark</code></td><td><img class="thumb" src="../logo/svg/example-pay-logo-horizontal-white-on-dark.svg" alt=""></td><td><a href="../logo/svg/example-pay-logo-horizontal-white-on-dark.svg">logo/svg/example-pay-logo-horizontal-white-on-dark.svg</a></td></tr>
+<tr><td><code>print</code></td><td></td><td><a href="../logo/pdf/example-pay-logo-horizontal-color-on-light.pdf">logo/pdf/example-pay-logo-horizontal-color-on-light.pdf</a></td></tr>
+</table>
+<h2>Fonts</h2>
+<table>
+<tr><td><code>Example Grotesk</code><br>normal 300 800 · not shipped, shown in its fallback</td><td style="font-family:system-ui,sans-serif,sans-serif;font-style:normal;font-weight:300;font-size:20px">The quick brown fox jumps over the lazy dog 0123456789</td></tr>
+</table>
+</body>
+</html>

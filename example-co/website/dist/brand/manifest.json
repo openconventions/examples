@@ -135,17 +135,21 @@
       "sha256": "61e25f7729ed255050dc91cad16dcdaf11cbc9695cb417c716e71d1afffb6e16",
       "bytes": 376
     },
+    "preview/index.html": {
+      "sha256": "62a53cb288f90b8532552d14941f593040760daa55e65dae4058c51ad7721636",
+      "bytes": 10249
+    },
     "tokens/brand.css": {
-      "sha256": "00353b591b3f86ad9bad3591d2a19ead8a1583b01eea9f7b7289271f68025127",
-      "bytes": 832
+      "sha256": "f4be6ee4622a9aadf16a9aa5f0a8b3fda57f2bc5d2729c6345495f480380af73",
+      "bytes": 933
     },
     "tokens/contrast.json": {
-      "sha256": "e62c28942a3fcef9d706c24608c52f93253af718edbbefe50a1b90c58b75e062",
-      "bytes": 1414
+      "sha256": "378469f8e15265423a4e79ebe432ff78345048e2470db26c07e2dc6fa5d9744a",
+      "bytes": 1432
     },
     "tokens/tokens.json": {
-      "sha256": "78a87c0a2ccb88a855bc7cc4d8c52b978db9caac9e4a4df09116eb1c7032a05a",
-      "bytes": 1627
+      "sha256": "9e5d28d07bbe774ef7ae37a7b6d75b6870a48f81f6d9bcdc861a940743e8cbea",
+      "bytes": 1755
     }
   },
   "brand": {
@@ -226,5 +230,23 @@
   "renderer": {
     "rsvg-convert": "2.63.4",
     "cairo": "1.18.6"
+  },
+  "roles": {
+    "light": [
+      "text",
+      "brand",
+      "on-brand",
+      "brand-text",
+      "focus",
+      "focus-on-brand"
+    ],
+    "dark": [
+      "text",
+      "brand",
+      "on-brand",
+      "brand-text",
+      "focus",
+      "focus-on-brand"
+    ]
   }
 }

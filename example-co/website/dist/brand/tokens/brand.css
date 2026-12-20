@@ -15,6 +15,7 @@
   --exf-on-brand: #fbf8f3;
   --exf-brand-text: #b84e2a;
   --exf-focus: #1b1a17;
+  --exf-focus-on-brand: #1b1a17;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +26,7 @@
     --exf-on-brand: #fbf8f3;
     --exf-brand-text: #f2a07d;
     --exf-focus: #fbf8f3;
+    --exf-focus-on-brand: #fbf8f3;
   }
 }
 
@@ -35,4 +37,5 @@
   --exf-on-brand: #fbf8f3;
   --exf-brand-text: #f2a07d;
   --exf-focus: #fbf8f3;
+  --exf-focus-on-brand: #fbf8f3;
 }
