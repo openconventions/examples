@@ -39,6 +39,15 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Documentation: `README.md` follows the shared outline of the Open Conventions READMEs (run it,
+  what it shows, how it is wired). It says that Example Co does not select the reference kit
+  instead of announcing a base kit, names the six audited repositories and the checks the audit
+  runs, and says how the CC0-1.0 kit files are licensed; the details of each folder live in the
+  folder's `README.md`, what `scripts/check-local` checks in `AGENTS.md`, and the layout of one
+  repository in the adoption skill of handbook-base, which the README links. The handbook's
+  README names both core checks and rule `DOC-7`, the website's README its `repository.toml` with
+  the deviations, and the comment of `x-pr-checklist` the `repository.toml` that holds them.
+
 - Re-synced to the bases after decision 0031 of the project handbook: the vendored base
   releases ship `oc_tools.py` of common next to `oc_release.py`, and the handbook releases ship the
   handbook tool as `tools/handbook.py` with its package `tools/handbook_tool/`; the commands of

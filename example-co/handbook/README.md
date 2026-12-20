@@ -18,12 +18,13 @@ The handbook of the fictional Example Co, built with
   deviation in `repository.toml`, copied once into the repositories of kind `code`.
 - [`kit/x-pr-template/`](kit/x-pr-template/): an own check for rule `AGT-3`, which the audit runs
   in every repository of kind `code`: the copied template still has its section "Handbook". As
-  `AGT-3` is a `SHOULD` rule, it reports warnings. The seed check `agents-entry` of handbook-base
-  runs in every repository as well.
+  `AGT-3` is a `SHOULD` rule, it reports warnings. The checks `agents-entry` and `no-secret-files`
+  of handbook-base run in every repository as well.
 - [`dist/`](dist/): the built release `example-co/handbook` with its overview page for people,
   [`dist/docs/handbook.md`](dist/docs/handbook.md), and its kit, which every repository
   vendors into `external/handbook/`, this one included, and links with `handbook.py apply`
   according to its `repository.toml`.
 
 Decisions: the decisions of this repository are the profile and the deviations themselves,
-recorded in `handbook.toml`, `exceptions.toml` and their history.
+recorded in `handbook.toml`, `exceptions.toml` and their history. Every repository's `README.md`
+says where its decisions live (rule `DOC-7`); that is compliance, not a deviation.

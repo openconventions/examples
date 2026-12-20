@@ -1,6 +1,7 @@
 # Example Co brand
 
-The brand of the fictional Example Co, built with [brand-base](https://github.com/openconventions/brand-base):
+The brand of the fictional Example Co, a separate brand in a repository of its own, built with
+[brand-base](https://github.com/openconventions/brand-base):
 
 - [`src/identity.json`](src/identity.json): the horizontal logo and the symbol, each in colour and
   white and black, the own kind `x-pattern` on any surface (under CC0-1.0, so partners may use it

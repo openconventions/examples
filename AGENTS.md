@@ -11,6 +11,25 @@ of the bases.
 - `scripts/build` – syncs and builds every release of Example Co in dependency order; the first
   run installs Terrazzo into the design systems' `.ds-tools/` (network).
 
+## The integration test
+
+`scripts/check-local`, run by `scripts/check`, is read-only. It reads the findings object
+(`--json`) of every tool command and fails on any error or warning. It checks that:
+
+- every vendored release verifies against its manifest and equals the `dist/` it comes from, and
+  every vendored copy of `oc_release.py` and `oc_tools.py` equals the one in `../common/dist`;
+- each tool's `check` passes, every `dist/` is up to date (`build --check`) and the kit is applied
+  in every repository (`apply --check`);
+- the audit of Example Co passes with exactly the expected explanation and exception, and with the
+  checks of the kit passed where they apply;
+- both pages use only files their releases list, and every repository is declared, links and reads
+  the handbook and is REUSE-compliant on its own (`reuse lint` in every folder).
+
+It writes nothing outside a temporary folder in this repository, which it removes again, and needs
+no network once the `.ds-tools/` folders exist. The audit runs on a fixed date so the result stays
+the same; a separate warning appears when the exception in the handbook (until 2027-12-15) really
+expires within 60 days or has expired.
+
 ## Hard rules
 
 - Everything is invented: never use real organisations, brands, people, logos or texts.

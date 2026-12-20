@@ -12,7 +12,8 @@ inside its repository instead of consuming separate releases.
 | [`RIGHTS.md`](RIGHTS.md), [`LICENSES/`](LICENSES/) | Rights and licence texts of the embedded releases and of the repository |
 | `dist/brand/`, `dist/design-system/` | The two built releases, where the tools build an embedded brand and design system by default |
 | [`index.html`](index.html) | The page: light, dark and high contrast follow the system setting or the switcher, which sets `data-theme` and `data-contrast` |
-| [`AGENTS.md`](AGENTS.md) | Agent instructions with the repository's deviations from the handbook |
+| [`repository.toml`](repository.toml) | The declaration, with the repository's deviations from the handbook as `[[explanation]]` |
+| [`AGENTS.md`](AGENTS.md) | Agent instructions, which say where the deviations are |
 
 The guidelines of the Example Co brand apply to the embedded brand, with `clay` in place of
 `indigo`, `apricot` as its text colour on dark surfaces and "Example Field" as alternative text.
@@ -20,4 +21,5 @@ The guidelines of the Example Co brand apply to the embedded brand, with `clay` 
 The page has no build step of its own: serve this folder (`python3 -m http.server`) and open
 `index.html`.
 
-Decisions are recorded in [`docs/decisions/`](docs/decisions/).
+Decisions are recorded in [`docs/decisions/`](docs/decisions/), among them the choice of the
+profile "embedded" (0001).
