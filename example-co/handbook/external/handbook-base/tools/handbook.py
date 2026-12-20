@@ -2718,6 +2718,16 @@ def audit_licences(f, repo, name, base):
         folder = (release or text.parent).relative_to(repo).as_posix()
         say(f, "warning", f"{name}/LICENSES/{text.name}", "licence_missing" if release else "licence_in_sources",
             folder=f"{folder}/LICENSES" if release else folder, repository=name)
+    for release in releases:  # a text that an earlier release shipped and the repository kept
+        for path in sorted((release / "LICENSES").glob("*.txt")):
+            target = repo / "LICENSES" / path.name
+            try:
+                differs = target.is_file() and not target.is_symlink() and target.read_bytes() != path.read_bytes()
+            except OSError:
+                differs = False
+            if differs:
+                say(f, "warning", f"{name}/LICENSES/{path.name}", "licence_differs",
+                    release=f"{release.relative_to(repo).as_posix()}/LICENSES/{path.name}", repository=name)
     shipped = {path.stem for release in releases for path in (release / "LICENSES").glob("*.txt")}
     present = sorted(path for path in (repo / "LICENSES").glob("*.txt") if path.stem not in shipped)
     if present:
@@ -3522,11 +3532,14 @@ def render_report(report, t, findings=None):
     findings, the Finding items of the audit, give its findings and hints in that language too."""
     s, none, nothing = report["summary"], t("none"), t("report_nothing")
     if findings is None:
-        rows = [[t(f"level_{i['level']}"), i["where"], i["message"], i.get("hint", "")] for i in report["findings"]]
+        rows = [[t(f"level_{i['level']}"), i["where"], i["message"], i.get("hint", "")]
+                for i in report["findings"] if i["level"] in ("error", "warning")]
+        notes = [[i["where"], i["message"]] for i in report["findings"] if i["level"] == "note"]
     else:
         rows = [[t(f"level_{item.level}"), item.where, *localised_finding(item, t)]
                 for item in findings if item.level in ("error", "warning")]
         rows = [[*row[:3], row[3] or ""] for row in rows]
+        notes = [[item.where, localised_finding(item, t)[0]] for item in findings if item.level == "note"]
     blocks = [
         f"# {t('report_title', organisation=report['organisation'])}",
         "\n".join([
@@ -3539,6 +3552,7 @@ def render_report(report, t, findings=None):
         f"## {t('report_findings')}",
         table([t("report_level"), t("report_where"), t("report_finding"), t("report_hint")], rows)
         if rows else none,
+        *([f"## {t('report_notes')}", table([t("report_where"), t("report_finding")], notes)] if notes else []),
         f"## {t('exceptions')}",
         table(
             [t("report_rule"), t("report_revision"), t("scope"), t("granted"), t("expires"), t("report_status"),
