@@ -51,6 +51,12 @@ next to this repository (`../handbook-base/dist` and so on) and the `dist/` of t
 source becomes a `git` source pinned to a tag `vX.Y.Z`, which Renovate updates; an organisation
 does the same for its own handbook, brand and design system.
 
+Example Co does not vendor [common](https://github.com/openconventions/common), the repository of
+the parts every base shares: each base vendors it and ships `tools/oc_release.py` and the schemas
+of common in `schemas/common/v1/` in its own release, so the vendored bases are enough.
+`scripts/check-local` also checks that every vendored copy of `oc_release.py` equals the one in
+`../common/dist`.
+
 [vendir-directory]: https://carvel.dev/vendir/docs/v0.46.x/vendir-spec/
 
 ## One repository instead of six

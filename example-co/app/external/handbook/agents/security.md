@@ -8,9 +8,10 @@
 
 ### Rule
 
-Do not commit secrets, such as passwords, tokens or private keys, or real personal data, and do
-not write them into build outputs or kept logs. Refer to secrets through the environment or a
-secret store, and use fictional or generated data for tests and examples.
+Do not commit secrets, such as passwords, tokens or private keys, or real personal data, such as
+lists of members or customers, contact details or photos of people, and do not write them into
+build outputs or kept logs. Refer to secrets through the environment or a secret store, and use
+invented or generated data for tests, templates and examples.
 
 A repository made to hold real data, such as a research data set, keeps secrets out like every
 other one; for the data itself, the organisation's own rules for that repository apply instead.
@@ -19,20 +20,24 @@ If a secret was committed anyway, treat it as leaked: revoke or rotate it first,
 
 ### Example
 
-The application reads `DATABASE_URL` from the environment; the repository ships `.env.example`
-with placeholder values, and the test data uses `jane.doe@example.com`.
+The application reads `DATABASE_URL` from the environment, and the repository ships `.env.example`
+with placeholder values. The template for the membership form is filled in with
+`jane.doe@example.com`; the real forms stay in the club's member records.
 
-## SEC-4 (SHOULD): Material from live systems
+## SEC-4 (SHOULD): Material from live systems and about people
 
-**Short:** Material from live systems or customers lives outside the repository in `../_private/<repo>/`.
+**Short:** Material from live systems, customers or members lives outside the repository in `../_private/<repo>/`.
 
 ### Rule
 
-Keep exports, dumps, logs, screenshots and documents from live systems or customers outside the
-repository, in `../_private/<repo>/`, relative to the repository; `<repo>` stands for its name. Do not
-copy or link them into the repository; an ignored folder inside it is not enough.
+Keep exports, dumps, logs, screenshots and documents from live systems or about real people,
+such as customers or members, outside the repository, in `../_private/<repo>/`, relative to the
+repository; `<repo>` stands for its name. Do not copy or link them into the repository; an
+ignored folder inside it is not enough.
 
 ### Example
 
-To reproduce a bug, a support export goes to a folder `support` in `../_private/<repo>/`; the test that
-comes out of it uses a small, invented sample instead.
+To reproduce a bug, a support export goes to a folder `support` in `../_private/<repo>/`; the test
+that comes out of it uses a small, invented sample instead. The treasurer's bank export for the
+annual accounts goes to `../_private/<repo>/` too, and the repository keeps only the template of the
+report.

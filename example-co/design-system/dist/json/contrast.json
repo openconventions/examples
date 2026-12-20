@@ -668,7 +668,7 @@
             "colorScheme": "dark",
             "contrast": "standard"
           },
-          "ratio": 8.81,
+          "ratio": 8.8,
           "pass": true
         },
         {
@@ -676,7 +676,7 @@
             "colorScheme": "dark",
             "contrast": "high"
           },
-          "ratio": 8.81,
+          "ratio": 8.8,
           "pass": true
         }
       ]

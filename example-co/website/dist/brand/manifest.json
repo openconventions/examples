@@ -222,5 +222,9 @@
       "minWidth": 16,
       "surface": "light"
     }
+  },
+  "renderer": {
+    "rsvg-convert": "2.63.4",
+    "cairo": "1.18.6"
   }
 }

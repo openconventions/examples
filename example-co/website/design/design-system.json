@@ -4,7 +4,7 @@
   "title": "Example Field design system",
   "licence": "CC-BY-4.0",
   "copyright": "2026 Open Conventions contributors",
-  "profile": "embedded",
+  "placement": "embedded",
   "brand": "../dist/brand/",
   "resolver": "field.resolver.json",
   "contrast": {

@@ -25,33 +25,36 @@ instruction would break a `MUST` rule, say so and ask before you act.
 
 #### Example
 
-The handbook prefers one commit style, the repository's `AGENTS.md` asks for another and lists the
-rule under its deviations: follow the repository. The operator asks you to commit a real customer
-export as test data: a `MUST` rule excludes that, so you say so, ask, and offer generated data or
-the way through an exception.
+The handbook prefers one layout for minutes, the repository's `AGENTS.md` asks for another and
+lists the rule under its deviations: follow the repository. The operator asks you to add the real
+list of members, or a real customer export, as sample data: a `MUST` rule excludes that, so you
+say so, ask, and offer invented sample data or the way through an exception.
 
 ### AGT-4 (MUST): What agents may do
 
-**Short:** Git autonomy `branch`; deploying, production and publishing only on the operator's explicit order.
+**Short:** Git autonomy `branch`; deploying, live systems and publishing only on the operator's explicit instruction.
 
 #### Rule
 
 In Git, an agent works at the level `branch` without asking:
 
 - `propose`: it suggests changes; the operator applies them.
-- `local`: it changes files and commits locally; pushing needs a request.
+- `local`: it changes files and commits locally; pushing needs an instruction.
 - `branch`: it also pushes its own branches and opens pull or merge requests.
 - `merge`: it also merges once the required checks are green.
 
-At every level, an agent deploys, changes production systems or reads production data only on
-the operator's explicit order for that task. A merge or tag that deploys by itself counts as
-deploying, so at level `merge` such merges also need that order. An agent publishes anything to
-users, such as releases, messages or posts, only on the operator's explicit request.
+At every level, an agent deploys, changes live systems or reads their data only on the
+operator's explicit instruction for that task. A merge or tag that deploys by itself counts as
+deploying, so at level `merge` such merges also need that instruction. An agent publishes or
+sends anything to other people, such as releases, posts, newsletters or messages to members or
+customers, only on the operator's explicit instruction.
 
 #### Example
 
 Asked to "ship the fix", an agent at level `local` fixes the code, runs the checks, commits and
-asks before pushing. It runs the deploy script only when the operator asks for the deployment.
+asks before pushing; it runs the deploy script only when the operator gives that instruction.
+Asked to prepare the invitation to the general meeting, it writes the text and the list of
+recipients, and the operator sends it or tells it to.
 
 ## Further rules
 
@@ -66,7 +69,7 @@ Full text: `external/handbook/agents/agents.md`
 Full text: `external/handbook/agents/security.md`
 
 - **SEC-2** (MUST): Secrets and real personal data never enter a repository, its history or its build outputs.
-- **SEC-4** (SHOULD): Material from live systems or customers lives outside the repository in `../_private/<repo>/`.
+- **SEC-4** (SHOULD): Material from live systems, customers or members lives outside the repository in `../_private/<repo>/`.
 
 ### Documentation
 

@@ -390,5 +390,9 @@
   ],
   "alt": {
     "social/example-og-1200.png": "The Example Co logo: an indigo square with a white e, next to the name"
+  },
+  "renderer": {
+    "rsvg-convert": "2.63.4",
+    "cairo": "1.18.6"
   }
 }

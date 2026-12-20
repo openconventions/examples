@@ -27,3 +27,12 @@ All notable changes to this repository are documented here. The format follows
   `precedence = "closest"`.
 - Dev shell: `jsonschema` for Python, librsvg, Node.js and vendir.
 - Repository scaffold: dev shell, check gate, licences (REUSE), agent instructions.
+
+### Changed
+
+- Re-synced to the current bases and to `common` (decision 0026 of the project handbook): the
+  vendored base releases ship `oc_release.py` and the schemas of common in `schemas/common/v1/`;
+  `scripts/check-local` takes `../common/dist` into the read-only snapshot and checks that every
+  vendored copy of `oc_release.py` equals the one of common. Every releasing folder has a
+  `CHANGELOG.md` with its section `## [1.0.0]`, and the design systems name their `placement`
+  instead of the old field `profile`, as the current bases require.

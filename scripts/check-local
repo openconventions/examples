@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The integration test of the bases, run by scripts/check: read-only and offline.
 
-1. Every vendored release verifies against its manifest and equals the dist/ it comes from.
+1. Every vendored release verifies against its manifest and equals the dist/ it comes from, and
+   every vendored copy of oc_release.py equals the one of common.
 2. Each tool's check passes, every dist/ is up to date (build --check, at the tools' default
    output where they have one), and the kit is applied in every repository (apply --check).
 3. The audit of Example Co passes with exactly the expected explanation and exception, on a
@@ -31,7 +32,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ORG = ROOT / "example-co"
-BASES = [ROOT.parent / name / "dist" for name in ("handbook-base", "brand-base", "design-system-base")]
+BASES = [ROOT.parent / name / "dist" for name in ("common", "handbook-base", "brand-base", "design-system-base")]
+COMMON_LIBRARY = ROOT.parent / "common" / "dist" / "tools" / "oc_release.py"  # what every base ships
 FOLDERS = ["handbook", "brand", "brand-pay", "design-system", "app", "website"]
 AUDITED = FOLDERS  # the handbook repository included
 PAGES = ["website/index.html", "app/index.html"]
@@ -140,8 +142,11 @@ def check_vendored(oc_release):
     contents = {path.read_bytes() for path in copies}
     if len(contents) != 1:
         fail("the vendored copies of oc_release.py differ: " + ", ".join(str(p.relative_to(ORG)) for p in copies))
+    elif COMMON_LIBRARY.is_file() and contents != {COMMON_LIBRARY.read_bytes()}:
+        fail(f"the vendored copies of oc_release.py differ from {COMMON_LIBRARY}; rebuild the bases")
     else:
-        ok(f"the {len(copies)} vendored copies of oc_release.py are identical")
+        ok(f"the {len(copies)} vendored copies of oc_release.py are identical"
+           + (" to the one of common" if COMMON_LIBRARY.is_file() else ""))
 
 
 def check_tools():

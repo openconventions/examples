@@ -173,5 +173,9 @@
       "fallback": "system-ui, sans-serif",
       "redistribute": false
     }
-  ]
+  ],
+  "renderer": {
+    "rsvg-convert": "2.63.4",
+    "cairo": "1.18.6"
+  }
 }

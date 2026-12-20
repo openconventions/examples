@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openconventions.github.io/brand-base/schemas/v1/manifest.schema.json",
   "title": "Brand release manifest",
-  "description": "dist/manifest.json of a brand release: the release manifest of the handbook base plus usage and assets.",
+  "description": "dist/manifest.json of a brand release: the release manifest of common plus usage and assets.",
   "allOf": [
     {
-      "$ref": "https://openconventions.github.io/handbook-base/schemas/v1/manifest.schema.json"
+      "$ref": "https://openconventions.github.io/common/schemas/v1/manifest.schema.json"
     }
   ],
   "type": "object",
@@ -251,6 +251,18 @@
       "description": "Alternative text per image file, e.g. of the link preview.",
       "propertyNames": {
         "$ref": "#/$defs/path"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "renderer": {
+      "type": "object",
+      "description": "The versions of the renderer that wrote the PNG and PDF files, e.g. rsvg-convert and cairo; a rebuild with other versions gives other bytes.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": "string",

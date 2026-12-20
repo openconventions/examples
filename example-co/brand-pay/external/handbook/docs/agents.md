@@ -26,10 +26,10 @@ deviations explicit means nobody loses track of which rules really apply.
 
 ### Example
 
-The handbook prefers one commit style, the repository's `AGENTS.md` asks for another and lists the
-rule under its deviations: follow the repository. The operator asks you to commit a real customer
-export as test data: a `MUST` rule excludes that, so you say so, ask, and offer generated data or
-the way through an exception.
+The handbook prefers one layout for minutes, the repository's `AGENTS.md` asks for another and
+lists the rule under its deviations: follow the repository. The operator asks you to add the real
+list of members, or a real customer export, as sample data: a `MUST` rule excludes that, so you
+say so, ask, and offer invented sample data or the way through an exception.
 
 ## AGT-3 (SHOULD): Repositories follow a pinned handbook release
 
@@ -37,12 +37,13 @@ the way through an exception.
 
 ### Rule
 
-Vendor a release of the organisation's handbook into `external/handbook/`, check it against its
-manifest, and update it like any other dependency. Link or copy its agents' core to
-`.agents/handbook.md`, and start `AGENTS.md` with an instruction to read it.
+Keep a copy of a release of the organisation's handbook in `external/handbook/` (vendoring), check
+it against its manifest, and update it on purpose, like any other dependency. Link or copy its
+agents' core to `.agents/handbook.md`, and start `AGENTS.md` with an instruction to read it.
 
 List the repository's deviations in `AGENTS.md` under the heading "Deviations from the handbook",
-one item per rule: `- ID: reason`, with a reason of at least one full sentence.
+or that heading in the handbook's language, one item per rule: `- ID: reason`, with a reason of
+at least one full sentence.
 
 ### Why
 
@@ -54,33 +55,37 @@ place for deviations keeps them visible to people, agents and the audit.
 ```markdown
 ## Deviations from the handbook
 
-- GIT-1: Commits come from the site generator, which writes its own messages.
+- DOC-7: The club records its decisions in the minutes of the general meeting, kept by the board.
 ```
 
 ## AGT-4 (MUST): What agents may do
 
-**Short:** Git autonomy `branch`; deploying, production and publishing only on the operator's explicit order.
+**Short:** Git autonomy `branch`; deploying, live systems and publishing only on the operator's explicit instruction.
 
 ### Rule
 
 In Git, an agent works at the level `branch` without asking:
 
 - `propose`: it suggests changes; the operator applies them.
-- `local`: it changes files and commits locally; pushing needs a request.
+- `local`: it changes files and commits locally; pushing needs an instruction.
 - `branch`: it also pushes its own branches and opens pull or merge requests.
 - `merge`: it also merges once the required checks are green.
 
-At every level, an agent deploys, changes production systems or reads production data only on
-the operator's explicit order for that task. A merge or tag that deploys by itself counts as
-deploying, so at level `merge` such merges also need that order. An agent publishes anything to
-users, such as releases, messages or posts, only on the operator's explicit request.
+At every level, an agent deploys, changes live systems or reads their data only on the
+operator's explicit instruction for that task. A merge or tag that deploys by itself counts as
+deploying, so at level `merge` such merges also need that instruction. An agent publishes or
+sends anything to other people, such as releases, posts, newsletters or messages to members or
+customers, only on the operator's explicit instruction.
 
 ### Why
 
-Git work can be undone; a deployment, a change in production or a message to users often cannot.
-The organisation sets how much Git work it hands to agents, while the rest stays with people.
+Git work can be undone; a deployment, a change in a live system or a message to people often
+cannot. The organisation sets how much Git work it hands to agents, while the rest stays with
+people.
 
 ### Example
 
 Asked to "ship the fix", an agent at level `local` fixes the code, runs the checks, commits and
-asks before pushing. It runs the deploy script only when the operator asks for the deployment.
+asks before pushing; it runs the deploy script only when the operator gives that instruction.
+Asked to prepare the invitation to the general meeting, it writes the text and the list of
+recipients, and the operator sends it or tells it to.

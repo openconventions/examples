@@ -14,7 +14,8 @@ places disagree, fix the authoritative one and replace the other with a link.
 
 ### Example
 
-The `README.md` links to the commands in `AGENTS.md` instead of listing them a second time.
+The `README.md` links to the commands in `AGENTS.md` instead of listing them a second time. The
+dates of the meetings live in the shared calendar, and the newsletter links to it.
 
 ## DOC-7 (SHOULD): Decisions are recorded
 
@@ -22,13 +23,15 @@ The `README.md` links to the commands in `AGENTS.md` instead of listing them a s
 
 ### Rule
 
-Record decisions that are costly to reverse or that others will ask about, such as architecture,
-tools, data formats or licences, as one file per decision in `docs/decisions/`: context, options
-considered, decision and consequences. [MADR](https://adr.github.io/madr/) is a good format for
-this. When a later decision replaces one, mark the old record as superseded instead of deleting
-it.
+Record decisions that are costly to reverse or that others will ask about, such as structure,
+tools, data formats, licences, fees or the rules of membership, as one file per decision in
+`docs/decisions/`: context, options considered, decision and consequences.
+[MADR](https://adr.github.io/madr/) is a good format for this. A decision taken in a meeting
+links to its minutes. When a later decision replaces one, mark the old record as superseded
+instead of deleting it.
 
 ### Example
 
 The record `0003-store-sessions-in-the-database.md` in `docs/decisions/` names the options that
-were compared, the one chosen and what it costs.
+were compared, the one chosen and what it costs. The record `0007-annual-fee-from-2027.md` names
+the options the board discussed and links to the minutes of the general meeting that decided.

@@ -88,7 +88,7 @@
         ]
       },
       "title": "What agents may do",
-      "short": "Git autonomy `branch`; deploying, production and publishing only on the operator's explicit order.",
+      "short": "Git autonomy `branch`; deploying, live systems and publishing only on the operator's explicit instruction.",
       "language": "en",
       "params": {
         "git_autonomy": "branch"
@@ -158,8 +158,8 @@
           "all"
         ]
       },
-      "title": "Material from live systems",
-      "short": "Material from live systems or customers lives outside the repository in `../_private/<repo>/`.",
+      "title": "Material from live systems and about people",
+      "short": "Material from live systems, customers or members lives outside the repository in `../_private/<repo>/`.",
       "language": "en",
       "params": {
         "private_dir": "../_private/<repo>/"
