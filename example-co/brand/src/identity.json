@@ -4,6 +4,8 @@
   "name": "Example Co",
   "cssPrefix": "ex",
   "release": "example-co/brand",
+  "licence": "CC-BY-4.0",
+  "copyright": "2026 Open Conventions contributors",
   "assets": [
     {
       "source": "src/logo/horizontal.svg",
@@ -62,7 +64,8 @@
       "treatment": "color",
       "surface": "any",
       "minWidth": { "px": 48 },
-      "clearSpace": 0.1
+      "clearSpace": 0.1,
+      "licence": "CC0-1.0"
     }
   ],
   "shapes": {
@@ -72,6 +75,13 @@
   "vocabulary": {
     "kind": ["x-pattern"]
   },
+  "collections": [
+    {
+      "kind": "icons",
+      "source": "src/icons",
+      "types": ["svg"]
+    }
+  ],
   "fonts": [
     {
       "family": "Example Grotesk",
@@ -84,7 +94,7 @@
     }
   ],
   "web": {
-    "profile": "web-2026",
+    "profile": ["web-2026", "x-social"],
     "favicon": "src/web/favicon.svg",
     "appIcon": "src/logo/symbol.svg",
     "maskable": "src/web/maskable.svg",

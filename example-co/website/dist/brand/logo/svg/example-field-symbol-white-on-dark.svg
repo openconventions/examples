@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="64" role="img" viewBox="0 0 64 64" width="64">
+  <title>Example Field</title>
+  <circle cx="32" cy="32" fill="none" r="29.5" stroke="#ffffff" stroke-width="5"/>
+  <path d="M14 30H50M18 40H46M24 50H40" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="32" cy="17" fill="#ffffff" r="6"/>
+</svg>

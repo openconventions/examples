@@ -7,6 +7,18 @@
   },
   "executable": [],
   "files": {
+    "LICENSES/CC-BY-4.0.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "LICENSES/CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    "REUSE.toml": {
+      "sha256": "61f4a1b49a149a347ec0165f24641047cace943bc4b54b90b394c8060d754c6d",
+      "bytes": 541
+    },
     "RIGHTS.md": {
       "sha256": "edf695e9cec0d9a8da80d836ab5c288d8b599e3d9f69f0edcd4a71810ba81cfa",
       "bytes": 396
@@ -80,6 +92,18 @@
     "favicon/favicon.svg": {
       "sha256": "fd9bdc1d67311eca335c8d3a76bfe5f8bdb22ef77ac2ae8ab6553806d674026a",
       "bytes": 303
+    },
+    "icons/arrow-right.svg": {
+      "sha256": "0969948b49dbd2be3b3ef34eef6e47f9747e01b491b00598cc0298e265d9ab0e",
+      "bytes": 264
+    },
+    "icons/check.svg": {
+      "sha256": "c0b5ba240bd98c76ee216ff7c087f032ae8c89f66050c7e7c73120fb0f28fb6d",
+      "bytes": 253
+    },
+    "icons/device.svg": {
+      "sha256": "be1bcc254bcffbd552c1f0e3d2ff9d0e0bfaa4cf55be1b7bc5fbb327789c2f27",
+      "bytes": 321
     },
     "logo/pdf/example-logo-horizontal-black-on-light.pdf": {
       "sha256": "8a0739231091aeff85d0a090c1ecef77d3d024d33ef2a7f5440cc2c1e2a08b8b",
@@ -221,6 +245,12 @@
       "sha256": "ca4edf9d41de7980ae985e5a05bc6ad96247003b2650e052f6da9366d6d5a347",
       "bytes": 384
     },
+    "social/example-avatar-400.png": {
+      "sha256": "b4cafe795a0ab75c88a0eadffa3361c30af05a4478a4687a6aae15d23f54a789",
+      "bytes": 13369,
+      "width": 400,
+      "height": 400
+    },
     "social/example-og-1200.png": {
       "sha256": "84edcab11db2eaeed461f23201ce8edabd1b50fe4cd28f036fcc85a8a702d84a",
       "bytes": 13727,
@@ -245,12 +275,15 @@
     "name": "Example Co",
     "cssPrefix": "ex"
   },
+  "licence": "CC-BY-4.0",
+  "copyright": "2026 Open Conventions contributors",
   "usage": {
     "favicon": "favicon/favicon.svg",
     "appIcon": "app/web/icon-512.png",
     "maskable": "app/web/icon-maskable-512.png",
     "onLight": "logo/svg/example-logo-horizontal-color-on-light.svg",
     "onDark": "logo/svg/example-logo-horizontal-white-on-dark.svg",
+    "avatar": "social/example-avatar-400.png",
     "openGraph": "social/example-og-1200.png",
     "print": "logo/pdf/example-logo-horizontal-color-on-light.pdf"
   },
@@ -330,7 +363,18 @@
       "pdf": "logo/pdf/example-x-pattern-color-on-any.pdf",
       "aspect": 1.0,
       "minWidth": 48,
-      "surface": "any"
+      "surface": "any",
+      "licence": "CC0-1.0",
+      "copyright": "2026 Open Conventions contributors"
+    }
+  },
+  "collections": {
+    "icons": {
+      "files": [
+        "icons/arrow-right.svg",
+        "icons/check.svg",
+        "icons/device.svg"
+      ]
     }
   },
   "fonts": [

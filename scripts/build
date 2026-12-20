@@ -20,18 +20,20 @@ ds() {
 prepare() { printf '\n== build %s\n' "$1" && scripts/sync "$1"; }
 
 prepare handbook
-(cd example-co/handbook && handbook build . --out dist)
+(cd example-co/handbook && handbook build .)
+scripts/sync handbook # the handbook repository follows its own release
 
 prepare brand
-(cd example-co/brand && brand build . --out dist)
+(cd example-co/brand && brand build .)
 
 prepare brand-pay
-(cd example-co/brand-pay && brand build . --out dist)
+(cd example-co/brand-pay && brand build .)
 
 prepare design-system
-(cd example-co/design-system && ds . build . --out dist)
+(cd example-co/design-system && ds . build .)
 
 prepare app # builds nothing: it only vendors the releases above
 
 prepare website
-(cd example-co/website && brand build . --out dist/brand && ds design build design --out dist/design-system)
+# Embedded: the brand builds into dist/brand/, the design system into dist/design-system/.
+(cd example-co/website && brand build . && ds design build design)

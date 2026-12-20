@@ -8,9 +8,10 @@ The brand of Example Co: SVG sources and tokens in `src/`, built with brand-base
 
 - `vendir sync` – vendors brand-base and the handbook into `external/` as `vendir.yml` pins them.
 - `python3 external/brand-base/tools/brand.py check .` – checks sources, tokens and contrast.
-- `python3 external/brand-base/tools/brand.py build . --out dist` – builds the release.
+- `python3 external/brand-base/tools/brand.py build .` – builds the release into `dist/`.
 
 ## Hard rules
 
-- `dist/` and `external/` are generated; change `src/`, `VERSION` or `RIGHTS.md` and build again.
+- `dist/` and `external/` are generated; change `src/`, `profiles/`, `VERSION`, `RIGHTS.md` or
+  `LICENSES/` and build again.
 - Artwork has no `<text>` elements; letters are paths.

@@ -8,11 +8,11 @@ The product page of Example Field, with its brand and design system embedded in 
 ## Commands
 
 - `vendir sync` – vendors brand-base, design-system-base and the handbook into `external/`.
-- `python3 external/brand-base/tools/brand.py build . --out dist/brand` – builds the embedded brand.
+- `python3 external/brand-base/tools/brand.py build .` – builds the embedded brand into `dist/brand/`.
 - `python3 external/design-system-base/tools/ds.py install design` – installs the pinned Terrazzo
   into `design/.ds-tools/` (needs network once).
-- `python3 external/design-system-base/tools/ds.py build design --out dist/design-system` – builds
-  the embedded design system on `dist/brand/`.
+- `python3 external/design-system-base/tools/ds.py build design` – builds the embedded design system
+  on `dist/brand/` into `dist/design-system/`.
 - `python3 -m http.server` – serves the page on <http://localhost:8000/>.
 
 ## Hard rules

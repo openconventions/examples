@@ -7,9 +7,10 @@ inside its repository instead of consuming separate releases.
 | Path | Content |
 | --- | --- |
 | [`design/brand/`](design/brand/) | The embedded brand: `identity.json`, `tokens.json` and its SVG sources |
-| [`design/design-system.json`](design/design-system.json) | The embedded design system, with [`tokens.json`](design/tokens.json), [`field.resolver.json`](design/field.resolver.json), its modes and its own [`VERSION`](design/VERSION) |
-| [`VERSION`](VERSION), [`RIGHTS.md`](RIGHTS.md) | Version and rights of the embedded brand release |
-| `dist/brand/`, `dist/design-system/` | The two built releases |
+| [`design/design-system.json`](design/design-system.json) | The embedded design system, with [`tokens.json`](design/tokens.json), [`field.resolver.json`](design/field.resolver.json) and its modes |
+| [`design/VERSION`](design/VERSION) | The one version of both embedded releases |
+| [`RIGHTS.md`](RIGHTS.md), [`LICENSES/`](LICENSES/) | Rights and licence texts of the embedded releases and of the repository |
+| `dist/brand/`, `dist/design-system/` | The two built releases, where the tools build an embedded brand and design system by default |
 | [`index.html`](index.html) | The page: light, dark and high contrast follow the system setting or the switcher, which sets `data-theme` and `data-contrast` |
 | [`AGENTS.md`](AGENTS.md) | Agent instructions with the repository's deviations from the handbook |
 

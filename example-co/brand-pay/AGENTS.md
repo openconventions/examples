@@ -9,7 +9,7 @@ Example Pay, a sub-brand of Example Co: it pins the Example Co brand release in
 
 - `vendir sync` – vendors brand-base, the parent brand and the handbook into `external/`.
 - `python3 external/brand-base/tools/brand.py check .` – checks the brand and its parent.
-- `python3 external/brand-base/tools/brand.py build . --out dist` – builds the release.
+- `python3 external/brand-base/tools/brand.py build .` – builds the release into `dist/`.
 
 ## Hard rules
 

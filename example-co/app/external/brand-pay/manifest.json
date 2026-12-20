@@ -7,6 +7,14 @@
   },
   "executable": [],
   "files": {
+    "LICENSES/CC-BY-4.0.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "REUSE.toml": {
+      "sha256": "d354114f371c7c1734a0a0c41b305dc03fdc11cd39938af227c4a7d130b8d6ef",
+      "bytes": 226
+    },
     "RIGHTS.md": {
       "sha256": "f5a5aae415c955e83f28dbc1ed0270cf538e05e7be442b934f0611132c69e13b",
       "bytes": 312
@@ -103,6 +111,8 @@
     "name": "Example Pay",
     "cssPrefix": "exp"
   },
+  "licence": "CC-BY-4.0",
+  "copyright": "2026 Open Conventions contributors",
   "usage": {
     "onLight": "logo/svg/example-pay-logo-horizontal-color-on-light.svg",
     "onDark": "logo/svg/example-pay-logo-horizontal-white-on-dark.svg",

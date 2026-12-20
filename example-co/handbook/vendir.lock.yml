@@ -3,5 +3,7 @@ directories:
 - contents:
   - directory: {}
     path: handbook-base
+  - directory: {}
+    path: handbook
   path: external
 kind: LockConfig

@@ -87,7 +87,7 @@ Full text: `external/handbook/agents/dependencies.md`
 
 - **DEP-1** (SHOULD): Dependencies are pinned and kept current by an automated update service.
 
-### Hardware
+### Demo devices
 
 Full text: `external/handbook/agents/hardware.md`
 

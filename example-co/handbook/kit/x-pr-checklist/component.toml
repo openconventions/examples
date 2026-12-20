@@ -1,0 +1,14 @@
+# An own component of Example Co: a pull request template that asks for the rules a change
+# touches (rule PRE-1), copied once into repositories with code.
+id = "x-pr-checklist"
+kind = "template"
+pack = "core"
+description = "A pull request template that asks which rules and deviations a change touches."
+applies_to = { kind = ["code"], visibility = ["all"] }
+implements = ["PRE-1"]
+licence = "CC0-1.0"
+delivery = "scaffold"
+
+[[targets]]
+source = "pull_request_template.md"
+path = ".github/pull_request_template.md"

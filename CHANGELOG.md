@@ -14,6 +14,16 @@ All notable changes to this repository are documented here. The format follows
   and, where it releases something, its built release.
 - `scripts/sync` (vendir directory sources on the bases' and the sibling folders' `dist/`),
   `scripts/build` (every release in dependency order) and `scripts/check-local`, the read-only
-  integration test of the bases run by `scripts/check`.
+  integration test of the bases run by `scripts/check`, which reads the findings object
+  (`--json`) of every tool command and fails on any error or warning.
+- Example Co on the extension model and the kit of the bases: a `repository.toml` in every
+  repository, the kit applied with `handbook.py apply` (the handbook repository follows its own
+  release), the own kit component `x-pr-checklist`, own area titles in English and German, the
+  own brand profile `x-social`, a collection of icons, own rights of the `x-pattern` artwork, and
+  the black and white variants or their `deviations` in every brand.
+- Licences: `organisation.licence` and `organisation.copyright` of the handbook, `licence` and
+  `copyright` of every brand and design system, `VERSION` as the one version source of the
+  handbook and of the embedded releases (`website/design/VERSION`), and every `REUSE.toml` with
+  `precedence = "closest"`.
 - Dev shell: `jsonschema` for Python, librsvg, Node.js and vendir.
 - Repository scaffold: dev shell, check gate, licences (REUSE), agent instructions.

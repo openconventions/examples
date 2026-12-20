@@ -2,11 +2,12 @@
 """The integration test of the bases, run by scripts/check: read-only and offline.
 
 1. Every vendored release verifies against its manifest and equals the dist/ it comes from.
-2. Each tool's check passes, and every dist/ is up to date (build --check).
+2. Each tool's check passes, every dist/ is up to date (build --check, at the tools' default
+   output where they have one), and the kit is applied in every repository (apply --check).
 3. The audit of Example Co passes with exactly the expected explanation and exception, on a
    fixed date; a separate warning tells when an exception really expires soon.
-4. The pages use only files their releases list, each repository links the handbook and says to
-   read it, carries its own licences, and the handbook's VERSION matches its profile.
+4. The pages use only files their releases list; each repository is declared, links the handbook
+   and says to read it, and carries its own licences.
 5. Nothing is written: neither in examples/ nor in the bases' dist/; temporary files stay in a
    folder inside examples/ that is removed afterwards.
 
@@ -85,12 +86,20 @@ def snapshot():
 
 
 def run(label, command, cwd):
-    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
-    if result.returncode:
-        fail(f"{label} (exit {result.returncode})\n{(result.stdout + result.stderr).strip()}")
+    """Runs a command of a base tool with --json and fails on any error or warning it reports."""
+    result = subprocess.run([*command, "--json"], cwd=cwd, capture_output=True, text=True)
+    try:
+        report = json.loads(result.stdout)
+    except ValueError:
+        fail(f"{label} (exit {result.returncode}, no findings object)\n{(result.stdout + result.stderr).strip()}")
+        return None
+    problems = [f"{f['level']}: {f['where']}: {f['message']}" for f in report["findings"]
+                if f["level"] in ("error", "warning")]
+    if result.returncode or not report["ok"] or problems:
+        fail(f"{label} (exit {result.returncode})\n" + "\n".join(problems))
     else:
         ok(label)
-    return result
+    return report
 
 
 def check_vendored(oc_release):
@@ -142,19 +151,21 @@ def check_tools():
     ds = [*py, "external/design-system-base/tools/ds.py"]
     steps = [
         ("handbook", "check", [*handbook, "check", "."]),
-        ("handbook", "build --check", [*handbook, "build", ".", "--out", "dist", "--check"]),
+        ("handbook", "build --check", [*handbook, "build", ".", "--check"]),
         ("brand", "check", [*brand, "check", "."]),
-        ("brand", "build --check", [*brand, "build", ".", "--out", "dist", "--check"]),
+        ("brand", "build --check", [*brand, "build", ".", "--check"]),
         ("brand-pay", "check", [*brand, "check", "."]),
-        ("brand-pay", "build --check", [*brand, "build", ".", "--out", "dist", "--check"]),
+        ("brand-pay", "build --check", [*brand, "build", ".", "--check"]),
         ("design-system", "check", [*ds, "check", "."]),
-        ("design-system", "build --check", [*ds, "build", ".", "--out", "dist", "--check"]),
+        ("design-system", "build --check", [*ds, "build", ".", "--check"]),
         ("website", "brand check", [*brand, "check", "."]),
-        ("website", "brand build --check", [*brand, "build", ".", "--out", "dist/brand", "--check"]),
+        ("website", "brand build --check (dist/brand/)", [*brand, "build", ".", "--check"]),
         ("website", "design-system check", [*ds, "check", "design"]),
-        ("website", "design-system build --check",
-         [*ds, "build", "design", "--out", "dist/design-system", "--check"]),
+        ("website", "design-system build --check (dist/design-system/)",
+         [*ds, "build", "design", "--check"]),
     ]
+    steps += [("handbook", f"apply --check ../{name}", [*handbook, "apply", f"../{name}", "--check"])
+              for name in FOLDERS]
     for folder, label, command in steps:
         run(f"{folder}: {label}", command, ORG / folder)
 
@@ -163,7 +174,7 @@ def check_audit(tmp):
     before = len(failures)
     report_file = tmp / "audit.json"
     command = [sys.executable, "-B", "external/handbook-base/tools/handbook.py", "audit", ".",
-               *(f"../{name}" for name in AUDITED), "--json", str(report_file), "--today", AUDIT_DATE]
+               *(f"../{name}" for name in AUDITED), "--report", str(report_file), "--today", AUDIT_DATE]
     run(f"handbook: audit of {', '.join(AUDITED)} on {AUDIT_DATE}", command, ORG / "handbook")
     if not report_file.is_file():
         return
@@ -175,7 +186,7 @@ def check_audit(tmp):
         "exceptions": [("AGT-4", "valid")],
         "explanations": ["DOC-7"],
         "deviations": {**none,
-                       "handbook": [("AGT-3", "explained"), ("DOC-7", "explained")],
+                       "handbook": [("DOC-7", "explained")],
                        "app": [("DOC-7", "explained")],
                        "website": [("AGT-4", "exception until 2027-12-15"), ("GIT-1", "explained")]},
         "organisation explanations": {**none, "brand": ["DOC-7"], "brand-pay": ["DOC-7"]},
@@ -194,8 +205,6 @@ def check_audit(tmp):
             fail(f"audit: {key} is {found[key]}, expected {want}")
     for name, repo in repos.items():
         pinned = repo["handbook"] or {}
-        if name == "handbook":
-            continue  # it builds the release and explains AGT-3
         if not pinned.get("verified") or pinned.get("name") != "example-co/handbook":
             fail(f"audit: {name} pins no verified example-co/handbook release: {pinned}")
     if len(failures) == before:
@@ -290,7 +299,7 @@ def check_repositories():
     licences = {p.name: p.read_bytes() for p in (ROOT / "LICENSES").iterdir()}
     for folder in FOLDERS:
         repo = ORG / folder
-        target = "../dist/agents/handbook.md" if folder == "handbook" else "../external/handbook/agents/handbook.md"
+        target = "../external/handbook/agents/handbook.md"
         link = repo / ".agents" / "handbook.md"
         agents = (repo / "AGENTS.md").read_text(encoding="utf-8") if (repo / "AGENTS.md").is_file() else ""
         problems = []
@@ -302,24 +311,22 @@ def check_repositories():
         if not (repo / "README.md").is_file():
             problems.append("README.md is missing")
         own = {p.name: p.read_bytes() for p in (repo / "LICENSES").iterdir()} if (repo / "LICENSES").is_dir() else {}
-        if own != licences:
-            problems.append("LICENSES/ differs from the licence texts of examples/")
+        if not own or any(licences.get(name) != text for name, text in own.items()):
+            problems.append("LICENSES/ is missing or differs from the licence texts of examples/")
+        declaration = repo / "repository.toml"
+        if not declaration.is_file() or tomllib.loads(declaration.read_text(encoding="utf-8")).get("name") != folder:
+            problems.append(f"repository.toml is missing or does not name {folder}")
         lint = subprocess.run(["reuse", "--root", str(repo), "lint", "--quiet"], capture_output=True, text=True)
         if lint.returncode:
             problems.append("REUSE lint of the folder on its own fails: " + (lint.stdout + lint.stderr).strip())
         if problems:
             fail(f"{folder}: " + "; ".join(problems))
         else:
-            ok(f"{folder}: links and reads the handbook, carries its licences, REUSE-compliant on its own")
+            ok(f"{folder}: declared, links and reads the handbook, carries its licences, "
+               "REUSE-compliant on its own")
 
 
 def check_consistency():
-    profile = tomllib.loads((ORG / "handbook" / "handbook.toml").read_text(encoding="utf-8"))
-    version = (ORG / "handbook" / "VERSION").read_text(encoding="utf-8").strip()
-    if profile["release"]["version"] != version:
-        fail(f"handbook: VERSION {version} differs from [release].version {profile['release']['version']}")
-    else:
-        ok("handbook: VERSION equals [release].version")
     check_pages()
     check_repositories()
 

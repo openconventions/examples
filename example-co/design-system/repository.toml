@@ -1,0 +1,4 @@
+# The declaration of this repository of Example Co (handbook-base, spec/profiles.md).
+name = "design-system"
+kind = ["code"]
+visibility = "private"

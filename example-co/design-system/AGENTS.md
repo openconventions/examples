@@ -11,7 +11,7 @@ The design system of Example Co on its brand release: tokens in `src/`, configur
 - `python3 external/design-system-base/tools/ds.py install .` – installs the pinned Terrazzo into
   `.ds-tools/` (needs network once).
 - `python3 external/design-system-base/tools/ds.py check .` – checks names, modes and contrast.
-- `python3 external/design-system-base/tools/ds.py build . --out dist` – builds the release.
+- `python3 external/design-system-base/tools/ds.py build .` – builds the release into `dist/`.
 
 ## Hard rules
 

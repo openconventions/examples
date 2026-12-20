@@ -4,6 +4,8 @@
   "name": "Example Field",
   "cssPrefix": "exf",
   "release": "example-co/website/brand",
+  "licence": "CC-BY-4.0",
+  "copyright": "2026 Open Conventions contributors",
   "assets": [
     {
       "source": "design/brand/logo/horizontal.svg",
@@ -36,6 +38,22 @@
       "source": "design/brand/logo/symbol.svg",
       "kind": "symbol",
       "treatment": "color",
+      "surface": "light",
+      "minWidth": { "px": 16 },
+      "clearSpace": 0.25
+    },
+    {
+      "source": "design/brand/logo/symbol-white.svg",
+      "kind": "symbol",
+      "treatment": "white",
+      "surface": "dark",
+      "minWidth": { "px": 16 },
+      "clearSpace": 0.25
+    },
+    {
+      "source": "design/brand/logo/symbol-black.svg",
+      "kind": "symbol",
+      "treatment": "black",
       "surface": "light",
       "minWidth": { "px": 16 },
       "clearSpace": 0.25

@@ -1,0 +1,108 @@
+{
+  "name": "example-co/handbook",
+  "version": "1.0.0",
+  "standard": {
+    "name": "openconventions/handbook-base",
+    "version": "0.1.0"
+  },
+  "executable": [],
+  "files": {
+    "LICENSES/Apache-2.0.txt": {
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bytes": 10280
+    },
+    "LICENSES/CC-BY-4.0.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "LICENSES/CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    "REUSE.toml": {
+      "sha256": "28a4f96a4a43be9f25d608fa114beb5c3362d7c0a9858f83b0b2778d16ec20eb",
+      "bytes": 1499
+    },
+    "agents/agents.md": {
+      "sha256": "f49143dd62db7fde5af152bd56368698794043dc875718edd11848eaa93ef7ad",
+      "bytes": 3025
+    },
+    "agents/dependencies.md": {
+      "sha256": "c3c45139d8546c524e05f4241706f0dc2cf68e4da7a865609a56c098f59b8487",
+      "bytes": 876
+    },
+    "agents/documentation.md": {
+      "sha256": "263fb2bea28fd1071b0f1daa55960f2ada96ece476db21006000c751655dd035",
+      "bytes": 1420
+    },
+    "agents/git.md": {
+      "sha256": "404cac95adcddb2ae2f821b44bc2b547eb28bca2f7c21b5ed2cb49c5d82c5d05",
+      "bytes": 661
+    },
+    "agents/handbook.md": {
+      "sha256": "2aef2ba3a3a381c264d7242368906be4b0e4b8a2ff8a88582957a827a9cb8c0d",
+      "bytes": 3863
+    },
+    "agents/hardware.md": {
+      "sha256": "513b2f249b9f42509feba79cccfb49fdd178dd800bc9bccf90d120327e410cc0",
+      "bytes": 605
+    },
+    "agents/security.md": {
+      "sha256": "42d954b5f8063b2dfaf8ce370c9a906126b44e44ef3274b4cddcdd4538af1efb",
+      "bytes": 1700
+    },
+    "docs/agents.md": {
+      "sha256": "0c983906dbd29918ada8c3d5bb6044f455cedf1b561806f2b1843f42169841db",
+      "bytes": 3586
+    },
+    "docs/dependencies.md": {
+      "sha256": "0924449ec5aa06e40f43cf2948c9e473174c04a4aa2f4c8b7a1ce1ae2e7a2727",
+      "bytes": 1021
+    },
+    "docs/deviations.md": {
+      "sha256": "e662033bc204531eb07bfdd095c89abf83e9911388be9b995aa2267f2687972f",
+      "bytes": 1183
+    },
+    "docs/documentation.md": {
+      "sha256": "c03ce78ff18e981eaf850acab1e2144c84e832e844f31c6ec4ad99599cd22447",
+      "bytes": 1642
+    },
+    "docs/git.md": {
+      "sha256": "7966bc6737f5e0d91fae90bdfa7cce7c0d507b8bdb7a885e6fccc5b8a0bfb60e",
+      "bytes": 776
+    },
+    "docs/hardware.md": {
+      "sha256": "4bdfd528af551e1640d613bd24e65e8fe8c8a4c0e145a57d9b0582c3659cc725",
+      "bytes": 745
+    },
+    "docs/security.md": {
+      "sha256": "a442097f273d66890f96b662866eea5d75eddcfd39172c01f85aeeae5855a7c9",
+      "bytes": 2038
+    },
+    "kit/decision-record/template.md": {
+      "sha256": "a81fccce990b5339f0d13cfcfe9b709aa6a82634a8ba2e4817fb682821db68fa",
+      "bytes": 805
+    },
+    "kit/editorconfig/editorconfig": {
+      "sha256": "7f19ebcea2862c8e80138421ccbdf4306f9c12a56ae4d0f7335d68ce84f3462f",
+      "bytes": 433
+    },
+    "kit/review-deviations/SKILL.md": {
+      "sha256": "b9ff2d6026e72c4135932f2ce7763a17cbb27a3cfc242f4836cf387ffec25390",
+      "bytes": 1496
+    },
+    "kit/x-pr-checklist/pull_request_template.md": {
+      "sha256": "ae47d7cf0a76906f9c894eba062e93bb99be201bc9c9d9d7a88770ac38987a84",
+      "bytes": 464
+    },
+    "kit.json": {
+      "sha256": "986a09e5b3c8415bcb9ce5b82850eea0e9b5506a2773ae121beb5298c1b10bb0",
+      "bytes": 3387
+    },
+    "rules.json": {
+      "sha256": "e3778de363f20705d8cf76e63b6c9b3ce604ea4cdfb48b6491a9b498af5e49c2",
+      "bytes": 8229
+    }
+  },
+  "language": "en"
+}

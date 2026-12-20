@@ -7,6 +7,14 @@
   },
   "executable": [],
   "files": {
+    "LICENSES/CC-BY-4.0.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "REUSE.toml": {
+      "sha256": "c4133ec38ce95365442c96041dfd9d0e765976320da2273cf0e3f25936f9a23e",
+      "bytes": 205
+    },
     "catalog/index.html": {
       "sha256": "f08177ddeafe9c89a9fb84c5794815026d025c52a11235f5ff6644e3d63d44f5",
       "bytes": 31085
@@ -20,8 +28,8 @@
       "bytes": 18773
     },
     "json/tokens.json": {
-      "sha256": "22ea2d10fd5c9b444573d58b22379d9e487f50d2b0e84a7c55af2c49f9345bc4",
-      "bytes": 86533
+      "sha256": "f66eb2b15da2001d1a51cb5bd7462f947ceb57d3ea4c177461558bf2760256e7",
+      "bytes": 86746
     },
     "ts/tokens.ts": {
       "sha256": "e9320a826ea88fa7b22549495256c9258b508a04679c1aa7ee76f4a523c861ea",

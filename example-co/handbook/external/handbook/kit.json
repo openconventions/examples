@@ -1,0 +1,148 @@
+{
+  "release": {
+    "name": "example-co/handbook",
+    "version": "1.0.0"
+  },
+  "standard": {
+    "name": "openconventions/handbook-base",
+    "version": "0.1.0"
+  },
+  "handbook_dir": "external/handbook/",
+  "components": [
+    {
+      "id": "decision-record",
+      "origin": "catalogue",
+      "kind": "template",
+      "pack": "core",
+      "description": "A template for one decision record: context, options, decision and consequences.",
+      "licence": "CC0-1.0",
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "DOC-7"
+      ],
+      "delivery": "scaffold",
+      "options": {},
+      "targets": [
+        {
+          "source": "kit/decision-record/template.md",
+          "path": "docs/decisions/template.md"
+        }
+      ]
+    },
+    {
+      "id": "editorconfig",
+      "origin": "catalogue",
+      "kind": "config",
+      "pack": "software",
+      "description": "A base EditorConfig: UTF-8, LF line endings, a final newline and space indentation.",
+      "licence": "Apache-2.0",
+      "applies_to": {
+        "kind": [
+          "code"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [],
+      "delivery": "reference",
+      "options": {},
+      "targets": [
+        {
+          "source": "kit/editorconfig/editorconfig",
+          "path": ".editorconfig"
+        }
+      ]
+    },
+    {
+      "id": "handbook-core",
+      "origin": "catalogue",
+      "kind": "config",
+      "pack": "core",
+      "description": "Links the agents' core of the vendored handbook release to .agents/handbook.md.",
+      "licence": null,
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "AGT-3"
+      ],
+      "delivery": "reference",
+      "options": {},
+      "targets": [
+        {
+          "source": "agents/handbook.md",
+          "path": ".agents/handbook.md"
+        }
+      ]
+    },
+    {
+      "id": "review-deviations",
+      "origin": "catalogue",
+      "kind": "skill",
+      "pack": "core",
+      "description": "An agent skill that checks the rules and deviations a change touches before it is made.",
+      "licence": "CC-BY-4.0",
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "PRE-1"
+      ],
+      "delivery": "reference",
+      "options": {
+        "skills_dir": ".agents/skills/"
+      },
+      "targets": [
+        {
+          "source": "kit/review-deviations/SKILL.md",
+          "path": ".agents/skills/review-deviations/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "x-pr-checklist",
+      "origin": "own",
+      "kind": "template",
+      "pack": "core",
+      "description": "A pull request template that asks which rules and deviations a change touches.",
+      "licence": "CC0-1.0",
+      "applies_to": {
+        "kind": [
+          "code"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "PRE-1"
+      ],
+      "delivery": "scaffold",
+      "options": {},
+      "targets": [
+        {
+          "source": "kit/x-pr-checklist/pull_request_template.md",
+          "path": ".github/pull_request_template.md"
+        }
+      ]
+    }
+  ]
+}

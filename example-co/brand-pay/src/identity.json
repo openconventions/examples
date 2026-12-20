@@ -4,6 +4,8 @@
   "name": "Example Pay",
   "cssPrefix": "exp",
   "release": "example-co/brand-pay",
+  "licence": "CC-BY-4.0",
+  "copyright": "2026 Open Conventions contributors",
   "assets": [
     {
       "source": "src/logo/horizontal.svg",
@@ -50,5 +52,9 @@
     "source": "external/brand-example",
     "version": "1.0.0",
     "relation": "sub"
+  },
+  "deviations": {
+    "symbol-black": "Example Pay uses the black symbol of its parent brand Example Co.",
+    "symbol-white": "Example Pay uses the white symbol of its parent brand Example Co."
   }
 }

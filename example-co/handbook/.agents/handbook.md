@@ -1,1 +1,1 @@
-../dist/agents/handbook.md
+../external/handbook/agents/handbook.md

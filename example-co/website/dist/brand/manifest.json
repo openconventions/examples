@@ -7,6 +7,14 @@
   },
   "executable": [],
   "files": {
+    "LICENSES/CC-BY-4.0.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "REUSE.toml": {
+      "sha256": "64174bcd317331be3079b2a0ccf87d5b64f00c83bb4286651cf7ad76d340dc4f",
+      "bytes": 230
+    },
     "RIGHTS.md": {
       "sha256": "bacc278ecc24ab61b49479e3e1fc1d84cfb533fc9970ecc807d14c2efefe17dd",
       "bytes": 389
@@ -55,9 +63,17 @@
       "sha256": "6193de3708c5877ac507719042f184bfe55a1889433cc4f8d59ca0b6a9740fa9",
       "bytes": 1346
     },
+    "logo/pdf/example-field-symbol-black-on-light.pdf": {
+      "sha256": "0d3438b829ae713475d47a8f53d5947cc854767637a0b2761799449fa914d5fc",
+      "bytes": 1213
+    },
     "logo/pdf/example-field-symbol-color-on-light.pdf": {
       "sha256": "f96ccf0ef1f3d40d87fdc56695bcd2781eaf750ed02434f8f00773813a73621c",
       "bytes": 1230
+    },
+    "logo/pdf/example-field-symbol-white-on-dark.pdf": {
+      "sha256": "44845e84a0f1611ad74c041676c205fc732cb59ad1b8bb555a25aea4bd025ef7",
+      "bytes": 1213
     },
     "logo/png/example-field-logo-horizontal-black-on-light-640.png": {
       "sha256": "55def2e0c01ec9fa65c77d56beadb725126090386503c0923f790321104cf3e0",
@@ -77,9 +93,21 @@
       "width": 640,
       "height": 160
     },
+    "logo/png/example-field-symbol-black-on-light-256.png": {
+      "sha256": "b097c9d92b122e50430cd777a39f003b681dfe6d2f85e2d6c0809c408c08c529",
+      "bytes": 7127,
+      "width": 256,
+      "height": 256
+    },
     "logo/png/example-field-symbol-color-on-light-256.png": {
       "sha256": "422524f3989f71ca872995edbf44bc3ae1c171e4557dbed29b54193a394001db",
       "bytes": 8428,
+      "width": 256,
+      "height": 256
+    },
+    "logo/png/example-field-symbol-white-on-dark-256.png": {
+      "sha256": "b901b9cdf56b655847f9b7b6844595c0a29a4bfd9f9b8716b708e56345e49903",
+      "bytes": 8805,
       "width": 256,
       "height": 256
     },
@@ -95,9 +123,17 @@
       "sha256": "aac8a8b119524d64888b50857e356f71bf23c19ffa8a7ff47c3b35d88aebe4f9",
       "bytes": 518
     },
+    "logo/svg/example-field-symbol-black-on-light.svg": {
+      "sha256": "16a10be1339cd6351dff02de6720ee2c232f9849760616590ad61d0af108cd14",
+      "bytes": 376
+    },
     "logo/svg/example-field-symbol-color-on-light.svg": {
       "sha256": "60a5936b383c564de487a035cabb76808d72d924d3dea2073121c574dbcc0d14",
       "bytes": 349
+    },
+    "logo/svg/example-field-symbol-white-on-dark.svg": {
+      "sha256": "61e25f7729ed255050dc91cad16dcdaf11cbc9695cb417c716e71d1afffb6e16",
+      "bytes": 376
     },
     "tokens/brand.css": {
       "sha256": "00353b591b3f86ad9bad3591d2a19ead8a1583b01eea9f7b7289271f68025127",
@@ -117,6 +153,8 @@
     "name": "Example Field",
     "cssPrefix": "exf"
   },
+  "licence": "CC-BY-4.0",
+  "copyright": "2026 Open Conventions contributors",
   "usage": {
     "favicon": "favicon/favicon.svg",
     "onLight": "logo/svg/example-field-logo-horizontal-color-on-light.svg",
@@ -160,6 +198,26 @@
         "256": "logo/png/example-field-symbol-color-on-light-256.png"
       },
       "pdf": "logo/pdf/example-field-symbol-color-on-light.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "light"
+    },
+    "symbol-white-on-dark": {
+      "svg": "logo/svg/example-field-symbol-white-on-dark.svg",
+      "png": {
+        "256": "logo/png/example-field-symbol-white-on-dark-256.png"
+      },
+      "pdf": "logo/pdf/example-field-symbol-white-on-dark.pdf",
+      "aspect": 1.0,
+      "minWidth": 16,
+      "surface": "dark"
+    },
+    "symbol-black-on-light": {
+      "svg": "logo/svg/example-field-symbol-black-on-light.svg",
+      "png": {
+        "256": "logo/png/example-field-symbol-black-on-light-256.png"
+      },
+      "pdf": "logo/pdf/example-field-symbol-black-on-light.pdf",
       "aspect": 1.0,
       "minWidth": 16,
       "surface": "light"

@@ -1,3 +1,5 @@
+d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  LICENSES/CC-BY-4.0.txt
+d354114f371c7c1734a0a0c41b305dc03fdc11cd39938af227c4a7d130b8d6ef  REUSE.toml
 f5a5aae415c955e83f28dbc1ed0270cf538e05e7be442b934f0611132c69e13b  RIGHTS.md
 c976cd936d59112672b0b9ea77b40c2c4ba294f10b78fbfdfffa7523dd26052c  logo/pdf/example-pay-logo-horizontal-black-on-light.pdf
 93be87c13a284469e5f1c7bc34be1f9f788f0690309292ba15fc0ac094d692dd  logo/pdf/example-pay-logo-horizontal-color-on-light.pdf
@@ -14,7 +16,7 @@ f4dbeac1542a46ca2d8c964eb1ee6ac6b5ba5d91b33dcaafe68027140b0ee8d4  logo/png/examp
 4b93f589ec11f4ddd03da788289824bfbbad6ba26cedd75aa0f32b5de28d19a4  logo/svg/example-pay-logo-horizontal-color-on-light.svg
 13bf7dc25f3df7cb6de8c4ea4cc3f643ecc4ad59919bf1eca8bb81cb0186bbd0  logo/svg/example-pay-logo-horizontal-white-on-dark.svg
 b9cb08259a4a13fddb7d34c62180cb1e69080c33dcfb126fb3b00af811fe92df  logo/svg/example-pay-symbol-color-on-light.svg
-1b0ec9d3c62ce1b65ae4c185b410559369da29cb20c162686ccf3991a5f9a2f8  manifest.json
+6c159beeec44016495d75b080481f7fef93d071e2c07c4dc8dcbc6255e658019  manifest.json
 01467a1624194e9a0ef2afaf48fdbd976d4251033b28df72807e0feb257e255a  tokens/brand.css
 437323bc93d260b424e7287ac529053ca4238595cb7b410a7a5196f4511bd731  tokens/contrast.json
 d25d61e5195898d1f0c69801727395b6be52ca94118aaa84f80f44503f796ba7  tokens/tokens.json

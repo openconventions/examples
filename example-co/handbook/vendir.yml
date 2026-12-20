@@ -9,3 +9,8 @@ directories:
       - path: handbook-base
         directory:
           path: ../../../handbook-base/dist
+      # Its own built release, so this repository follows the handbook like every other one; once
+      # published, this is the last release tag of this repository.
+      - path: handbook
+        directory:
+          path: dist
