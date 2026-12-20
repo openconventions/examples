@@ -9,7 +9,7 @@ SPDX-FileCopyrightText = ["Open Conventions contributors: catalogue openconventi
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = ["tools/**", "schemas/**", "kit/agents-entry/**", "kit/editorconfig/**"]
+path = ["tools/**", "schemas/**", "kit/agents-entry/**", "kit/editorconfig/**", "kit/no-secret-files/**"]
 SPDX-FileCopyrightText = ["Open Conventions contributors: catalogue openconventions/handbook-base 0.1.0, https://github.com/openconventions/handbook-base"]
 SPDX-License-Identifier = "Apache-2.0"
 

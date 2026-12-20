@@ -2,56 +2,161 @@
 
 # Security and data
 
-<a id="sec-2"></a>
+<a id="sec-1"></a>
 
-## SEC-2 (MUST): No secrets or real personal data in repositories
+## SEC-1 (MUST): Secrets stay out of repositories and agents' context
 
-**Short:** Secrets and real personal data never enter a repository, its history or its build outputs.
+**Short:** Secrets reach programs only from the environment or a secret store, never a repository, a log or an agent's context.
 
 ### Rule
 
-Do not commit secrets, such as passwords, tokens or private keys, or real personal data, such as
-lists of members or customers, contact details or photos of people, and do not write them into
-build outputs or kept logs. Refer to secrets through the environment or a secret store, and use
-invented or generated data for tests, templates and examples.
+Programs get secrets, such as passwords, tokens and private keys, only from the environment or a
+secret store, which may be encrypted files in the repository. Do not commit secrets or files that
+hold them, such as `.env` files; commit only a `.env.example` with placeholders. Do not write
+secrets into logs, output, build outputs or messages.
 
-A repository made to hold real data, such as a research data set, keeps secrets out like every
-other one; for the data itself, the organisation's own rules for that repository apply instead.
+Agents never read or change files with real secrets and use logins, such as an SSH agent or the
+login of a command-line tool, without reading keys or tokens. Where a tool can block reading such
+files, block it; the block covers only that tool, not a shell or another agent.
 
-If a secret was committed anyway, treat it as leaked: revoke or rotate it first, then clean up.
+If a secret was committed or shown anyway, treat it as leaked: revoke or rotate it first, then
+clean up.
 
 ### Why
 
-Every clone copies the whole history, and a removed file stays in every copy made before. A leaked
-secret or a person's data cannot be called back.
+Every clone copies the whole history, and a removed file stays in every copy made before. What an
+agent reads goes to the model's provider and can come back in output or summaries. A technical
+block still holds when an agent loses sight of the written rule in a long run.
 
 ### Example
 
-The application reads `DATABASE_URL` from the environment, and the repository ships `.env.example`
-with placeholder values. The template for the membership form is filled in with
-`jane.doe@example.com`; the real forms stay in the club's member records.
+In the reference setup, `.claude/settings.json` denies Claude Code `Read` and `Edit` of
+`**/.env`, `**/.env.*`, private keys and key stores (`**/*.pem`, `**/*.key`, `**/id_ed25519*` …)
+and exempts `!**/.env.example`, so the placeholders stay readable. The denial covers Claude Code's
+own file tools, not a shell or other programs, which is why the secrets never sit in the
+repository in plain text.
+
+<a id="sec-2"></a>
+
+## SEC-2 (MUST): No non-public personal data or runtime state in repositories
+
+**Short:** Personal data not meant for publication, runtime state, backups and dumps stay out of repositories and their history.
+
+### Rule
+
+Do not commit personal data that is not meant for publication, such as lists of members or
+customers, exports, filled-in forms or contact details taken from records, nor runtime state,
+backups or database dumps. Do not write them into build outputs, stores that other users of a
+machine can read, or kept logs either. Use invented or generated data for tests, seeds, templates
+and examples, with reserved domains such as `example.com`. Secrets are covered by SEC-1.
+
+What the organisation publishes on a legal basis stays allowed: the imprint, the names of authors
+and copyright holders, credits, and photos and names with consent (see PUB-2). A data repository
+may hold pseudonymised data as DATA-2 describes; identifiable raw data stays outside it.
+
+### Why
+
+Every clone copies the whole history, and a removed file stays in every copy made before. Build
+stores are often readable by every user of a machine. A person's data cannot be called back once
+it has spread.
+
+### Example
+
+The application keeps its database in `data/`, which `.gitignore` lists, and its tests create a
+fresh one from generated fixtures. The template for the membership form is filled in with
+`jane.doe@example.com`; the real forms stay in the club's member records, while the imprint on the
+website names the board as the law requires. In the reference setup, the build passes no member
+export into the Nix store, which every user of the machine can read.
+
+<a id="sec-3"></a>
+
+## SEC-3 (SHOULD): Building needs no private access
+
+**Short:** Builds, checks and CI need no access to private repositories; no personal access tokens in repositories or images.
+
+### Rule
+
+Building a repository, running its checks and its CI need no access to private repositories or
+other private sources: what several repositories share arrives as a vendored release (CODE-8).
+Only whoever updates such a shared state needs access, with a credential of their own:
+
+| Who | Credential |
+| --- | --- |
+| People | their own key or the login of their platform account |
+| An update service | a short-lived token limited to the organisation (DEP-3) |
+
+Keep personal access tokens out of repositories, configuration files, images and build stores. A
+machine that pulls private images or packages uses a read-only credential per organisation; where
+a registry offers only tokens for a whole account, the repository that runs the machine records
+the token, what it can read and why as a deviation. A build-time fetch from a private source is a
+deviation with its reason, and the checks then use a fixture instead.
+
+### Why
+
+Every place where a build has to log in is one more secret to maintain, rotate and protect. This
+leaves the people who update, the update service and a machine's read access to its images, and
+none of them puts a long-lived token into a repository.
+
+### Example
+
+In the reference setup, vendir fetches the handbook release into `external/handbook/`, and a
+person updates it over HTTPS after `gh auth setup-git`. Renovate runs as a GitHub App whose token
+lasts one hour and covers only the organisation's repositories.
 
 <a id="sec-4"></a>
 
 ## SEC-4 (SHOULD): Material from live systems and about people
 
-**Short:** Material from live systems, customers or members lives outside the repository in `../_private/<repo>/`.
+**Short:** Material from live systems, customers or members lives in `../_private/<repo>/`, never in Git or a build.
 
 ### Rule
 
 Keep exports, dumps, logs, screenshots and documents from live systems or about real people,
-such as customers or members, outside the repository, in `../_private/<repo>/`, relative to the
-repository; `<repo>` stands for its name. Do not copy or link them into the repository; an
-ignored folder inside it is not enough.
+such as customers or members, in `../_private/<repo>/`, relative to the repository; `<repo>` stands
+for its name. Read them only when the task needs it, and never copy them, or names and figures
+from them, into the repository, not even altered.
+
+The default, `../_private/<repo>/`, lies outside the repository. If `../_private/<repo>/` points to a
+folder inside it, such as `.project-sources/`, ignore that folder in Git and keep it out of
+builds, archives and build stores.
 
 ### Why
 
-Files inside a working tree end up in commits, archives and the context of agents by accident. A
-fixed place next to the repository keeps them at hand without that risk.
+Files inside a working tree end up in commits, archives, build inputs and the context of agents
+by accident. Outside the repository none of that can happen, which makes it the safer default; a
+folder inside is closer at hand but stays safe only while every one of those exclusions holds.
 
 ### Example
 
 To reproduce a bug, a support export goes to a folder `support` in `../_private/<repo>/`; the test
 that comes out of it uses a small, invented sample instead. The treasurer's bank export for the
 annual accounts goes to `../_private/<repo>/` too, and the repository keeps only the template of the
-report.
+report. In the reference setup, the flake's source filter leaves such a folder inside the
+repository out of the Nix store.
+
+<a id="sec-5"></a>
+
+## SEC-5 (SHOULD): New uses of personal data are written down first
+
+**Short:** Before personal data is collected, passed on or used anew, its purpose, access, flow and deletion are written down.
+
+### Rule
+
+Before you build or set up a change that collects new personal data, passes it to new recipients,
+such as another service or provider, or uses it for a new purpose, write down which data, for
+what, who has access, where it flows and when it is deleted. Put it to the operator or to whoever
+decides for the organisation (WORK-2), and keep it in the privacy documentation where the
+repository has one. IDs and hashes do not count as anonymous by default.
+
+### Why
+
+Privacy notices, processing agreements and retention periods have to match what really happens.
+That only works if a change to the data flow is noticed before it goes live, not at the next
+request or audit.
+
+### Example
+
+The club wants its sign-up form for the summer camp to add every entry to its newsletter service.
+Before building it, the agent writes: "Name and mail address of the parent; for camp information;
+the board and the newsletter service; deleted one month after the camp." The board decides, and
+the note goes into `docs/privacy.md` together with the change to the privacy notice.

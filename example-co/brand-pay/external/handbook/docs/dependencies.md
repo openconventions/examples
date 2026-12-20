@@ -6,24 +6,139 @@
 
 ## DEP-1 (SHOULD): Automated dependency updates
 
-**Short:** Dependencies are pinned and kept current by an automated update service.
-
-**Applies to:** code
+**Short:** An automated service proposes updates for everything that is pinned; the security alerts of the platform stay on.
 
 ### Rule
 
-Pin dependencies through lockfiles or exact versions, and let an automated service propose
-updates as pull or merge requests, at least for security fixes. Updates pass the same checks and
-review as any other change.
+Let an automated service propose updates, as pull or merge requests, for everything that is
+pinned (see CODE-2): packages and lockfiles, and also CI actions, container images and vendored
+releases. It proposes at least security fixes. Keep the platform's security alerts for
+dependencies switched on as well.
+
+Updates pass the same checks as any other change; DEP-2 says which of them merge by themselves.
 
 **Addition by Example Co:** Vendored releases count as dependencies: every repository pins them in vendir.yml and vendir.lock.yml and updates them like any other dependency.
 
 ### Why
 
 Small, regular updates are easier to review than rare, large jumps, and security fixes arrive
-without anyone having to watch for them.
+without anyone having to watch for them. A pin the service does not see, such as an action in a
+workflow, quietly grows old.
 
 ### Example
 
 An update service, such as Renovate or Dependabot in the reference setup, groups minor updates
-once a week and opens security updates at once.
+once a week and opens security updates at once. It also renews the versions of the actions in
+`.github/workflows/`, the image tags in the `Dockerfile` and the release tag in `vendir.yml`, and
+the platform's security alerts stay on next to it.
+
+<a id="dep-2"></a>
+
+## DEP-2 (SHOULD): Routine updates merge themselves, weighty ones by hand
+
+**Short:** Routine updates come `weekly` and merge themselves when green; majors and own releases are merged by hand.
+
+### Rule
+
+| Update | Proposed | Merged |
+| --- | --- | --- |
+| Minor, patch, digest and pin of outside dependencies | `weekly`, grouped in one pull request per repository | by the update service, once the whole gate is green (CI-3) |
+| Major versions of outside dependencies | one pull request each, only when someone asks for it | by hand |
+| Security fixes | at once, one pull request each | like their kind of update |
+| Releases of the organisation's own shared parts (CODE-8) | at once | by hand |
+| Lockfile maintenance, which renews indirect dependencies | less often than routine updates, such as monthly | by hand |
+
+- A new release is proposed only once it has been public for `3` days, except
+  for security fixes. Where a package manager has a minimum age of its own, set it to the same
+  value.
+- Automatic merges only where the service renews every derived file itself. An update that needs
+  work by hand, such as a new hash in the build, is merged by hand, and so is every update in a
+  repository that steers live systems.
+- By hand means checked like any change: the gate, a look at the screen where needed, and for a
+  major version its release notes first. Asking for a major version opens its pull request; it
+  does not approve the merge.
+- A runtime whose version stands in several places, such as the tool environment, images and
+  package manifests, moves by hand, in one pull request that changes and checks all of them.
+- Once someone commits on a branch of the service, it is taken over by hand and squashed with a
+  message that records the change (GIT-3).
+
+### Why
+
+Routine updates are many and rarely interesting; when the whole gate is green, a person has
+nothing to add. What needs work or judgement stays a deliberate decision. A fixed rhythm keeps the
+batches small enough to trace a failure to one change. The minimum age lowers the risk of taking
+over a compromised release, because such releases are often found in their first days; it is no
+guarantee, and it does not always cover the indirect dependencies of a lockfile maintenance.
+
+### Example
+
+In the reference setup, the Renovate preset of the handbook sets
+`"schedule": ["before 6am on monday"]` and `"minimumReleaseAge": "3 days"`, groups minor and
+patch updates, and automerges them. `infra` switches automerge off for everything:
+
+```json
+{ "packageRules": [{ "matchPackageNames": ["*"], "automerge": false }] }
+```
+
+<a id="dep-3"></a>
+
+## DEP-3 (SHOULD): The update service has narrow, short-lived rights
+
+**Short:** The update service acts as the organisation's own identity, with narrow rights and tokens that expire soon.
+
+### Rule
+
+Run the update service as an identity of the organisation, never with a person's account or
+personal token. Give it access only to the repositories it updates and only the permissions it
+needs there, through tokens that expire within hours. Keep its keys like every other secret
+(SEC-1), and describe its operation, such as version, schedule and where its keys live, in a
+repository like any other service.
+
+When one installation serves several organisations, only the operation is shared: each
+organisation has its own identity, key, token and cache, and no run reads or writes another
+organisation's repositories.
+
+### Why
+
+The service writes to every repository it reaches. A leaked long-lived or personal token opens
+everything its owner can reach, for as long as nobody notices; a narrow token that expires
+soon limits both what it opens and for how long. Separate identities keep organisations apart
+where it counts: in what each run may read and write.
+
+### Example
+
+In the reference setup, Renovate runs self-hosted, hourly, as a GitHub App of the organisation
+that is installed on its repositories only; each run gets an installation token that lasts one
+hour. The host's configuration lives in `infra`, and the App's private key in the secret store. A
+second organisation on the same host has a second App. A hosted service such as Dependabot meets
+the rule as well.
+
+<a id="dep-4"></a>
+
+## DEP-4 (SHOULD): New dependencies are a deliberate choice
+
+**Short:** A new dependency comes with its purpose, why nothing existing does, its maintenance and a fitting licence.
+
+### Rule
+
+Add a new dependency only when it is clear what it is needed for, that the repository or the
+platform cannot already do it, that it is maintained, and that its licence fits; licence texts
+that must ship with it come along. Say so briefly in the commit message or the pull request.
+
+A security finding in a dependency that cannot be fixed at once is fixed by a set date or
+accepted as a risk with an end date by the person responsible, and written down.
+
+### Why
+
+Every dependency is code nobody here wrote but everybody is responsible for: updates,
+vulnerabilities, licence duties. Most problems can be seen in two minutes beforehand; later they
+cost a rework. An accepted risk without an end date is forgotten.
+
+### Example
+
+```text
+build(deps): add an iCalendar library for the calendar export
+
+The export needs recurring events, which the standard library does not cover. The library
+is maintained, has no dependencies of its own and is MIT-licensed.
+```

@@ -6,10 +6,13 @@ Where to find the rules of the handbook by area and the deviations of the organi
 
 ## Areas
 
-- [Agents and permissions](agents.md): 3 rule(s)
-- [Security and data](security.md): 2 rule(s)
-- [Documentation](documentation.md): 2 rule(s)
-- [Git](git.md): 1 rule(s)
-- [Dependencies](dependencies.md): 1 rule(s)
+- [Agents and permissions](agents.md): 10 rule(s)
+- [Way of working](working.md): 3 rule(s)
+- [Security and data](security.md): 5 rule(s)
+- [Documentation](documentation.md): 9 rule(s)
+- [Repositories](repositories.md): 5 rule(s)
+- [Code and checks](code.md): 11 rule(s)
+- [Git](git.md): 3 rule(s)
+- [Dependencies](dependencies.md): 4 rule(s)
 - [Demo devices](hardware.md): 1 rule(s)
 - [Deviations of Example Co from the catalogue](deviations.md)

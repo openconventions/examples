@@ -112,6 +112,29 @@
       ]
     },
     {
+      "id": "no-secret-files",
+      "origin": "catalogue",
+      "kind": "check",
+      "pack": "core",
+      "description": "Checks that no file that usually holds a secret (.env except .env.example, private keys, key stores) is tracked or waiting to be committed; .pem and .key files count only when they hold a private key.",
+      "licence": "Apache-2.0",
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "SEC-1"
+      ],
+      "delivery": "reference",
+      "options": {},
+      "targets": [],
+      "run": "kit/no-secret-files/check.py"
+    },
+    {
       "id": "review-deviations",
       "origin": "catalogue",
       "kind": "skill",
