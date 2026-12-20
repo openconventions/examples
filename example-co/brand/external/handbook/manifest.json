@@ -142,8 +142,8 @@
       "bytes": 5190
     },
     "locales/en.toml": {
-      "sha256": "e508af0d599726738a349c4ea2b17c67d22e72d1aa319afaf274f3ae3b6e4e50",
-      "bytes": 21391
+      "sha256": "04062bef54087476aa24a38d49754e1cff154a39a74e0b6314a0e4722da7e58c",
+      "bytes": 21965
     },
     "rules.json": {
       "sha256": "9cf5075dd75029a20b93f8a4ad087f0f3378b7e75d11220e237845f154fe01a0",
@@ -158,8 +158,8 @@
       "bytes": 2333
     },
     "schemas/v1/amendment.schema.json": {
-      "sha256": "dce9f0800df982a99ff9ef41d3ca1a917bfbcf4e53e029be65837239c12defe5",
-      "bytes": 1191
+      "sha256": "85f3b2bf9f29bbc7ae8e16f7b7d95d4750e72e3c1240cb540582827ed776c523",
+      "bytes": 1421
     },
     "schemas/v1/component.schema.json": {
       "sha256": "28bb38ec328dd5932ce80dd1a5a1c8857c7171c8c412bf646798d93b3e31e7c3",
@@ -186,8 +186,8 @@
       "bytes": 3322
     },
     "tools/handbook.py": {
-      "sha256": "a4a33a8bc6e0babb135d7b98eeb96bd943b70c4232bdbd16dc9a046e6e99f227",
-      "bytes": 247645
+      "sha256": "b4f7598476187f2a9f21500b1124616814ad07478449d7689bdda249adc84f05",
+      "bytes": 250069
     },
     "tools/oc_release.py": {
       "sha256": "835fd386b41f8598ccf5b0eea655c4786be23483ae8e42beb41865626f8754c9",
