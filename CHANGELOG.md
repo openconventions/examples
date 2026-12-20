@@ -26,6 +26,15 @@ All notable changes to this repository are documented here. The format follows
   handbook and of the embedded releases (`website/design/VERSION`), and every `REUSE.toml` with
   `precedence = "closest"`.
 - Dev shell: `jsonschema` for Python, librsvg, Node.js and vendir.
+- The checks of the kit: the handbook has the own check `x-pr-template` (the copied pull request
+  template keeps its section "Handbook", in every repository with code), and the audit runs it
+  with the seed check `agents-entry` of handbook-base from the handbook's own release;
+  `x-pr-template` checks its command line before it reads options and reports warnings, as its rule
+  `AGT-3` is a `SHOULD` rule. `scripts/check-local` expects every check to pass where it applies,
+  and to be listed as skipped where it does not, and runs `x-pr-template` by hand with wrong command
+  lines.
+- `x-pr-checklist` and `x-pr-template` implement `AGT-3` (follow the rules or list the deviation
+  in `AGENTS.md`), which their template asks for, instead of `PRE-1` (precedence of sources).
 - Repository scaffold: dev shell, check gate, licences (REUSE), agent instructions.
 
 ### Changed

@@ -13,8 +13,13 @@ The handbook of the fictional Example Co, built with
 - [`exceptions.toml`](exceptions.toml): an explanation for the `SHOULD` rule `DOC-7` in the brand
   repositories and an exception from the `MUST` rule `AGT-4`: agents may merge text-only pull
   requests of the website, which publish at once.
-- [`kit/x-pr-checklist/`](kit/x-pr-checklist/): an own kit component, a pull request template
-  that asks which rules a change touches, copied once into the repositories of kind `code`.
+- [`kit/x-pr-checklist/`](kit/x-pr-checklist/): an own kit component for rule `AGT-3`, a pull
+  request template that asks whether a change follows the rules it touches or lists its deviation
+  in `AGENTS.md`, copied once into the repositories of kind `code`.
+- [`kit/x-pr-template/`](kit/x-pr-template/): an own check for rule `AGT-3`, which the audit runs
+  in every repository of kind `code`: the copied template still has its section "Handbook". As
+  `AGT-3` is a `SHOULD` rule, it reports warnings. The seed check `agents-entry` of handbook-base
+  runs in every repository as well.
 - [`dist/`](dist/): the built release `example-co/handbook` with its kit, which every repository
   vendors into `external/handbook/`, this one included, and links with `handbook.py apply`
   according to its `repository.toml`.

@@ -2,6 +2,8 @@
 
 # Demo devices
 
+<a id="x-hw-1"></a>
+
 ## X-HW-1 (SHOULD): Demo devices are reset after every event
 
 **Short:** Devices lent for demonstrations and trade fairs are reset to factory settings when they come back.

@@ -10,6 +10,29 @@
   "handbook_dir": "external/handbook/",
   "components": [
     {
+      "id": "agents-entry",
+      "origin": "catalogue",
+      "kind": "check",
+      "pack": "core",
+      "description": "Checks that AGENTS.md tells agents to read .agents/handbook.md and that this file resolves.",
+      "licence": "Apache-2.0",
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "AGT-3"
+      ],
+      "delivery": "reference",
+      "options": {},
+      "targets": [],
+      "run": "kit/agents-entry/check.py"
+    },
+    {
       "id": "decision-record",
       "origin": "catalogue",
       "kind": "template",
@@ -133,7 +156,7 @@
         ]
       },
       "implements": [
-        "PRE-1"
+        "AGT-3"
       ],
       "delivery": "scaffold",
       "options": {},
@@ -143,6 +166,31 @@
           "path": ".github/pull_request_template.md"
         }
       ]
+    },
+    {
+      "id": "x-pr-template",
+      "origin": "own",
+      "kind": "check",
+      "pack": "core",
+      "description": "Checks that the pull request template of a repository with code still asks for the handbook.",
+      "licence": "Apache-2.0",
+      "applies_to": {
+        "kind": [
+          "code"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "AGT-3"
+      ],
+      "delivery": "reference",
+      "options": {
+        "pr_section": "## Handbook"
+      },
+      "targets": [],
+      "run": "kit/x-pr-template/check.py"
     }
   ]
 }

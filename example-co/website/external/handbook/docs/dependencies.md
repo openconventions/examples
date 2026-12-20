@@ -2,6 +2,8 @@
 
 # Dependencies
 
+<a id="dep-1"></a>
+
 ## DEP-1 (SHOULD): Automated dependency updates
 
 **Short:** Dependencies are pinned and kept current by an automated update service.

@@ -21,6 +21,8 @@ dates of the meetings live in the shared calendar, and the newsletter links to i
 
 **Short:** Decisions that are costly to reverse are recorded, one file each, in `docs/decisions/`.
 
+*Explained for `brand*`: Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git.*
+
 ### Rule
 
 Record decisions that are costly to reverse or that others will ask about, such as structure,

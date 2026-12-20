@@ -2,6 +2,8 @@
 
 # Git
 
+<a id="git-1"></a>
+
 ## GIT-1 (SHOULD): Commit messages follow Conventional Commits
 
 **Short:** Commit messages follow Conventional Commits 1.0.0.

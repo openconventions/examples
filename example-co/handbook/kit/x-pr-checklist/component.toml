@@ -1,11 +1,12 @@
-# An own component of Example Co: a pull request template that asks for the rules a change
-# touches (rule PRE-1), copied once into repositories with code.
+# An own component of Example Co: a pull request template that asks whether a change follows the
+# rules it touches or lists its deviation in AGENTS.md (rule AGT-3), copied once into repositories
+# with code.
 id = "x-pr-checklist"
 kind = "template"
 pack = "core"
 description = "A pull request template that asks which rules and deviations a change touches."
 applies_to = { kind = ["code"], visibility = ["all"] }
-implements = ["PRE-1"]
+implements = ["AGT-3"]
 licence = "CC0-1.0"
 delivery = "scaffold"
 

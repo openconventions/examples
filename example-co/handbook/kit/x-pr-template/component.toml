@@ -1,0 +1,15 @@
+# An own check of Example Co (rule AGT-3): the pull request template that x-pr-checklist copies
+# still asks whether a change follows the rules or lists its deviation in AGENTS.md. The audit runs
+# it in every repository with code.
+id = "x-pr-template"
+kind = "check"
+pack = "core"
+description = "Checks that the pull request template of a repository with code still asks for the handbook."
+applies_to = { kind = ["code"], visibility = ["all"] }
+implements = ["AGT-3"]
+licence = "Apache-2.0"
+run = "check.py"
+
+[options.pr_section]
+description = "The heading that the pull request template must keep."
+default = "## Handbook"

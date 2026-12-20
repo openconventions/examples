@@ -49,6 +49,10 @@ deploying, so at level `merge` such merges also need that instruction. An agent 
 sends anything to other people, such as releases, posts, newsletters or messages to members or
 customers, only on the operator's explicit instruction.
 
+Creating a tag in the local repository is Git work. A version tag (`vX.Y.Z`) marks a release, so
+pushing one is publishing and needs the operator's explicit instruction at every level, as does
+pushing any other tag that publishes or deploys something by itself.
+
 #### Example
 
 Asked to "ship the fix", an agent at level `local` fixes the code, runs the checks, commits and
@@ -76,7 +80,7 @@ Full text: `external/handbook/agents/security.md`
 Full text: `external/handbook/agents/documentation.md`
 
 - **DOC-5** (SHOULD): Every statement has one authoritative place; other places link to it instead of repeating it.
-- **DOC-7** (SHOULD): Decisions that are costly to reverse are recorded, one file each, in `docs/decisions/`.
+- **DOC-7** (SHOULD, explained for `brand*`): Decisions that are costly to reverse are recorded, one file each, in `docs/decisions/`.
 
 ### Git
 

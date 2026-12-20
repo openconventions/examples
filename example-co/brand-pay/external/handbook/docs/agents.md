@@ -2,6 +2,8 @@
 
 # Agents and permissions
 
+<a id="pre-1"></a>
+
 ## PRE-1 (MUST): The more specific source wins
 
 **Short:** Operator first, then the repository's AGENTS.md, then the handbook, then the catalogue.
@@ -31,6 +33,8 @@ lists the rule under its deviations: follow the repository. The operator asks yo
 list of members, or a real customer export, as sample data: a `MUST` rule excludes that, so you
 say so, ask, and offer invented sample data or the way through an exception.
 
+<a id="agt-3"></a>
+
 ## AGT-3 (SHOULD): Repositories follow a pinned handbook release
 
 **Short:** A repository pins a handbook release in `external/handbook/` and lists its deviations in AGENTS.md.
@@ -58,6 +62,8 @@ place for deviations keeps them visible to people, agents and the audit.
 - DOC-7: The club records its decisions in the minutes of the general meeting, kept by the board.
 ```
 
+<a id="agt-4"></a>
+
 ## AGT-4 (MUST): What agents may do
 
 **Short:** Git autonomy `branch`; deploying, live systems and publishing only on the operator's explicit instruction.
@@ -76,6 +82,10 @@ operator's explicit instruction for that task. A merge or tag that deploys by it
 deploying, so at level `merge` such merges also need that instruction. An agent publishes or
 sends anything to other people, such as releases, posts, newsletters or messages to members or
 customers, only on the operator's explicit instruction.
+
+Creating a tag in the local repository is Git work. A version tag (`vX.Y.Z`) marks a release, so
+pushing one is publishing and needs the operator's explicit instruction at every level, as does
+pushing any other tag that publishes or deploys something by itself.
 
 ### Why
 

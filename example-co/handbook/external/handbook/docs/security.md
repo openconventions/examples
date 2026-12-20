@@ -2,6 +2,8 @@
 
 # Security and data
 
+<a id="sec-2"></a>
+
 ## SEC-2 (MUST): No secrets or real personal data in repositories
 
 **Short:** Secrets and real personal data never enter a repository, its history or its build outputs.
@@ -28,6 +30,8 @@ secret or a person's data cannot be called back.
 The application reads `DATABASE_URL` from the environment, and the repository ships `.env.example`
 with placeholder values. The template for the membership form is filled in with
 `jane.doe@example.com`; the real forms stay in the club's member records.
+
+<a id="sec-4"></a>
 
 ## SEC-4 (SHOULD): Material from live systems and about people
 

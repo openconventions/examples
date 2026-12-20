@@ -2,6 +2,8 @@
 
 # Documentation
 
+<a id="doc-5"></a>
+
 ## DOC-5 (SHOULD): One authoritative place per statement
 
 **Short:** Every statement has one authoritative place; other places link to it instead of repeating it.
@@ -21,9 +23,13 @@ Copies drift apart, and then nobody can tell which one is right.
 The `README.md` links to the commands in `AGENTS.md` instead of listing them a second time. The
 dates of the meetings live in the shared calendar, and the newsletter links to it.
 
+<a id="doc-7"></a>
+
 ## DOC-7 (SHOULD): Decisions are recorded
 
 **Short:** Decisions that are costly to reverse are recorded, one file each, in `docs/decisions/`.
+
+*Explained for `brand*`: Brand decisions are recorded in the brand guidelines, which the design team keeps outside Git.*
 
 ### Rule
 

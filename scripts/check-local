@@ -5,8 +5,9 @@
    every vendored copy of oc_release.py equals the one of common.
 2. Each tool's check passes, every dist/ is up to date (build --check, at the tools' default
    output where they have one), and the kit is applied in every repository (apply --check).
-3. The audit of Example Co passes with exactly the expected explanation and exception, on a
-   fixed date; a separate warning tells when an exception really expires soon.
+3. The audit of Example Co passes with exactly the expected explanation and exception, and with
+   the checks of the kit passed where they apply, on a fixed date; a separate warning tells when an
+   exception really expires soon.
 4. The pages use only files their releases list; each repository is declared, links the handbook
    and says to read it, and carries its own licences.
 5. Nothing is written: neither in examples/ nor in the bases' dist/; temporary files stay in a
@@ -196,6 +197,10 @@ def check_audit(tmp):
                        "website": [("AGT-4", "exception until 2027-12-15"), ("GIT-1", "explained")]},
         "organisation explanations": {**none, "brand": ["DOC-7"], "brand-pay": ["DOC-7"]},
         "organisation exceptions": {**none, "website": ["AGT-4"]},
+        # The seed check of handbook-base runs everywhere, the own check x-pr-template where there is
+        # code; elsewhere the report lists it as skipped.
+        "checks": {name: [("agents-entry", "passed"), ("x-pr-template", "passed" if name in (
+            "design-system", "app", "website") else "skipped")] for name in AUDITED},
     }
     found = {
         "summary": report["summary"],
@@ -204,6 +209,7 @@ def check_audit(tmp):
         "deviations": {n: [(d["rule"], d["status"]) for d in r["deviations"]] for n, r in repos.items()},
         "organisation explanations": {n: r["explanations"] for n, r in repos.items()},
         "organisation exceptions": {n: r["exceptions"] for n, r in repos.items()},
+        "checks": {n: [(c["component"], c["status"]) for c in r["checks"]] for n, r in repos.items()},
     }
     for key, want in expected.items():
         if found[key] != want:
@@ -213,7 +219,29 @@ def check_audit(tmp):
         if not pinned.get("verified") or pinned.get("name") != "example-co/handbook":
             fail(f"audit: {name} pins no verified example-co/handbook release: {pinned}")
     if len(failures) == before:
-        ok("audit: one explanation (DOC-7), one valid exception (AGT-4), every pin verified")
+        ok("audit: one explanation (DOC-7), one valid exception (AGT-4), every pin verified, every check passed")
+
+
+def check_own_check():
+    """The own check x-pr-template run by hand: a wrong command line is a usage error (exit 2) with
+    one finding, and a template without its section gives a warning, as for its SHOULD rule AGT-3."""
+    before = len(failures)
+    check = ORG / "handbook" / "kit" / "x-pr-template" / "check.py"
+    app = str(ORG / "app")
+    cases = [([app, "--options", "{not json"], 2, "error"), ([app, "--options"], 2, "error"),
+             ([str(ORG / "missing")], 2, "error"), ([app, "--options", '{"pr_section": "## Nowhere"}'], 0, "warning"),
+             ([app], 0, None)]
+    for args, code, level in cases:
+        result = subprocess.run([sys.executable, "-I", "-B", str(check), *args], capture_output=True, text=True)
+        try:
+            levels = [f["level"] for f in json.loads(result.stdout)["findings"]]
+        except (ValueError, KeyError, TypeError):
+            levels = None
+        if result.returncode != code or levels != ([level] if level else []):
+            fail(f"x-pr-template {' '.join(args[1:]) or '(no options)'}: exit {result.returncode}, findings "
+                 f"{levels}; expected exit {code} and {level or 'none'}")
+    if len(failures) == before:
+        ok("x-pr-template by hand: usage errors exit with 2, a missing section is a warning (AGT-3, SHOULD)")
 
 
 def warn_expiry():
@@ -352,6 +380,7 @@ def main():
             check_vendored(oc_release)
         check_tools()
         check_audit(tmp)
+        check_own_check()
         check_consistency()
         warn_expiry()
     finally:
