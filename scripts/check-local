@@ -2,7 +2,7 @@
 """The integration test of the bases, run by scripts/check: read-only and offline.
 
 1. Every vendored release verifies against its manifest and equals the dist/ it comes from, and
-   every vendored copy of oc_release.py equals the one of common.
+   every vendored copy of oc_release.py and oc_tools.py equals the one of common.
 2. Each tool's check passes, every dist/ is up to date (build --check, at the tools' default
    output where they have one), and the kit is applied in every repository (apply --check).
 3. The audit of Example Co passes with exactly the expected explanation and exception, and with
@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ORG = ROOT / "example-co"
 BASES = [ROOT.parent / name / "dist" for name in ("common", "handbook-base", "brand-base", "design-system-base")]
-COMMON_LIBRARY = ROOT.parent / "common" / "dist" / "tools" / "oc_release.py"  # what every base ships
+COMMON_TOOLS = ROOT.parent / "common" / "dist" / "tools"  # oc_release.py and oc_tools.py, which every base ships
 FOLDERS = ["handbook", "brand", "brand-pay", "design-system", "app", "website"]
 AUDITED = FOLDERS  # the handbook repository included
 PAGES = ["website/index.html", "app/index.html"]
@@ -139,15 +139,17 @@ def check_vendored(oc_release):
                 fail(f"{label} differs from {source} ({', '.join(stale[:5])}); run scripts/sync")
             else:
                 ok(f"{label} verifies and equals {source}")
-    copies = sorted(ORG.glob("*/external/*-base/tools/oc_release.py"))
-    contents = {path.read_bytes() for path in copies}
-    if len(contents) != 1:
-        fail("the vendored copies of oc_release.py differ: " + ", ".join(str(p.relative_to(ORG)) for p in copies))
-    elif COMMON_LIBRARY.is_file() and contents != {COMMON_LIBRARY.read_bytes()}:
-        fail(f"the vendored copies of oc_release.py differ from {COMMON_LIBRARY}; rebuild the bases")
-    else:
-        ok(f"the {len(copies)} vendored copies of oc_release.py are identical"
-           + (" to the one of common" if COMMON_LIBRARY.is_file() else ""))
+    for library in ("oc_release.py", "oc_tools.py"):
+        common = COMMON_TOOLS / library
+        copies = sorted(ORG.glob(f"*/external/*-base/tools/{library}"))
+        contents = {path.read_bytes() for path in copies}
+        if len(contents) != 1:
+            fail(f"the vendored copies of {library} differ: " + ", ".join(str(p.relative_to(ORG)) for p in copies))
+        elif common.is_file() and contents != {common.read_bytes()}:
+            fail(f"the vendored copies of {library} differ from {common}; rebuild the bases")
+        else:
+            ok(f"the {len(copies)} vendored copies of {library} are identical"
+               + (" to the one of common" if common.is_file() else ""))
 
 
 def check_tools():

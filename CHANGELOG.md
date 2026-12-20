@@ -39,6 +39,11 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Re-synced to the bases after decision 0031 of the project handbook: the vendored base
+  releases ship `oc_tools.py` of common next to `oc_release.py`, and the handbook releases ship the
+  handbook tool as `tools/handbook.py` with its package `tools/handbook_tool/`; the commands of
+  Example Co are unchanged. `scripts/check-local` also checks that every vendored copy of
+  `oc_tools.py` equals the one of common.
 - Re-synced to the current bases and to `common` (decision 0026 of the project handbook): the
   vendored base releases ship `oc_release.py` and the schemas of common in `schemas/common/v1/`;
   `scripts/check-local` takes `../common/dist` into the read-only snapshot and checks that every
