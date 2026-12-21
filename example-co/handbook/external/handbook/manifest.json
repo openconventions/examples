@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "standard": {
     "name": "openconventions/handbook-base",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "executable": [
     "tools/handbook.py"
@@ -22,7 +22,7 @@
       "bytes": 7048
     },
     "REUSE.toml": {
-      "sha256": "b162e6849353486645b4a66004587a4b6bb077dbf5d745eeef3a5300f71f07f7",
+      "sha256": "e9cb5db816e299cfa5616a2862a170df37ae661491098644a7e24aab2b6e51b4",
       "bytes": 1507
     },
     "agents/agents.md": {
@@ -138,7 +138,7 @@
       "bytes": 2566
     },
     "kit.json": {
-      "sha256": "47ca490b24e1785e62c44fb10226e8a61c6a7ae3239dc7fbc64ca28ee039dff0",
+      "sha256": "db98d006a748f1a328156567773f8361768fb8f75b799c9243b847aff417a8bd",
       "bytes": 5179
     },
     "locales/en.toml": {
@@ -146,7 +146,7 @@
       "bytes": 22817
     },
     "rules.json": {
-      "sha256": "9cf5075dd75029a20b93f8a4ad087f0f3378b7e75d11220e237845f154fe01a0",
+      "sha256": "80103d50ab954887cd2d39d70920001199ffa95da436e45a6bfbd080bca59d7e",
       "bytes": 35112
     },
     "schemas/common/v1/findings.schema.json": {
