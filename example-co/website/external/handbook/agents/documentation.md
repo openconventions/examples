@@ -40,8 +40,8 @@ guide for texts. Example Co, whose handbook sets `prose_language = "de"` and
 Give every page written for people, such as a README, a page in `docs/` or a contributing guide,
 the same structure:
 
-- One first-level heading as the title. A sub-page has a navigation line below it that leads back
-  to the start page and the overview; the README is the start page and needs none.
+- One first-level heading as the title. A sub-page may have a navigation line below it that leads
+  back to the start page and the overview; the README is the start page and needs none.
 - One or two sentences on what the page is for. A longer page may open with a short summary
   instead, such as a quote block that starts with `**In short:**`.
 - Second-level headings for the sections; deeper levels only where a section needs them.

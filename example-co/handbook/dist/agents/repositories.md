@@ -37,18 +37,18 @@ example-co/          workspace, not a repository
 
 ## REPO-2 (SHOULD): A short repository description
 
-**Short:** A repository's description says in at most 60 characters what it holds, without a full stop or the organisation's name.
+**Short:** A repository's description says in a short line, ideally 60 characters, what it holds, without the organisation's name.
 
 ### Rule
 
 Give every repository a one-line description on its platform that says what it holds: in the
-language of prose (see DOC-1), at most 60 characters counted as code points, without a full stop
-at the end and without the organisation's name, which is already in the address. A domain that
-contains the name, such as `example.com`, is fine.
+language of prose (see DOC-1), short enough to read at a glance in a list (about 60 characters is
+a good length), without a full stop at the end and without the organisation's name, which is
+already in the address. A domain that contains the name, such as `example.com`, is fine.
 
 The description follows the emoji style `none` of DOC-3: with `guided`, a private
-repository's description starts with one emoji from the legend and a space; with `none`, and for
-every public repository, it carries no emoji.
+repository's description may start with one emoji from the legend and a space; with `none`, and
+for every public repository, it carries no emoji.
 
 ### Example
 
@@ -79,35 +79,6 @@ files, for secrets and personal data (see SEC-1 and SEC-2).
 The club's board decides in its meeting to open the `website` repository; the minutes record the
 decision (GOV-1), and the secretary checks the history before switching it. An open-source project
 records once that all its repositories are public, so it creates new ones public right away.
-
-## REPO-4 (SHOULD): Every repository has the same base files
-
-**Short:** Every repository has a README, AGENTS.md, its rights, an ignore file, its declaration and the pinned handbook release.
-
-### Rule
-
-Give every repository the same base files, so people and agents find the same things in the same
-places:
-
-| Base file | What it does |
-| --- | --- |
-| README | Says what the repository is, why, and how to start (DOC-6) |
-| `AGENTS.md` | The entry for agents, which says where the repository's deviations are (AGT-1, AGT-3) |
-| A licence or rights notice | Says under which terms the content may be used, or that it may not |
-| An ignore file | Keeps build output, local data and environment files out of version control |
-| `repository.toml` | Declares the repository's name, kinds, visibility and deviations for the handbook's tools |
-| The pinned handbook release | The rules the repository follows, with its core for agents (AGT-3) |
-
-The organisation's handbook may add files that every repository needs, such as the settings that
-block agents from reading secrets (SEC-1) or the configuration of the update service. Archived
-repositories are exempt.
-
-### Example
-
-In the reference setup, `init-repository` of the handbook tool writes `repository.toml`,
-`AGENTS.md` and, with a licence, `REUSE.toml` and its licence text; `vendir.yml` pins the handbook
-release in `external/handbook/`, and `.gitignore` is the ignore file. A private repository whose
-content is not licensed has a `RIGHTS.md` that says so.
 
 ## REPO-5 (SHOULD): Moving a repository to another organisation
 

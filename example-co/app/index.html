@@ -101,13 +101,17 @@
   </div>
 
   <script>
-    // The brand release names its recommended files per purpose in manifest.json under `usage`.
+    // The brand release names its recommended files per purpose in manifest.json under `usage`;
+    // a brand without a logo for dark backgrounds has no onDark, so the page falls back to onLight.
     const brand = "external/brand-pay/";
+    const fallback = { onDark: "onLight" };
     fetch(brand + "manifest.json")
       .then((response) => response.json())
       .then((manifest) => {
         for (const img of document.querySelectorAll("img[data-usage]")) {
-          img.src = brand + manifest.usage[img.dataset.usage];
+          const purpose = img.dataset.usage;
+          const file = manifest.usage[purpose] ?? manifest.usage[fallback[purpose]];
+          if (file) img.src = brand + file;
         }
       });
   </script>

@@ -10,7 +10,7 @@ Where to find the rules of the handbook by area and the deviations of the organi
 - [Way of working](working.md): 3 rule(s)
 - [Security and data](security.md): 5 rule(s)
 - [Documentation](documentation.md): 9 rule(s)
-- [Repositories](repositories.md): 5 rule(s)
+- [Repositories](repositories.md): 4 rule(s)
 - [Code and checks](code.md): 11 rule(s)
 - [Git](git.md): 3 rule(s)
 - [Dependencies](dependencies.md): 4 rule(s)

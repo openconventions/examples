@@ -48,9 +48,8 @@ The core of the handbook for agents: one line for every rule. Before working in 
 ### Repositories (Full text: `external/handbook/agents/repositories.md`)
 
 - **REPO-1** (SHOULD): Repositories have short kebab-case names without the organisation's name; their clones share one layout.
-- **REPO-2** (SHOULD): A repository's description says in at most 60 characters what it holds, without a full stop or the organisation's name.
+- **REPO-2** (SHOULD): A repository's description says in a short line, ideally 60 characters, what it holds, without the organisation's name.
 - **REPO-3** (SHOULD): A repository becomes public only through a deliberate decision; without one, a new repository starts private.
-- **REPO-4** (SHOULD): Every repository has a README, AGENTS.md, its rights, an ignore file, its declaration and the pinned handbook release.
 - **REPO-5** (SHOULD): When a repository moves to another organisation, its handbook, access, private material and mentions move along.
 
 ### Code and checks (Full text: `external/handbook/agents/code.md`)
@@ -65,12 +64,12 @@ The core of the handbook for agents: one line for every rule. Before working in 
 - **CODE-8** (SHOULD): Shared parts arrive as versioned releases, committed into the repository and verified against their manifest.
 - **CODE-9** (SHOULD): A repository's tools come from one declared, pinned environment that local work and CI share.
 - **CODE-10** (SHOULD): An applied migration is never changed; before data is reshaped, the way back is known.
-- **CODE-11** (SHOULD): Log entries name the event, its severity and a correlation ID; never secrets, content or plain personal data.
+- **CODE-11** (SHOULD): Logs name the event and its severity, with an ID where entries belong together; never secrets or personal data.
 
 ### Git (Full text: `external/handbook/agents/git.md`)
 
 - **GIT-1** (SHOULD): Commits and pull request titles follow Conventional Commits 1.0.0; the text is in `en`.
-- **GIT-2** (SHOULD): The main branch is always green; work happens on short-lived branches named `<type>/<short-name>`.
+- **GIT-2** (SHOULD): The main branch is always green; work happens on short-lived branches, by default named `<type>/<short-name>`.
 - **GIT-3** (SHOULD): A change that is one unit is squashed; one whose steps are worth keeping gets a merge commit; no rebase merges.
 
 ### Dependencies (Full text: `external/handbook/agents/dependencies.md`)

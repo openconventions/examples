@@ -39,6 +39,10 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Example Co follows the unreleased brand-base, design-system-base, handbook-base and common
+  (decision 0032 of the project handbook: recommended logo variants, warnings instead of errors,
+  `web.themeColor`, per-font licence texts, `out` and Terrazzo from Nix); its releases build
+  unchanged, and the brands' `dist/` keep their bytes.
 - Documentation: `README.md` follows the shared outline of the Open Conventions READMEs (run it,
   what it shows, how it is wired). It says that Example Co does not select the reference kit
   instead of announcing a base kit, names the six audited repositories and the checks the audit

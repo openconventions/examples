@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "standard": {
     "name": "openconventions/brand-base",
-    "version": "0.1.1"
+    "version": "0.2.0"
   },
   "executable": [],
   "files": {
@@ -136,7 +136,7 @@
       "bytes": 376
     },
     "preview/index.html": {
-      "sha256": "d56d66bf6ab19edb485f8f15a4ccf06dd7617cc8005a8efc59d144cc7728a015",
+      "sha256": "ee7e65ac9a6ca476ba5e130b3ded22efe2a0f4c96ee82b8aedca7ae090e05678",
       "bytes": 10249
     },
     "tokens/brand.css": {

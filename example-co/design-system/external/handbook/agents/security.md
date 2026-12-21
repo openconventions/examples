@@ -16,7 +16,8 @@ secrets into logs, output, build outputs or messages.
 
 Agents never read or change files with real secrets and use logins, such as an SSH agent or the
 login of a command-line tool, without reading keys or tokens. Where a tool can block reading such
-files, block it; the block covers only that tool, not a shell or another agent.
+files, that block is the recommended safeguard (DOC-4); it covers only that tool, not a shell or
+another agent.
 
 If a secret was committed or shown anyway, treat it as leaked: revoke or rotate it first, then
 clean up.
@@ -28,7 +29,8 @@ In the reference setup, `.claude/settings.json` denies Claude Code `Read` and `E
 and exempts the templates (`!**/.env.example`, `!**/.env.*.example`, `!**/.env.sample`,
 `!**/.env.template`), so the placeholders stay readable. The denial covers Claude Code's
 own file tools, not a shell or other programs, which is why the secrets never sit in the
-repository in plain text.
+repository in plain text. `.gitignore` keeps `.env` files out of version control and lets the
+templates through, so nobody commits one by accident.
 
 ## SEC-2 (MUST): No non-public personal data or runtime state in repositories
 
@@ -71,9 +73,9 @@ Only whoever updates such a shared state needs access, with a credential of thei
 
 Keep personal access tokens out of repositories, configuration files, images and build stores. A
 machine that pulls private images or packages uses a read-only credential per organisation; where
-a registry offers only tokens for a whole account, the repository that runs the machine records
-the token, what it can read and why as a deviation. A build-time fetch from a private source is a
-deviation with its reason, and the checks then use a fixture instead.
+a registry offers only tokens for a whole account, the machine uses the narrowest one it offers,
+and the repository that runs the machine notes what that token can read. A repository whose build
+must fetch from a private source explains that, and its checks use a fixture instead.
 
 ### Example
 

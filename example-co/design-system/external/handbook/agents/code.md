@@ -231,7 +231,7 @@ directories:
 Declare every tool that a command of the repository calls, such as runtimes, compilers, linters and
 script interpreters, in one environment that is part of the repository and pinned by its lockfile
 (CODE-2). Name the platforms it works on in the environment itself and test those; a repository that
-only makes sense on one platform, such as a host configuration, says so as a deviation. Nothing
+only makes sense on one platform, such as a host configuration, names just that one. Nothing
 besides that environment and what it needs to start is expected on the machine, and local work and
 CI enter the same environment.
 
@@ -268,17 +268,17 @@ first step.
 
 ## CODE-11 (SHOULD): Logs help and do not leak
 
-**Short:** Log entries name the event, its severity and a correlation ID; never secrets, content or plain personal data.
+**Short:** Logs name the event and its severity, with an ID where entries belong together; never secrets or personal data.
 
 **Applies to:** code
 
 ### Rule
 
-Let every log entry name an event or an error code, its severity and an ID that ties related
-entries together, such as the request or the job. Log IDs and hashes instead of content, and
-never passwords, tokens, invitation links, user content or plain personal data such as names and
-e-mail addresses (see SEC-1 and SEC-2). Decide how long logs are kept and who may read them as
-part of operating the service.
+Let every log entry name an event or an error code and its severity, and, where entries belong
+together, an ID that ties them, such as the request or the job. Log IDs and hashes instead of
+content, and never passwords, tokens, invitation links, user content or plain personal data such
+as names and e-mail addresses (see SEC-1 and SEC-2). Decide how long logs are kept and who may
+read them as part of operating the service.
 
 ### Example
 
