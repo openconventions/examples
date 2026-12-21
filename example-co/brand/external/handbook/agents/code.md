@@ -9,7 +9,9 @@
 ### Rule
 
 Give the repository one command, `scripts/check`, that runs everything that must pass before
-work counts as done, and name it in the README and in `AGENTS.md`. Checks that need running
+work counts as done, and name it in the README and in `AGENTS.md`. A repository whose gate has
+another name, such as `npm run check` or `nix flake check`, sets `check_command` in its
+declaration; the name describes the repository and is no deviation. Checks that need running
 services or take very long, such as tests in virtual machines or browser end-to-end tests, may
 stand outside it when `AGENTS.md` says when they run.
 
@@ -187,7 +189,9 @@ Take what several repositories share, such as the handbook, the brand or a share
 as a versioned release of the repository that makes it. Copy the release into the repository
 (vendoring) and commit it together with the record of its version and origin. Let the checks
 verify the copy against the release's manifest, and update it on purpose, like any other
-dependency (DEP-1).
+dependency (DEP-1). A repository that needs only some files of a release may vendor those, with the
+manifest, when the record of its origin names the selection, such as `includePaths` of vendir; the
+checks then verify the copy as that selection.
 
 Never edit the copy by hand; a change goes to the source repository and arrives with its next
 release. Code, builds and deployments read the shared files from inside the repository: nothing

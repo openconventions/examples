@@ -35,7 +35,7 @@ The core of the handbook for agents: one line for every rule. Before working in 
 
 ### Documentation (Full text: `external/handbook/agents/documentation.md`)
 
-- **DOC-1** (SHOULD): Prose is written in the language `en`; code, identifiers, comments, logs and code file names in English.
+- **DOC-1** (SHOULD): Prose is in `en`, commits and pull requests in `en`; code, comments, logs in English.
 - **DOC-2** (SHOULD): Every page for people has a title, a sentence on its purpose and second-level sections.
 - **DOC-3** (SHOULD): Pages for people follow the emoji style `none`; public material and agent files carry no emojis.
 - **DOC-4** (SHOULD): Agent files are short and factual, without emphasis; what must always hold is enforced by a technical block.

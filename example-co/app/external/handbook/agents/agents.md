@@ -15,16 +15,17 @@ When rules leave room for interpretation or add to each other, follow the more s
 3. the organisation's handbook;
 4. the catalogue the handbook is built from.
 
-Precedence does not replace a deviation: a repository that leaves a `SHOULD` rule says why in its
-`AGENTS.md`, and one that leaves a `MUST` rule needs an exception in the handbook. If an
+Precedence does not replace a deviation: a repository that leaves a `SHOULD` rule records why as
+an explanation in its `repository.toml` (see AGT-3), and one that leaves a `MUST` rule needs an
+exception in the handbook. If an
 instruction would break a `MUST` rule, say so and ask before you act.
 
 ### Example
 
-The handbook prefers one layout for minutes, the repository's `AGENTS.md` asks for another and
-lists the rule under its deviations: follow the repository. The operator asks you to add the real
-list of members, or a real customer export, as sample data: a `MUST` rule excludes that, so you
-say so, ask, and offer invented sample data or the way through an exception.
+The handbook prefers one layout for minutes, the repository's `AGENTS.md` asks for another and its
+`repository.toml` explains the rule: follow the repository. The operator asks you to add the real
+list of members, or a real customer export, as sample data: a `MUST` rule excludes that, so you say
+so, ask, and offer invented sample data or the way through an exception.
 
 ## AGT-1 (SHOULD): One entry file for every agent
 
@@ -104,6 +105,10 @@ In Git, an agent works at the level `branch` without asking:
 - `branch`: it also pushes its own branches and opens pull or merge requests.
 - `merge`: it also merges once the required checks are green.
 
+The level says what an agent does without asking. The operator's explicit instruction for a task
+allows a further Git step for that task, such as a commit at level `edit` or a push at level
+`local`.
+
 At every level, an agent deploys, changes live systems or reads their data only on the
 operator's explicit instruction for that task. A merge or tag that deploys by itself counts as
 deploying, so at level `merge` such merges also need that instruction. An agent publishes or
@@ -111,8 +116,9 @@ sends anything to other people, such as releases, posts, newsletters or messages
 customers, only on the operator's explicit instruction.
 
 Creating a tag in the local repository is Git work. A version tag (`vX.Y.Z`) marks a release, so
-pushing one is publishing and needs the operator's explicit instruction at every level, as does
-pushing any other tag that publishes or deploys something by itself.
+pushing one is publishing and needs the operator's explicit instruction at every level, also
+when its release reaches nobody by itself, such as a private image that nobody rolls out yet, as
+does pushing any other tag that publishes or deploys something by itself.
 
 ### Example
 

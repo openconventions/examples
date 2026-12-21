@@ -10,12 +10,12 @@
 
 ### Rule
 
-Write commit messages in the format of
-[Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
-`<type>(<scope>): <summary>`. The scope is optional. Type and scope stay in English, because tools
-read them; the summary, the body and the texts of pull requests are in the prose language of DOC-1,
-`en`. The summary says briefly what changes, without a full stop at the end; in
-English it uses the imperative mood and starts in lower case.
+Write commit messages in the format of [Conventional Commits
+1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<scope>): <summary>`. The scope is
+optional. Type and scope stay in English, because tools read them; the summary, the body and the
+texts of pull requests are in `en`, the language of commits of DOC-1, which is that
+of prose unless the handbook sets `commit_language`. The summary says briefly what changes, without
+a full stop at the end; in English it uses the imperative mood and starts in lower case.
 
 | Type | For |
 | --- | --- |
@@ -37,7 +37,7 @@ A repository may add types of its own and names them in `AGENTS.md`. Mark a brea
 A pull request title has the same form, because it becomes the commit line when the pull request
 is squashed (GIT-3). Its description says why and with which consequences; test results,
 checklists and open points go into a comment. The update service writes its commits and pull
-requests in the same form.
+requests in the same form; its texts stay in its own language.
 
 ### Why
 

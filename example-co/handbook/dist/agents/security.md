@@ -10,7 +10,8 @@
 
 Programs get secrets, such as passwords, tokens and private keys, only from the environment or a
 secret store, which may be encrypted files in the repository. Do not commit secrets or files that
-hold them, such as `.env` files; commit only a `.env.example` with placeholders. Do not write
+hold them, such as `.env` files; commit only templates with placeholders, such as `.env.example`
+or one per stage like `.env.production.example`. Do not write
 secrets into logs, output, build outputs or messages.
 
 Agents never read or change files with real secrets and use logins, such as an SSH agent or the
@@ -24,7 +25,8 @@ clean up.
 
 In the reference setup, `.claude/settings.json` denies Claude Code `Read` and `Edit` of
 `**/.env`, `**/.env.*`, private keys and key stores (`**/*.pem`, `**/*.key`, `**/id_ed25519*` …)
-and exempts `!**/.env.example`, so the placeholders stay readable. The denial covers Claude Code's
+and exempts the templates (`!**/.env.example`, `!**/.env.*.example`, `!**/.env.sample`,
+`!**/.env.template`), so the placeholders stay readable. The denial covers Claude Code's
 own file tools, not a shell or other programs, which is why the secrets never sit in the
 repository in plain text.
 
