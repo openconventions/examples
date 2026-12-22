@@ -75,3 +75,6 @@ All notable changes to this repository are documented here. The format follows
   the Git autonomy `edit` in `repository.toml`, stricter than the handbook's `branch` and so
   without a deviation; the releases carry the new overview page `docs/handbook.md` of the handbook
   and the preview page `preview/index.html` of each brand.
+- The README is shorter and starts with the logo and what this repository shows; how Example Co is
+  wired moved to `docs/wiring.md`. The logo is vendored from the release of `brand`, only for the
+  README (decision 0034 of the project handbook).

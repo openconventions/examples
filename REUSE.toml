@@ -10,6 +10,8 @@ SPDX-License-Identifier = "CC-BY-4.0"
 path = [
   "schemas/**",
   "external/**",
+  "vendir.yml",
+  "vendir.lock.yml",
   "scripts/**",
   "src/**",
   "tests/**",

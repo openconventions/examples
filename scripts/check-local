@@ -105,6 +105,17 @@ def run(label, command, cwd):
     return report
 
 
+def check_logo(oc_release):
+    """The vendored logo of Open Conventions, only for the pages for people, is unchanged."""
+    logo = ROOT / "external" / "brand"
+    include, exclude, root = oc_release.vendir_selection(ROOT / "vendir.yml", logo) or ((), (), "")
+    problems = oc_release.verify(logo, include, exclude, root)
+    if problems:
+        fail(f"external/brand does not verify against its manifest: {'; '.join(problems)}; run vendir sync")
+    else:
+        ok("external/brand (the logo) verifies")
+
+
 def check_vendored(oc_release):
     for folder in FOLDERS:
         config_file, lock = ORG / folder / "vendir.yml", ORG / folder / "vendir.lock.yml"
@@ -382,6 +393,7 @@ def main():
             fail("handbook/external/handbook-base/tools/oc_release.py is missing; run scripts/sync")
         else:
             check_vendored(oc_release)
+            check_logo(oc_release)
         check_tools()
         check_audit(tmp)
         check_own_check()
