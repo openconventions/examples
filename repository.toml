@@ -1,0 +1,13 @@
+# The declaration of this repository (spec/profiles.md of handbook-base): its kind, and where it departs
+# from the project's handbook.
+name = "examples"
+kind = ["code", "docs"]
+# Written for the public and held to its rules, although GitHub still keeps the repository private.
+visibility = "public"
+
+[[explanation]]
+rule = "CI-1"
+reason = "The integration test needs the neighbouring repositories, which CI cannot read while they are private; it runs locally before every release of a base and gets a workflow with the publication."
+
+[kit]
+deselect = ["check-workflow"]

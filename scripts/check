@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# The check gate: everything that must be green before a change counts as done.
+# The check gate: everything that must be green before a change counts as done. The same file in
+# every Open Conventions repository; what only one repository checks is in scripts/check-local.
 # Run inside the dev shell (direnv or `nix develop`).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -12,14 +13,14 @@ reuse lint --quiet
 step "editorconfig"
 editorconfig-checker
 
+# Vendored and generated files are checked where they are written.
 step "markdown"
-# Releases in dist/ and external/ are generated and checked where they are built.
-markdownlint-cli2 "**/*.md" "#node_modules" "#dist" "#CLAUDE.md" \
-  "#**/dist" "#**/external" "#**/.ds-tools" "#**/.agents"
+markdownlint-cli2 "**/*.md" "#**/node_modules" "#**/dist" "#**/external" "#**/.agents" \
+  "#**/.ds-tools" "#release" "#CLAUDE.md"
 
 step "links and anchors"
 lychee --offline --include-fragments --no-progress \
-  --exclude-path "(^|/)(dist|external|\.ds-tools|\.agents)/" "**/*.md"
+  --exclude-path "(^|/)(node_modules|external|\.agents|\.ds-tools|release)/" "**/*.md"
 
 step "typos"
 typos
@@ -36,5 +37,10 @@ if [ -x scripts/check-local ]; then
   step "repository checks"
   scripts/check-local
 fi
+
+step "handbook"
+python3 external/handbook/tools/oc_release.py verify --vendir vendir.yml external/handbook
+python3 external/handbook/tools/handbook.py apply . --check
+python3 external/handbook/tools/handbook.py audit external/handbook . --strict
 
 printf '\ncheck: all green\n'
