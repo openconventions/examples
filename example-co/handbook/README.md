@@ -4,7 +4,7 @@ The handbook of the fictional Example Co, built with
 [handbook-base](https://github.com/openconventions/handbook-base):
 
 - [`handbook.toml`](handbook.toml): language `en`, the licence of the own texts
-  (`organisation.licence`), the packs `core` and `software`, the parameters
+  (`organisation.licence`), the packs `core`, `agents` and `software`, the parameters
   `git_autonomy` and `private_dir`, and the own family
   `X-HW` mapped to the area `hardware` with a title in English and German. The version is in
   [`VERSION`](VERSION).

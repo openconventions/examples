@@ -1,4 +1,4 @@
 # The declaration of this repository of Example Co (handbook-base, spec/profiles.md).
 name = "handbook"
 kind = ["docs"]
-visibility = "private"
+visibility = "public"

@@ -1,5 +1,6 @@
 # The handbook profile of Example Co: packs, parameters, an amendment and an own rule.
-packs = ["core", "software"]
+release = "example-co/handbook"      # the version is in VERSION
+packs = ["core", "agents", "software"]
 
 [standard]
 source = "external/handbook-base"   # the catalogue release, vendored by vendir
@@ -10,9 +11,6 @@ name = "Example Co"
 repositories = "https://git.example.com/example-co"
 licence = "CC-BY-4.0"                # own rules and amendment; LICENSES/CC-BY-4.0.txt
 copyright = "2026 Open Conventions contributors"
-
-[release]
-name = "example-co/handbook"         # the version is in VERSION
 
 [params]
 git_autonomy = "branch"

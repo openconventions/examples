@@ -15,8 +15,8 @@ Every repository, the handbook repository included, vendors the handbook release
 selects:
 
 - the link of the agents' core to `.agents/handbook.md`;
-- the agent skill `review-deviations` and the decision-record template;
-- in repositories of kind `code`, the base EditorConfig and the own pull request template.
+- the agent skill `review-deviations`;
+- in repositories of kind `code`, a copy of the base EditorConfig and of the own pull request template.
 
 All six repositories are part of the audit, which also runs the checks `agents-entry`,
 `no-secret-files` and, where there is code, the own check `x-pr-template`.

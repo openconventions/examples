@@ -16,3 +16,7 @@ Where to find the rules of the handbook by area and the deviations of the organi
 - [Dependencies](dependencies.md): 4 rule(s)
 - [Demo devices](hardware.md): 1 rule(s)
 - [Deviations of Example Co from the catalogue](deviations.md)
+
+## Further pages
+
+- [Creating a repository](new-repository.md)

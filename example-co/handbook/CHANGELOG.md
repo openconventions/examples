@@ -7,4 +7,4 @@ follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- The handbook of Example Co, a profile of handbook-base with the packs core and software.
+- The handbook of Example Co, a profile of handbook-base with the packs core, agents and software.
