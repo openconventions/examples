@@ -5,7 +5,7 @@
   },
   "standard": {
     "name": "openconventions/handbook-base",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "handbook_dir": "external/handbook/",
   "components": [
@@ -13,7 +13,7 @@
       "id": "agents-entry",
       "origin": "catalogue",
       "kind": "check",
-      "pack": "core",
+      "pack": "agents",
       "description": "Checks that AGENTS.md tells agents to read .agents/handbook.md and that this file resolves.",
       "licence": "CC0-1.0",
       "applies_to": {
@@ -33,38 +33,11 @@
       "run": "kit/agents-entry/check.py"
     },
     {
-      "id": "decision-record",
-      "origin": "catalogue",
-      "kind": "template",
-      "pack": "core",
-      "description": "A template for one decision record: context, options, decision and consequences.",
-      "licence": "CC0-1.0",
-      "applies_to": {
-        "kind": [
-          "all"
-        ],
-        "visibility": [
-          "all"
-        ]
-      },
-      "implements": [
-        "DOC-7"
-      ],
-      "delivery": "scaffold",
-      "options": {},
-      "targets": [
-        {
-          "source": "kit/decision-record/template.md",
-          "path": "docs/decisions/template.md"
-        }
-      ]
-    },
-    {
       "id": "editorconfig",
       "origin": "catalogue",
       "kind": "config",
       "pack": "software",
-      "description": "A base EditorConfig: UTF-8, LF line endings, a final newline and space indentation, an optional line length for Markdown, and vendored releases under external/ left as they are.",
+      "description": "A base EditorConfig: UTF-8, LF line endings, a final newline and space indentation, and vendored releases under external/ left as they are.",
       "licence": "CC0-1.0",
       "applies_to": {
         "kind": [
@@ -75,10 +48,8 @@
         ]
       },
       "implements": [],
-      "delivery": "reference",
-      "options": {
-        "markdown_max_line_length": "off"
-      },
+      "delivery": "scaffold",
+      "options": {},
       "targets": [
         {
           "source": "kit/editorconfig/editorconfig",
@@ -140,7 +111,7 @@
       "id": "review-deviations",
       "origin": "catalogue",
       "kind": "skill",
-      "pack": "core",
+      "pack": "agents",
       "description": "An agent skill that checks the rules and deviations a change touches before it is made.",
       "licence": "CC0-1.0",
       "applies_to": {

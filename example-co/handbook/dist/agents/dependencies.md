@@ -8,24 +8,22 @@
 
 ### Rule
 
-Let an automated service propose updates, as pull or merge requests, for everything that is
-pinned (see CODE-2): packages and lockfiles, and also CI actions, container images and vendored
-releases. It proposes at least security fixes. Keep the platform's security alerts for
-dependencies switched on as well.
+Let an automated service propose updates, as pull or merge requests, for everything that is pinned
+(CODE-2): packages and lockfiles, and also CI actions, container images and vendored releases. It
+proposes at least security fixes. Keep the platform's security alerts for dependencies switched on
+as well.
 
-Updates pass the same checks as any other change; DEP-2 says which of them merge by themselves. In a
-public repository, the service copies no release notes of private repositories into its pull
-requests, where everyone could read them.
+Updates pass the same checks as any other change. In a public repository, the service copies nothing
+from private repositories into its pull requests, such as their release notes.
 
 **Addition by Example Co:** Vendored releases count as dependencies: every repository pins them in `vendir.yml` and
 `vendir.lock.yml` and updates them like any other dependency.
 
 ### Example
 
-An update service, such as Renovate or Dependabot in the reference setup, groups minor updates
-once a week and opens security updates at once. It also renews the versions of the actions in
-`.github/workflows/`, the image tags in the `Dockerfile` and the release tag in `vendir.yml`, and
-the platform's security alerts stay on next to it.
+The service groups minor updates once a week and opens security updates at once. It also renews the
+versions of the CI actions and the image tags in the `Dockerfile`, which nobody would look at
+otherwise.
 
 ## DEP-2 (SHOULD): Routine updates merge themselves, weighty ones by hand
 
@@ -39,32 +37,24 @@ the platform's security alerts stay on next to it.
 | Major versions of outside dependencies | one pull request each, only when someone asks for it | by hand |
 | Security fixes | at once, one pull request each | like their kind of update |
 | Releases of the organisation's own shared parts (CODE-8) | at once | by hand |
-| Lockfile maintenance, which renews indirect dependencies | less often than routine updates, such as monthly | by hand |
+| Lockfile maintenance, which renews indirect dependencies | less often, such as monthly | by hand |
 
-- A new release is proposed only once it has been public for `3` days, except
-  for security fixes. Where a package manager has a minimum age of its own, set it to the same
-  value.
-- Automatic merges only where the service renews every derived file itself. An update that needs
-  work by hand, such as a new hash in the build, is merged by hand, and so is every update in a
-  repository that steers live systems.
-- By hand means checked like any change: the gate, a look at the screen where needed, and for a
-  major version its release notes first. Asking for a major version opens its pull request; it
-  does not approve the merge.
-- A runtime whose version stands in several places, such as the tool environment, images and
-  package manifests, moves by hand, in one pull request that changes and checks all of them.
-- Once someone commits on a branch of the service, it is taken over by hand and squashed with a
+- A new release is proposed only once it has been public for `3` days, except for
+  security fixes. Set the minimum age of a package manager to the same value.
+- What needs work by hand, such as a new hash in the build, is merged by hand, and so is every
+  update in a repository that steers live systems.
+- By hand means checked like any change, a major version after a look at its release notes. Asking
+  for a major version opens its pull request; it does not approve the merge.
+- A runtime whose version stands in several places, such as the tool environment, images and package
+  manifests, moves by hand, in one pull request that changes all of them.
+- A branch of the service on which someone committed is taken over by hand and squashed, with a
   message that records the change (GIT-3).
 
 ### Example
 
-In the reference setup, the Renovate preset of the handbook release extends
-`schedule:weekly` (weekly: Monday before 4 am in the preset's time zone) and sets
-`"minimumReleaseAge": "3 days"`, groups minor and patch updates, and automerges
-them. `infra` switches automerge off for everything:
-
-```json
-{ "packageRules": [{ "matchPackageNames": ["*"], "automerge": false }] }
-```
+On Monday, one pull request raises eleven small updates of `website`; the gate is green, and the
+service merges it. The new major version of the framework waits until someone asks for it, reads its
+release notes and merges it.
 
 ## DEP-3 (SHOULD): The update service has narrow, short-lived rights
 
@@ -72,24 +62,19 @@ them. `infra` switches automerge off for everything:
 
 ### Rule
 
-Run the update service as an identity of the organisation, never with a person's account or
-personal token. Give it access only to the repositories it updates and only the permissions it
-needs there, through tokens that expire within hours. Keep its keys like every other secret
-(SEC-1), and describe its operation, such as version, schedule and where its keys live, in a
-repository like any other service; for a service that a provider runs, record which one it is, its
-settings and who in the organisation manages it.
+Run the update service as an identity of the organisation, never with a person's account or personal
+token. Give it access only to the repositories it updates and only the permissions it needs there,
+through tokens that expire within hours. Keep its keys like every other secret (SEC-1), and record
+which service it is, its settings, where its keys live and who manages it.
 
-When one installation serves several organisations, only the operation is shared: each
-organisation has its own identity, key, token and cache, and no run reads or writes another
-organisation's repositories.
+When one installation serves several organisations, only the operation is shared: each organisation
+has its own identity, key, token and cache, and no run reads or writes another organisation's
+repositories.
 
 ### Example
 
-In the reference setup, Renovate runs self-hosted, hourly, as a GitHub App of the organisation
-that is installed on its repositories only; each run gets an installation token that lasts one
-hour. The host's configuration lives in `infra`, and the App's private key in the secret store. A
-second organisation on the same host has a second App. A hosted service such as Dependabot meets
-the rule as well.
+The club uses the update service that its platform runs, switched on for its three repositories. A
+note in the handbook says so and names the role that manages it.
 
 ## DEP-4 (SHOULD): New dependencies are a deliberate choice
 

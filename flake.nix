@@ -21,7 +21,10 @@
             pkgs.gh
             # The pipelines of the bases: handbook.py, brand.py and ds.py need jsonschema,
             # brand.py renders PNG and PDF with rsvg-convert, ds.py runs Terrazzo on Node.js
-            (pkgs.python3.withPackages (ps: [ ps.jsonschema ]))
+            (pkgs.python3.withPackages (ps: [
+              ps.jsonschema
+              ps.pyyaml
+            ]))
             pkgs.librsvg
             pkgs.nodejs
             # Vendoring the releases (scripts/sync)
