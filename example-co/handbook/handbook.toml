@@ -19,4 +19,4 @@ git_autonomy = "branch"
 private_dir = "../_private/<repo>/"
 
 [areas]
-X-HW = { key = "hardware", title = { en = "Demo devices", de = "Vorführgeräte" } }
+X-HW = { key = "hardware", title = { en = "Demo devices", de = "Vorführgeräte" }, when = { en = "lend, take back or reset a demo device" } }

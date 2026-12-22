@@ -13,8 +13,9 @@ places, steps and edge cases. Start once the operator has confirmed it. Give eve
 and end it in a working state, with the checks green. Cut a large undertaking into steps that are
 looked at one after another.
 
-Do not keep the plan as a document of its own. What lasts goes into the work itself, its
-documentation and the commit messages.
+A repository with a planning procedure of its own, such as a specification for every larger feature,
+uses that instead of a plan in the chat. Otherwise, do not keep the plan as a document of its own.
+What lasts goes into the work itself, its documentation and the commit messages.
 
 ### Example
 
@@ -34,9 +35,9 @@ evidence: a source, the documentation, the work itself or the operator. The sour
 intended and a build that it builds; only a current look shows what is running, and without one
 the live state is unknown. Ask about what is missing and not trivial instead of guessing.
 
-Bring real decisions, such as security, personal data, what goes public or choices people will
-notice, as a question with a concrete proposal. "Sounds good" means: take the proposal exactly as
-it stands. Where the repository keeps a list of open questions, add them there.
+Bring real decisions, such as security, personal data, legal texts, prices, what goes public or
+choices people will notice, as a question with a concrete proposal. "Sounds good" means: take the
+proposal exactly as it stands. Where the repository keeps a list of open questions, add them there.
 
 ## WORK-3 (SHOULD): Check in proportion to the risk
 
@@ -48,8 +49,8 @@ it stands. Where the repository keeps a list of open questions, add them there.
 - At the end of every run, review the change, with a review tool or by reading it.
 - Changes to security, permissions, personal or stored data and their migrations, deployment,
   backups or recovery get an independent review, by an agent or person who did not write them,
-  before they are taken over. A local build proves neither the behaviour in production nor
-  recovery.
+  before they are taken over. Routine updates that the update service merges are covered by the
+  gate. A local build proves neither the behaviour in production nor recovery.
 - Start another round of review only if the previous one found real defects.
 - Use subagents only for genuinely independent work or an independent review, not for every step.
 

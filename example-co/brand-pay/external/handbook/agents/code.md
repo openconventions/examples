@@ -62,22 +62,14 @@ Give every language in the repository one formatter and one linter, at a strict 
 them in the check gate (CODE-1). Use the language's strict modes where it has them, such as
 `strict` in TypeScript or `set -euo pipefail` in shell scripts.
 
-An exception to a lint rule names the one rule it lifts, for the smallest scope that works (a
-line rather than a file, a file rather than the repository), and carries a short reason right
-next to it, inline in the code or in the configuration. Where the tool allows it, the reason is
-part of the suppression itself; otherwise it stands in a comment on the same line or the one
-above.
+An exception to a lint rule names the one rule it lifts, for the smallest scope that works (a line
+rather than a file, a file rather than the repository), and carries a short reason right next to it,
+inline in the code or in the configuration. Where the tool allows it, the reason is part of the
+suppression itself; otherwise it stands in a comment on the same line or the one above. A message
+that the repository's own rule or test reports names the way to fix the cause, not only the
+violation.
 
 ### Example
-
-| Language | Reference baseline |
-| --- | --- |
-| Go | `gofmt`, `go vet`; errors wrapped with context |
-| TypeScript | `strict`, no `any`; one formatter and linter, such as Biome |
-| Python | `ruff` for linting and formatting; type annotations |
-| Rust | `rustfmt`, `clippy`; `#[expect(…, reason = "…")]` instead of `#[allow]` |
-| Shell | `set -euo pipefail`, `shellcheck` |
-| Nix | `nixfmt` |
 
 ```ts
 // eslint-disable-next-line no-console -- the CLI prints its result to stdout
@@ -181,7 +173,7 @@ patterns that should not spread do not belong in it.
 
 ## CODE-8 (SHOULD): Shared parts arrive as vendored releases
 
-**Short:** Shared parts arrive as versioned releases, committed into the repository and verified against their manifest.
+**Short:** Shared parts arrive as versioned releases, committed, checked against their manifest and never edited in place.
 
 ### Rule
 
@@ -195,8 +187,10 @@ checks then verify the copy as that selection.
 
 Never edit the copy by hand; a change goes to the source repository and arrives with its next
 release. Code, builds and deployments read the shared files from inside the repository: nothing
-loads them from a neighbouring folder, a private source or the network at build time. A public
-repository vendors only what may be public.
+loads them from a neighbouring folder, a private source or the network at build time. What must live
+at a fixed address, such as an icon a page serves, is copied into the output by the build; a file
+derived from a release may be committed when the checks prove that it matches (CODE-6). A public
+repository vendors only what may be public, so never a private handbook.
 
 ### Example
 
@@ -255,10 +249,12 @@ Containers or mise with a committed lockfile are alternatives. Images are built 
 
 ### Rule
 
-For software with stored data, never change a migration that has been applied anywhere; follow
-it with a new one. Before a change that reshapes or deletes data, settle that the old and the new
+For software with stored data, never change a migration that has been applied anywhere; follow it
+with a new one. Before a change that reshapes or deletes data, settle that the old and the new
 version of the program both cope with it (expand, switch, remove later) and how to get back: a
-reverse migration, a backup or a fix forward.
+reverse migration, a backup or a fix forward. Records that the law requires to be kept unchanged,
+such as invoices, are never altered by a migration, also not by one of a framework or a content
+management system.
 
 ### Example
 

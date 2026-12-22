@@ -2,7 +2,7 @@
 
 [[exception]]
 rule = "AGT-4"
-revision = 2
+revision = 3
 scope = ["website"]
 reason = "Agents merge text-only pull requests of the website once the preview check is green, although each merge publishes the page at once; waiting for a deploy order held up small copy fixes for days."
 risk = "An agent publishes a wrong or unreviewed text on the live product page without a person deciding it."

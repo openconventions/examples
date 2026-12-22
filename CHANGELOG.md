@@ -39,6 +39,10 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Example Co follows the unreleased bases with the short agents' core, the command `update` and the
+  smaller `css/tokens.css` (decision 0033 of the project handbook): its own area says when agents read
+  it, and the exception of AGT-4 is reviewed against revision 3.
+
 - Example Co follows the unreleased brand-base, design-system-base, handbook-base and common
   (decision 0032 of the project handbook: recommended logo variants, warnings instead of errors,
   `web.themeColor`, per-font licence texts, `out` and Terrazzo from Nix); its releases build

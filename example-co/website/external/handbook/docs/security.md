@@ -120,8 +120,13 @@ such as customers or members, in `../_private/<repo>/`, relative to the reposito
 stands for the repository's name. Read them only when the task needs it, and never copy them, or
 names and figures from them, into the repository, not even altered.
 
-A folder outside the repository is the safer place. If `../_private/<repo>/` lies inside the
-repository, ignore that folder in Git and keep it out of builds, archives and build stores.
+Unless the operator instructs otherwise, an agent diagnoses a live system with output without
+content: states, exit and error codes, sizes, counts and configuration without secrets. If personal
+data shows up anyway, it stops reading, does not use it and tells the operator; where only the
+content answers the question, the operator looks.
+
+A folder outside the repository is the safer place. If `../_private/<repo>/` lies inside the repository,
+ignore that folder in Git and keep it out of builds, archives and build stores.
 
 ### Why
 
