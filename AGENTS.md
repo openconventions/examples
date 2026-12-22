@@ -3,6 +3,13 @@
 A fictional organisation that uses the three bases of Open Conventions; it is the integration test
 of the bases.
 
+Read `.agents/handbook.md` first: it is the handbook of the project, vendored in
+`external/handbook/`. Before you change a convention, read the
+[roadmap](https://github.com/openconventions/handbook/blob/main/docs/roadmap.md) and the
+[decisions](https://github.com/openconventions/handbook/blob/main/docs/decisions/README.md) too.
+
+@.agents/handbook.md
+
 ## Commands
 
 - `scripts/check` – the check gate inside the Nix dev shell, including `scripts/check-local`, the
@@ -36,9 +43,9 @@ expires within 60 days or has expired.
 - Everything is invented: never use real organisations, brands, people, logos or texts.
 - The examples follow the bases exactly; a deviation in an example is always a documented,
   deliberate showcase of the deviation mechanism.
-- The pages for people outside `example-co/` follow
-  [the look of our pages](https://github.com/openconventions/handbook/blob/main/docs/look.md):
-  the head of a README, its sections and the emojis. `vendir sync` copies the logo from a release of
-  `brand` into `external/brand/`; never edit it.
+- `vendir sync` copies the logo from a release of `brand` into `external/brand/`.
 - `dist/` and `external/` are generated: change the sources, then run `scripts/build`.
-- Commit, push and publish only on the operator's explicit instruction.
+
+## Deviations from the handbook
+
+Deviations of this repository are in `repository.toml`.

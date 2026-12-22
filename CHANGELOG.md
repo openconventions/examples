@@ -39,6 +39,8 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- This repository follows the handbook of the project, vendored in `external/handbook/`: a
+  declaration in `repository.toml`, the same check gate as the other repositories and Git hooks.
 - Example Co follows the unreleased bases with the shared release tool `oc_publish.py` (decision 0035
   of the project handbook), the general licence texts in brand releases and the loosened emoji rules;
   `scripts/check-local` compares every shared tool with the one of common.
