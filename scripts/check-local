@@ -2,7 +2,7 @@
 """The integration test of the bases, run by scripts/check: read-only and offline.
 
 1. Every vendored release verifies against its manifest and equals the dist/ it comes from, and
-   every vendored copy of oc_release.py and oc_tools.py equals the one of common.
+   every vendored copy of a shared tool (oc_*.py) equals the one of common.
 2. Each tool's check passes, every dist/ is up to date (build --check, at the tools' default
    output where they have one), and the kit is applied in every repository (apply --check).
 3. The audit of Example Co passes with exactly the expected explanation and exception, and with
@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ORG = ROOT / "example-co"
 BASES = [ROOT.parent / name / "dist" for name in ("common", "handbook-base", "brand-base", "design-system-base")]
-COMMON_TOOLS = ROOT.parent / "common" / "dist" / "tools"  # oc_release.py and oc_tools.py, which every base ships
+COMMON_TOOLS = ROOT.parent / "common" / "dist" / "tools"  # the shared tools that the bases ship
 FOLDERS = ["handbook", "brand", "brand-pay", "design-system", "app", "website"]
 AUDITED = FOLDERS  # the handbook repository included
 PAGES = ["website/index.html", "app/index.html"]
@@ -150,7 +150,7 @@ def check_vendored(oc_release):
                 fail(f"{label} differs from {source} ({', '.join(stale[:5])}); run scripts/sync")
             else:
                 ok(f"{label} verifies and equals {source}")
-    for library in ("oc_release.py", "oc_tools.py"):
+    for library in ("oc_publish.py", "oc_release.py", "oc_tools.py"):
         common = COMMON_TOOLS / library
         copies = sorted(ORG.glob(f"*/external/*-base/tools/{library}"))
         contents = {path.read_bytes() for path in copies}
@@ -202,7 +202,7 @@ def check_audit(tmp):
     repos = {repo["name"]: repo for repo in report["repositories"]}
     none = {name: [] for name in AUDITED}
     expected = {
-        "summary": {"errors": 0, "warnings": 0},
+        "summary": {"errors": 0, "warnings": 0, "checks_not_run": 0},
         "exceptions": [("AGT-4", "valid")],
         "explanations": [],
         "deviations": {**none,

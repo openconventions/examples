@@ -39,6 +39,10 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Example Co follows the unreleased bases with the shared release tool `oc_publish.py` (decision 0035
+  of the project handbook), the general licence texts in brand releases and the loosened emoji rules;
+  `scripts/check-local` compares every shared tool with the one of common.
+
 - Example Co follows the unreleased bases with the short agents' core, the command `update` and the
   smaller `css/tokens.css` (decision 0033 of the project handbook): its own area says when agents read
   it, and the exception of AGT-4 is reviewed against revision 3.

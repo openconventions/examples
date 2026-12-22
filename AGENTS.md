@@ -17,8 +17,8 @@ of the bases.
 (`--json`) of every tool command and fails on any error or warning. It checks that:
 
 - every vendored release verifies against its manifest and equals the `dist/` it comes from, and
-  every vendored copy of `oc_release.py` and `oc_tools.py` equals the one in `../common/dist`; the
-  logo in `external/brand/` verifies as the selection in `vendir.yml`;
+  every vendored copy of a shared tool (`oc_*.py`) equals the one in `../common/dist`; the logo in
+  `external/brand/` verifies as the selection in `vendir.yml`;
 - each tool's `check` passes, every `dist/` is up to date (`build --check`) and the kit is applied
   in every repository (`apply --check`);
 - the audit of Example Co passes with exactly the expected explanation and exception, and with the

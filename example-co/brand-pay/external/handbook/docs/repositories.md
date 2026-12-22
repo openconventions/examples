@@ -57,9 +57,8 @@ language of prose (see DOC-1), short enough to read at a glance in a list (about
 a good length), without a full stop at the end and without the organisation's name, which is
 already in the address. A domain that contains the name, such as `example.com`, is fine.
 
-The description follows the emoji style `none` of DOC-3: with `guided`, a private
-repository's description may start with one emoji from the legend and a space; with `none`, and
-for every public repository, it carries no emoji.
+The description follows the emoji style `none` of DOC-3: with `guided`, it may start with
+one emoji from the legend and a space; with `none`, it carries no emoji.
 
 ### Why
 

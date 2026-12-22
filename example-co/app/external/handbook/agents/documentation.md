@@ -69,7 +69,7 @@ How members book a boat and what to do when one is damaged.
 
 ## DOC-3 (SHOULD): Emoji style
 
-**Short:** Pages for people follow the emoji style `none`; public material and agent files carry no emojis.
+**Short:** Pages for people follow the emoji style `none`; agent files, rules and legal texts have no emojis.
 
 ### Rule
 
@@ -82,20 +82,22 @@ Pages written for people, such as READMEs, pages in `docs/` and guides, follow t
   callouts, list items and table cells or a narrow emoji column of a table. At most one per
   element, never in running text, and none from the third heading level down.
 
-Whatever the style, public repositories, release notes for outsiders, legal texts and agent files
-(`AGENTS.md` and the organisation's own files under `.agents/`) use `none`. An emoji inside code,
-such as in a code span that shows a format, is content and stays. Files taken over from elsewhere,
-such as installed skills, keep their published text.
+Whatever the style, agent files (`AGENTS.md` and the organisation's own files under `.agents/`), the
+texts of rules and legal texts use `none`. The style also covers public repositories; one that is to
+stay plain sets `none` in its own declaration. An emoji inside code, such as in a code span that
+shows a format, is content and stays. Files taken over from elsewhere, such as installed skills,
+keep their published text.
 
 The legend has one authoritative place (DOC-5); a repository that adds symbols of its own lists
 them in its documentation overview. The style applies to new pages and to pages that are reworked
-anyway.
+anyway. An emoji in a heading changes its anchor (`## 🚀 Quick start` becomes `#-quick-start`), so
+adding one breaks links to that heading until they follow.
 
 ### Example
 
 With `guided`, a page of the club's handbook starts with `# 🛶 Boat house`, its sections read
 `## 🚀 Getting started` and `## 🔑 Keys and access`, and a tip reads `> 💡 **Tip:** …`. The
-release notes on the public website stay plain, and so does `AGENTS.md`.
+club's statutes and `AGENTS.md` stay plain.
 
 ## DOC-4 (SHOULD): Agent files are short and plain
 

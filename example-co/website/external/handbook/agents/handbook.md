@@ -31,7 +31,7 @@ The core of the handbook for agents, for every session. It holds only the core r
 - **SEC-4**: Material from live systems, customers or members lives in `../_private/<repo>/`, never in Git or a build.
 - **SEC-5**: Before personal data is collected, passed on or used anew, its purpose, access, flow and deletion are written down.
 - **DOC-1**: Prose is in `en`, commits and pull requests in `en`; code, comments, logs in English.
-- **DOC-3**: Pages for people follow the emoji style `none`; public material and agent files carry no emojis.
+- **DOC-3**: Pages for people follow the emoji style `none`; agent files, rules and legal texts have no emojis.
 - **DOC-5**: Every statement has one authoritative place that describes the current state; other places link to it.
 - **CODE-1**: One command, `scripts/check`, runs every check that must pass; before a merge it runs in full on what lands.
 - **CODE-2**: Tools and dependencies are pinned exactly and committed; every update is a change of its own.

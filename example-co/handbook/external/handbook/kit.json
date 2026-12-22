@@ -5,7 +5,7 @@
   },
   "standard": {
     "name": "openconventions/handbook-base",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "handbook_dir": "external/handbook/",
   "components": [

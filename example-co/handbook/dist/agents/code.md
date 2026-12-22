@@ -211,6 +211,7 @@ directories:
         git:
           url: https://git.example.com/example-co/brand.git
           ref: v3.0.0
+        lazy: true
         includePaths:
           - dist/**/*
         newRootPath: dist
