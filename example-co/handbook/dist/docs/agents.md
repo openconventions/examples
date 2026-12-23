@@ -116,6 +116,8 @@ because the archive index refers to them."""
 
 **Short:** Git `branch`; deploy `on-instruction`; read user data `never`; publish only on instruction.
 
+*Exception for `website` from 2026-12-15 to 2027-12-15: Agents merge text-only pull requests of the website once the preview check is green, although each merge publishes the page at once; waiting for a deploy order held up small copy fixes for days.*
+
 ### Rule
 
 In Git, an agent works without asking at the level `branch`:

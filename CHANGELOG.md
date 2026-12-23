@@ -39,8 +39,8 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
-- Example Co follows handbook-base 0.8.0, brand-base 0.5.0 and design-system-base 0.6.0; its exception
-  of AGT-4 was reviewed against revision 6 of the rule.
+- Example Co follows handbook-base 0.9.0, brand-base 0.5.1 and design-system-base 0.6.1; its
+  exception of AGT-4 was reviewed against revision 6 of the rule.
 - This repository follows the handbook of the project, vendored in `external/handbook/`: a
   declaration in `repository.toml`, the same check gate as the other repositories and Git hooks.
 - Example Co follows the unreleased bases with the shared release tool `oc_publish.py` (decision 0035

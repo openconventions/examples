@@ -19,15 +19,15 @@ selects:
 - in repositories of kind `code`, a copy of the base EditorConfig and of the own pull request template.
 
 All six repositories are part of the audit, which also runs the checks `agents-entry`,
-`no-secret-files` and, where there is code, the own check `x-pr-template`.
+`external-releases`, `no-secret-files` and, where there is code, the own check `x-pr-template`.
 
 ## 📦 The releases
 
-Each consuming folder pins what it uses in `vendir.yml` and `vendir.lock.yml`. Until the bases are
-published, these are [vendir directory sources][vendir-directory]: the `dist/` of the bases next to
-this repository and of the sibling folders, for example `brand/dist` into
-`design-system/external/brand/`. Then each becomes a `git` source pinned to a tag `vX.Y.Z`, which
-Renovate updates, as an organisation does for its own releases.
+Each consuming folder pins what it uses in `vendir.yml` and `vendir.lock.yml`. These are [vendir
+directory sources][vendir-directory]: the `dist/` of the bases next to this repository and of the
+sibling folders, for example `brand/dist` into `design-system/external/brand/`. So the examples
+test a base before its release. An organisation uses `git` sources pinned to a tag `vX.Y.Z`
+instead.
 
 Example Co does not vendor [common]: each base ships what it needs of it in its own release.
 

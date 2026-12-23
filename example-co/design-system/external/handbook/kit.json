@@ -5,7 +5,7 @@
   },
   "standard": {
     "name": "openconventions/handbook-base",
-    "version": "0.8.0"
+    "version": "0.9.0"
   },
   "handbook_dir": "external/handbook/",
   "components": [
@@ -56,6 +56,31 @@
           "path": ".editorconfig"
         }
       ]
+    },
+    {
+      "id": "external-releases",
+      "origin": "catalogue",
+      "kind": "check",
+      "pack": "software",
+      "description": "Checks that every vendored folder with a manifest.json, also one filled in part through includePaths of vendir.yml, matches it; a part without its manifest is a note.",
+      "licence": "CC0-1.0",
+      "applies_to": {
+        "kind": [
+          "all"
+        ],
+        "visibility": [
+          "all"
+        ]
+      },
+      "implements": [
+        "CODE-8"
+      ],
+      "delivery": "reference",
+      "options": {
+        "handbook_dir": "external/handbook/"
+      },
+      "targets": [],
+      "run": "kit/external-releases/check.py"
     },
     {
       "id": "handbook-core",

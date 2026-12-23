@@ -14,3 +14,10 @@ path = ["vendir.yml", "vendir.lock.yml", "REUSE.toml", "repository.toml"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Open Conventions contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+# The pattern is free for everyone, as src/identity.json says.
+[[annotations]]
+path = "src/logo/pattern.svg"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Open Conventions contributors"
+SPDX-License-Identifier = "CC0-1.0"

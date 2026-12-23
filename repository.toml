@@ -7,7 +7,7 @@ visibility = "public"
 
 [[explanation]]
 rule = "CI-1"
-reason = "The integration test needs the neighbouring repositories, which CI cannot read while they are private; it runs locally before every release of a base and gets a workflow with the publication."
+reason = "The integration test needs the neighbouring repositories in the state that is being worked on, so it runs locally before every release of a base."
 
 [kit]
 deselect = ["check-workflow"]
