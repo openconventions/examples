@@ -52,6 +52,8 @@ proposal exactly as it stands. Where the repository keeps a list of open questio
   before they are taken over. So does every change in a repository that steers live systems, such as
   a host configuration. Elsewhere, the check gate covers routine updates that an update service
   merges.
+- A person stays responsible for what is taken over, also where an agent wrote or reviewed it:
+  whoever gave the task, unless the organisation names someone else.
 - A local build proves neither the behaviour in production nor recovery.
 - Start another round of review only if the previous one found real defects.
 - Use subagents only for genuinely independent work or an independent review, not for every step.
