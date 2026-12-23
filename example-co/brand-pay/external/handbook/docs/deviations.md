@@ -16,7 +16,7 @@ Setting a parameter or amending a rule is not a deviation and is not listed here
 - Granted: 2026-12-15
 - Expires: 2027-12-15
 - Followed by: 2027-06-30
-- Granted for revision: 4
+- Granted for revision: 6
 
 ## Explanations
 
