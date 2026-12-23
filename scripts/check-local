@@ -211,7 +211,8 @@ def check_audit(tmp):
         "organisation exceptions": {**none, "website": ["AGT-4"]},
         # The core checks of handbook-base run everywhere, the own check x-pr-template where there is
         # code; elsewhere the report lists it as skipped.
-        "checks": {name: [("agents-entry", "passed"), ("no-secret-files", "passed"), ("x-pr-template", "passed"
+        "checks": {name: [("agents-entry", "passed"), ("external-releases", "passed"),
+                          ("no-secret-files", "passed"), ("x-pr-template", "passed"
                            if name in ("design-system", "app", "website") else "skipped")] for name in AUDITED},
     }
     found = {

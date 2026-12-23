@@ -4,6 +4,8 @@
 
 Where to find the rules of the handbook by area and the deviations of the organisation.
 
+**MUST**: always applies; departing from it needs a recorded exception. **SHOULD**: applies as a rule; whoever departs from it writes down why. **MAY**: a suggestion.
+
 ## Areas
 
 - [Agents and permissions](agents.md): 10 rule(s)
