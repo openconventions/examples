@@ -64,6 +64,9 @@
     }
     .modes input { position: absolute; opacity: 0; }
     .modes input:checked + label { background: var(--ds-action-default); color: var(--ds-content-on-action); }
+    @media (forced-colors: active) { /* browsers replace the background there, so the choice gets a border */
+      .modes input:checked + label { outline: var(--ds-border-width-strong) solid Highlight; }
+    }
     .modes input:focus-visible + label {
       outline: var(--ds-focus-width) solid var(--ds-border-focus);
       outline-offset: var(--ds-focus-offset);

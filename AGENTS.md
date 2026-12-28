@@ -17,6 +17,8 @@ Read `.agents/handbook.md` first: it is the handbook of the project, vendored in
 - `scripts/sync` – vendors the releases every folder of `example-co/` pins (vendir).
 - `scripts/build` – syncs and builds every release of Example Co in dependency order; the first
   run installs Terrazzo into the design systems' `.ds-tools/` (network).
+- `scripts/fetch-neighbours` – clones the bases next to this repository where they are missing, and
+  installs Terrazzo (network); the workflow `check` runs it before the gate.
 
 ## The integration test
 
@@ -30,7 +32,8 @@ Read `.agents/handbook.md` first: it is the handbook of the project, vendored in
   in every repository (`apply --check`);
 - the audit of Example Co passes with exactly the expected explanation and exception, and with the
   checks of the kit passed where they apply;
-- both pages use only files their releases list, and every repository is declared, links and reads
+- both pages load only files their releases list, their CSS uses only variables that the design system
+  defines and no raw colours, and every repository is declared, links and reads
   the handbook and is REUSE-compliant on its own (`reuse lint` in every folder).
 
 It writes nothing outside a temporary folder in this repository, which it removes again, and needs

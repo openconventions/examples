@@ -73,11 +73,11 @@
 <body>
   <div class="wrap">
     <header>
-      <!-- Logos are picked through `usage` of the brand release's manifest (see the script), so a
-           renamed file never breaks the page. -->
+      <!-- The logos that the brand release names for these purposes, in `usage` of its manifest. The
+           integration test compares the paths, so a renamed file does not break the page unnoticed. -->
       <a class="logo" href="./">
-        <img class="on-light" data-usage="onLight" alt="Example Pay" width="144" height="36">
-        <img class="on-dark" data-usage="onDark" alt="Example Pay" width="144" height="36">
+        <img class="on-light" data-usage="onLight" src="external/brand-pay/logo/svg/example-pay-logo-horizontal-color-on-light.svg" alt="Example Pay" width="144" height="36">
+        <img class="on-dark" data-usage="onDark" src="external/brand-pay/logo/svg/example-pay-logo-horizontal-white-on-dark.svg" alt="Example Pay" width="144" height="36">
       </a>
       <a class="button" href="https://example.com/pay/new">New payment link</a>
     </header>
@@ -99,21 +99,5 @@
       </section>
     </main>
   </div>
-
-  <script>
-    // The brand release names its recommended files per purpose in manifest.json under `usage`;
-    // a brand without a logo for dark backgrounds has no onDark, so the page falls back to onLight.
-    const brand = "external/brand-pay/";
-    const fallback = { onDark: "onLight" };
-    fetch(brand + "manifest.json")
-      .then((response) => response.json())
-      .then((manifest) => {
-        for (const img of document.querySelectorAll("img[data-usage]")) {
-          const purpose = img.dataset.usage;
-          const file = manifest.usage[purpose] ?? manifest.usage[fallback[purpose]];
-          if (file) img.src = brand + file;
-        }
-      });
-  </script>
 </body>
 </html>

@@ -8,7 +8,8 @@
 3. The audit of Example Co passes with exactly the expected explanation and exception, and with
    the checks of the kit passed where they apply, on a fixed date; a separate warning tells when an
    exception really expires soon.
-4. The pages use only files their releases list; each repository is declared, links the handbook
+4. The pages load only files their releases list, and their CSS uses only variables that the design
+   system defines and no raw colours; each repository is declared, links the handbook
    and says to read it, and carries its own licences.
 5. Nothing is written: neither in examples/ nor in the bases' dist/; temporary files stay in a
    folder inside examples/ that is removed afterwards.
@@ -37,7 +38,10 @@ BASES = [ROOT.parent / name / "dist" for name in ("common", "handbook-base", "br
 COMMON_TOOLS = ROOT.parent / "common" / "dist" / "tools"  # the shared tools that the bases ship
 FOLDERS = ["handbook", "brand", "brand-pay", "design-system", "app", "website"]
 AUDITED = FOLDERS  # the handbook repository included
-PAGES = ["website/index.html", "app/index.html"]
+# Each page with the stylesheet that defines its variables.
+PAGES = {"website/index.html": "dist/design-system/css/tokens.css", "app/index.html": "external/design-system/css/tokens.css"}
+RAW_COLOUR = re.compile(r"#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color(?:-mix)?)\(|"
+                        r"\b(?:white|black|gr[ae]y|silver|red|green|blue|yellow|orange|purple|pink|brown)\b(?!-)", re.I)
 AUDIT_DATE = "2026-12-19"  # the audit of the test runs on a fixed date, so it is deterministic
 EXPIRY_WARNING_DAYS = 60
 SKIP = {".git", ".ds-tools", ".direnv", ".tmp"}
@@ -274,24 +278,27 @@ def warn_expiry():
 
 
 class References(HTMLParser):
-    """Every URL a page loads or links: href, src, srcset, url() in CSS, and data-usage keys."""
+    """Every URL a page links (urls) or loads (loads): href, src, srcset and url() in CSS; its CSS, and the
+    purpose and the file of every element with data-usage."""
 
     def __init__(self):
         super().__init__()
-        self.urls, self.usage, self.css = [], [], []
+        self.urls, self.loads, self.usage, self.css = [], [], [], []
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
             if value is None:
                 continue
-            if name in ("href", "src"):
+            if name == "href" and tag != "link":
                 self.urls.append(value)
+            elif name in ("href", "src"):
+                self.loads.append(value)
             elif name == "srcset":
-                self.urls += [part.split()[0] for part in value.split(",") if part.strip()]
+                self.loads += [part.split()[0] for part in value.split(",") if part.strip()]
             elif name == "style":
                 self.css.append(value)
             elif name == "data-usage":
-                self.usage.append(value)
+                self.usage.append((value, dict(attrs).get("src") or ""))
 
     def handle_data(self, data):
         if self.lasttag == "style":
@@ -309,16 +316,23 @@ def release_of(path, page_dir):
 
 
 def check_pages():
-    for page in PAGES:
+    for page, tokens in PAGES.items():
         page_file = ORG / page
         page_dir = page_file.parent
         text = page_file.read_text(encoding="utf-8")
         parser = References()
         parser.feed(text)
-        urls = parser.urls + [u.strip("'\"") for css in parser.css for u in re.findall(r"url\(([^)]*)\)", css)]
-        problems = []
-        for url in urls:
-            if re.match(r"^([a-z][a-z0-9+.-]*:|#|\./?$)", url):
+        css = re.sub(r"/\*.*?\*/", "", "\n".join(parser.css), flags=re.S)
+        loads = parser.loads + [u.strip("'\"") for u in re.findall(r"url\(([^)]*)\)", css)]
+        problems = [f"{url} is loaded from another site" for url in loads
+                    if re.match(r"^(?!data:)([a-z][a-z0-9+.-]*:|//)", url, re.I)]
+        defined = set(re.findall(r"(--[\w-]+)\s*:", css + (page_dir / tokens).read_text(encoding="utf-8")))
+        problems += [f"{name} is defined in no release" for name in
+                     sorted(set(re.findall(r"var\(\s*(--[\w-]+)", css)) - defined)]
+        problems += [f"{colour} is a raw colour; take a variable of the design system" for colour in
+                     sorted(set(RAW_COLOUR.findall(re.sub(r"url\([^)]*\)", "", css))))]
+        for url in parser.urls + loads:
+            if re.match(r"^([a-z][a-z0-9+.-]*:|//|#|\./?$)", url, re.I):
                 continue  # another site, a fragment or the page itself
             path = (page_dir / url.split("#")[0].split("?")[0]).resolve()
             release = release_of(path, page_dir)
@@ -328,20 +342,16 @@ def check_pages():
                     (release / "manifest.json").read_text(encoding="utf-8"))["files"]:
                 problems.append(f"{url} is not listed in {release.relative_to(page_dir)}/manifest.json")
         if parser.usage:
-            brand = re.search(r'const brand = "([^"]+)"', text)
-            manifest_file = page_dir / brand[1] / "manifest.json" if brand else None
-            if manifest_file is None or not manifest_file.is_file():
-                problems.append("data-usage without a brand release to read (const brand = \"…\")")
-            else:
-                manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
-                for key in parser.usage:
-                    if manifest.get("usage", {}).get(key) not in manifest["files"]:
-                        problems.append(f"usage.{key} names no file of {brand[1]}")
+            for key, url in parser.usage:
+                release = release_of((page_dir / url).resolve(), page_dir)
+                usage = json.loads((release / "manifest.json").read_text(encoding="utf-8")).get("usage", {}) if release else {}
+                if not release or (page_dir / url).resolve() != (release / usage.get(key, "")).resolve():
+                    problems.append(f"{url or 'an image without src'} is not what usage.{key} of its brand release names")
         if problems:
             fail(f"{page}: " + "; ".join(problems))
         else:
             ok(f"{page}: every file it uses is listed in its release manifest"
-               + (f", usage {', '.join(parser.usage)} included" if parser.usage else ""))
+               + (f", usage {', '.join(key for key, _ in parser.usage)} included" if parser.usage else ""))
 
 
 def check_repositories():

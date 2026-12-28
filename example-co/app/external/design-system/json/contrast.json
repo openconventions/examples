@@ -880,6 +880,86 @@
           "pass": true
         }
       ]
+    },
+    {
+      "foreground": "content.muted",
+      "background": "surface.raised",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 6.89,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 17.75,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 7.93,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 12.53,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "foreground": "danger.text",
+      "background": "surface.raised",
+      "kind": "text",
+      "minimum": 4.5,
+      "permutations": [
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "standard"
+          },
+          "ratio": 6.53,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "light",
+            "contrast": "high"
+          },
+          "ratio": 6.53,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "standard"
+          },
+          "ratio": 6.72,
+          "pass": true
+        },
+        {
+          "input": {
+            "colorScheme": "dark",
+            "contrast": "high"
+          },
+          "ratio": 6.72,
+          "pass": true
+        }
+      ]
     }
   ]
 }

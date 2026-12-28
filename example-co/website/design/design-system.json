@@ -28,7 +28,10 @@
       { "foreground": "content.on-danger", "background": "danger.default" },
       { "foreground": "border.input", "background": "surface.default", "kind": "non-text" },
       { "foreground": "border.focus", "background": "surface.canvas", "kind": "non-text" },
-      { "foreground": "border.focus", "background": "action.default", "kind": "non-text" }
+      { "foreground": "border.focus", "background": "action.default", "kind": "non-text" },
+      { "foreground": "content.muted", "background": "surface.raised" },
+      { "foreground": "border.input", "background": "surface.canvas", "kind": "non-text" },
+      { "foreground": "border.focus", "background": "surface.default", "kind": "non-text" }
     ]
   },
   "outputs": ["json", "contrast", "css"]

@@ -12,7 +12,9 @@ brand() { python3 external/brand-base/tools/brand.py "$@"; }
 ds() {
   local dir=$1
   shift
-  if [ ! -d "$dir/.ds-tools/node_modules" ]; then
+  # Also when the base pins another Terrazzo than the one that is there.
+  if [ ! -d "$dir/.ds-tools/node_modules" ] ||
+    ! cmp -s "$dir/.ds-tools/package-lock.json" external/design-system-base/package-lock.json; then
     python3 external/design-system-base/tools/ds.py install "$dir"
   fi
   python3 external/design-system-base/tools/ds.py "$@"

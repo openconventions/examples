@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Puts what the integration test needs next to this repository, for a machine that has none of it, such
+# as a CI job: the main branches of the bases, as neighbours, and Terrazzo in the design systems.
+# Run inside the dev shell; needs network. It changes no repository that is there already.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+for name in common handbook-base brand-base design-system-base; do
+  [ -d "../$name" ] || git clone --quiet --depth 1 "https://github.com/openconventions/$name.git" "../$name"
+done
+for folder in example-co/design-system example-co/website; do
+  [ "$folder" = example-co/website ] && design=design || design=.
+  (cd "$folder" && python3 external/design-system-base/tools/ds.py install "$design")
+done

@@ -13,7 +13,8 @@ brand, the Example Co design system and the handbook into `external/` and uses t
 ## Hard rules
 
 - Colours, spaces and type come from `--ds-*` variables of `external/design-system/css/tokens.css`.
-- Brand files are picked through `usage` in `external/brand-pay/manifest.json`, never by file name.
+- Brand files are those that `usage` in `external/brand-pay/manifest.json` names. `data-usage` says
+  for which purpose a logo is there; after an update of the brand, compare the paths.
 
 ## Deviations from the handbook
 

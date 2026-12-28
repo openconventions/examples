@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The own check x-pr-template of Example Co (rule AGT-3): .github/pull_request_template.md of a
 repository with code exists and keeps the heading of the option pr_section, under which it asks
-whether a change follows the rules it touches or lists its deviation in AGENTS.md.
+whether a change follows the rules it touches or lists its deviation in repository.toml. It looks at
+the heading only, not at the question below it.
 
     python3 check.py <repository> [--options <JSON object>]
 

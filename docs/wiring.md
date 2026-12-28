@@ -23,11 +23,15 @@ All six repositories are part of the audit, which also runs the checks `agents-e
 
 ## 📦 The releases
 
-Each consuming folder pins what it uses in `vendir.yml` and `vendir.lock.yml`. These are [vendir
-directory sources][vendir-directory]: the `dist/` of the bases next to this repository and of the
-sibling folders, for example `brand/dist` into `design-system/external/brand/`. So the examples
-test a base before its release. An organisation uses `git` sources pinned to a tag `vX.Y.Z`
-instead.
+Each consuming folder names what it uses in `vendir.yml`. These are [vendir directory
+sources][vendir-directory]: the `dist/` of the bases next to this repository and of the sibling
+folders, for example `brand/dist` into `design-system/external/brand/`. So the examples test a base
+before its release, and `vendir.lock.yml` holds neither a version nor an origin. An organisation uses
+`git` sources pinned to a tag `vX.Y.Z` instead: the comment at the top of each `vendir.yml` shows
+one, and the [`vendir.yml` of this repository](../vendir.yml) uses them.
+
+Example Co makes no real releases. Its folders stay at `1.0.0` while their `dist/` changes with the
+bases; a repository of your own raises `VERSION` with every release.
 
 Example Co does not vendor [common]: each base ships what it needs of it in its own release.
 
