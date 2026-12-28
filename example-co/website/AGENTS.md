@@ -19,6 +19,10 @@ The product page of Example Field, with its brand and design system embedded in 
 
 - Colours, spaces and type in `index.html` come from `--ds-*` variables, never raw values.
 - Status is never shown by colour alone.
+- Merge a pull request yourself only if it changes nothing but the texts of `index.html`, comes from
+  an agent or a member of Example Co, and the preview check is green. A person merges every other
+  one, and every one from outside: each merge publishes the page at once. The check runs on the
+  platform and is not part of this example.
 
 ## Deviations from the handbook
 

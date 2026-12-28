@@ -86,3 +86,14 @@ All notable changes to this repository are documented here. The format follows
 - The README is shorter and starts with the logo and what this repository shows; how Example Co is
   wired moved to `docs/wiring.md`. The logo is vendored from the release of `brand`, only for the
   README (decision 0034 of the project handbook).
+- Built with common 0.6.0, handbook-base 0.10.0, brand-base 0.6.0 and design-system-base 0.7.0.
+- The whole gate runs in CI, which clones the bases next to this repository first
+  (`scripts/fetch-neighbours`).
+- The integration test also finds a CSS variable that no release defines, a raw colour, a file from
+  another site and a logo that is not the one its brand names for the purpose. The app names its logos
+  in the page, so they show without JavaScript.
+- Every `vendir.yml` says why its sources are folders and shows the Git source of a real repository.
+- The exception for AGT-4 covers only pull requests from an agent or a member of Example Co, and says
+  so where agents read it.
+- The design systems check the contrast of every pair their pages use, and the switcher of the website
+  shows the choice in forced colours too.

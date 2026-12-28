@@ -37,8 +37,8 @@ A small organisation can keep all of this in [one repository][one-repository].
 ## 🚀 Quick start
 
 To read, open a folder: its `README.md` explains the details. To build everything, put
-[handbook-base], [brand-base], [design-system-base] and [common] next to this repository and run in
-the Nix dev shell:
+[handbook-base] v0.10.0, [brand-base] v0.6.0, [design-system-base] v0.7.0 and [common] v0.6.0 next to
+this repository, the releases that this state was built with, and run in the Nix dev shell:
 
 ```sh
 scripts/sync     # copies the releases each folder uses

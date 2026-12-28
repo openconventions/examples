@@ -9,9 +9,9 @@ Setting a parameter or amending a rule is not a deviation and is not listed here
 ### AGT-4: What agents may do
 
 - Scope: `website`
-- Reason: Agents merge text-only pull requests of the website once the preview check is green, although each merge publishes the page at once; waiting for a deploy order held up small copy fixes for days.
+- Reason: Once the preview check is green, agents merge pull requests that change nothing but the texts of index.html and come from an agent or a member of Example Co, although each merge publishes the page at once; a person merges every pull request from outside. Waiting for a deploy order held up small copy fixes for days.
 - Risk: An agent publishes a wrong or unreviewed text on the live product page without a person deciding it.
-- Mitigation: Only pull requests that change nothing but the texts of index.html qualify; the preview check must be green, a person reviews every published change within a day, and a rollback is one revert.
+- Mitigation: The preview check also fails when anything but the texts of index.html changes; a person reviews every published change within a day, and a rollback is one revert.
 - Approved by: Head of Product
 - Granted: 2026-12-15
 - Expires: 2027-12-15

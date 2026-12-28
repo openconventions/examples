@@ -4,9 +4,9 @@
 rule = "AGT-4"
 revision = 6
 scope = ["website"]
-reason = "Agents merge text-only pull requests of the website once the preview check is green, although each merge publishes the page at once; waiting for a deploy order held up small copy fixes for days."
+reason = "Once the preview check is green, agents merge pull requests that change nothing but the texts of index.html and come from an agent or a member of Example Co, although each merge publishes the page at once; a person merges every pull request from outside. Waiting for a deploy order held up small copy fixes for days."
 risk = "An agent publishes a wrong or unreviewed text on the live product page without a person deciding it."
-mitigation = "Only pull requests that change nothing but the texts of index.html qualify; the preview check must be green, a person reviews every published change within a day, and a rollback is one revert."
+mitigation = "The preview check also fails when anything but the texts of index.html changes; a person reviews every published change within a day, and a rollback is one revert."
 target = 2027-06-30
 approver = "Head of Product"
 granted = 2026-12-15

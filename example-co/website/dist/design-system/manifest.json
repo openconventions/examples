@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "standard": {
     "name": "openconventions/design-system-base",
-    "version": "0.6.1"
+    "version": "0.7.0"
   },
   "executable": [],
   "files": {
@@ -20,8 +20,8 @@
       "bytes": 14846
     },
     "json/contrast.json": {
-      "sha256": "1db79de7593474aaa66abdb730c6177907b77f9b3a32aa34ff08c95e377936df",
-      "bytes": 16207
+      "sha256": "3e2550c0f77cd5456793eff59bbd57d7176b8fd96fdbd06f23c5f3988920030d",
+      "bytes": 18766
     },
     "json/tokens.json": {
       "sha256": "15f1b3916347cce9dc1d38d98f95bb1a0d7bb76e5258bdbe35f0a22ddc09d854",
